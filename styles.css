@@ -426,6 +426,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .check-badge.good { background: var(--green-soft); color: var(--green-mid); }
 .check-badge.bad { background: var(--red-soft); color: var(--red); }
+.check-badge.warn { background: #fdeede; color: #b45a1b; }
 .check-note { margin: 12px 0 0; font-size: 14px; color: var(--muted-warm); line-height: 1.8; }
 .gauge-top-issue { margin: 14px 0 0; font-size: 15px; }
 
@@ -1086,7 +1087,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 #telegramLink { font-weight: 700; color: var(--green); }
 
 /* ---------- AI review ---------- */
-.ai-note { font-size: 14px; color: var(--muted-warm); flex: 1; min-width: 180px; }
 .ai-review-summary { font-size: 16px; margin: 0 0 10px; }
 
 /* ---------- breakpoints ---------- */

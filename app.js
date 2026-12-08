@@ -1,13 +1,12 @@
 /* Rezomeh: chat UI + file parsing.
- * The instant review is client-side. The AI deep review sends the resume
- * text to the Worker (and OpenRouter), automatically after the instant
- * review, or when the AI button is pressed.
+ * The only review is the AI review: the resume text is sent to the
+ * Worker (and OpenRouter) when the user taps «بررسی». Nothing is
+ * reviewed in the browser anymore (Reza 2026-12-08).
  */
 (function () {
   "use strict";
 
   var RULES = window.RESUMATO_RULES;
-  var ENGINE = window.RESUMATO_ENGINE;
   var SAMPLES = window.RESUMATO_SAMPLES;
 
   var chatEl = document.getElementById("chat");
@@ -25,12 +24,12 @@
   var appView = document.getElementById("view-app");
   var ctaStart = document.getElementById("ctaStart");
   var ctaStartBottom = document.getElementById("ctaStartBottom");
-  var aiReviewBtn = document.getElementById("aiReviewBtn");
 
   var reviewed = false;
   var pendingFile = null; // { text, format, fileName }
   var lastResumeText = ""; // text of the last reviewed resume (paste or file), so the AI review can reuse it after the box is cleared
-  var lastAiReviewText = ""; // resume text the AI deep review already ran for (auto-start once per text)
+  var lastAiReviewText = ""; // resume text the AI review already ran for
+  var lastAiReviewOk = false; // the AI review for lastAiReviewText succeeded
 
   var faNum = function (n) { return Number(n).toLocaleString("fa-IR"); };
 
@@ -89,55 +88,6 @@
     });
   }
 
-  /* ---------------- review rendering ---------------- */
-
-  function renderReview(res) {
-    var issuesHtml = "";
-    if (res.issues.length === 0) {
-      issuesHtml = '<p class="ok-line">هیچ مشکل مهمی پیدا نشد. رزومه‌ات با قواعد گروه هم‌خوان است.</p>';
-    } else {
-      issuesHtml = res.issues.map(function (f) {
-        var sev = f.severity === "error" ? "خطا" : f.severity === "warn" ? "هشدار" : "نکته";
-        var ex = "";
-        if (f.example) {
-          ex = '<div class="before-after"><div><span class="ba-label bad">قبل</span><p dir="auto">' + esc(f.example.before) + '</p></div>' +
-            '<div><span class="ba-label good">بعد</span><p dir="auto">' + esc(f.example.after) + '</p></div></div>';
-        }
-        var pen = f.penalty ? '<span class="pen">−' + faNum(f.penalty) + " نمره</span>" : "";
-        return '<div class="issue sev-' + f.severity + '">' +
-          '<div class="issue-head"><span class="sev-tag">' + sev + "</span><strong>" + esc(f.title) + "</strong>" + pen + levelChip(f.level) + "</div>" +
-          "<p>" + esc(f.detail) + "</p>" +
-          (f.fix ? '<p class="fix"><strong>راه‌حل:</strong> ' + esc(f.fix) + "</p>" : "") + ex + "</div>";
-      }).join("");
-    }
-
-    var strengthsHtml = res.strengths.length
-      ? '<h4>نقاط قوت</h4><ul class="strengths">' + res.strengths.map(function (s) {
-          return "<li><strong>" + esc(s.title) + "</strong>" + (s.detail ? "، " + esc(s.detail) : "") + "</li>";
-        }).join("") + "</ul>"
-      : "";
-
-    var infosHtml = "";
-    var infos = res.infos.filter(function (f) { return f.severity === "info"; });
-    if (infos.length) {
-      infosHtml = '<h4>نکته‌هایی که بدانی</h4>' + infos.map(function (f) {
-        return '<div class="info-note">' + levelChip(f.level) + "<strong>" + esc(f.title) + "</strong><p>" + esc(f.detail) + "</p></div>";
-      }).join("");
-    }
-
-    var barColor = "var(--green)"; /* Editorial: the meter is one green; the grade word carries the verdict. */
-
-    return '<div class="review-card">' +
-      '<div class="score-row"><div class="score-num" style="color:' + barColor + '">' + faNum(res.score) + '</div>' +
-      '<div class="score-side"><div class="score-out">از ۱۰۰</div><div class="grade">' + esc(res.grade) + "</div>" +
-      '<div class="score-meta">' + faNum(res.words) + " کلمه · حدود " + faNum(res.pages) + " صفحه · " + faNum(res.bullets) + " بولت · سابقه حدود " + faNum(res.yearsExp) + " سال</div></div></div>" +
-      '<div class="score-bar"><div class="score-fill" style="width:' + res.score + "%;background:" + barColor + '"></div></div>' +
-      strengthsHtml +
-      "<h4>مشکل‌ها و راه‌حل‌ها</h4>" + issuesHtml + infosHtml +
-      '<p class="src-note">این بررسی بر اساس ۱۳۸٬۵۸۰ پیام گروه Tech Immigrants است (۲۰۲۰ تا ۲۰۲۶). توصیه‌ها نظر اعضای جامعه‌اند، نه نتیجه تاییدشده؛ جایی که گروه اختلاف‌نظر داشته، هر دو طرف را نشان دادم.</p>' +
-      "</div>";
-  }
-
   function markReviewed() {
     if (!reviewed) {
       reviewed = true;
@@ -149,27 +99,17 @@
 
   function runReview(text, format, fileName) {
     lastResumeText = text;
-    var typing = addTyping();
-    setTimeout(function () {
-      typing.remove();
-      var res = ENGINE.analyzeResume(text, { format: format, fileName: fileName, template: text === SAMPLES.STRONG });
-      addBot(renderReview(res));
-      addBot("حالا می‌توانی از من بپرسی. مثلاً: «بولت‌هام چطوره؟» یا «طول رزومه‌م مناسبه؟» یا «برای آلمان عکس بذارم؟»");
-      showChips([
-        { label: "بولت‌هام چطوره؟", onClick: function () { ask("بولت‌هام چطوره؟"); } },
-        { label: "عدد لازم است؟", onClick: function () { ask("عدد در بولت‌ها لازم است؟"); } },
-        { label: "برای آلمان عکس بذارم؟", onClick: function () { ask("برای آلمان عکس بذارم؟"); } },
-        { label: "لینکدین چقدر مهم است؟", onClick: function () { ask("لینکدین چقدر مهم است؟"); } }
-      ]);
-      markReviewed();
-      /* AI-first: the deep review starts by itself right after the instant
-       * preview, for guests too (3/day) and signed-in users (20/day).
-       * Once per resume text; the AI button stays for a manual re-run. */
-      if (text !== lastAiReviewText) {
-        lastAiReviewText = text;
-        runAiReview(text);
-      }
-    }, 450);
+    /* The only review is the AI review (Reza 2026-12-08): no in-browser
+     * instant review anymore. A re-submit of the same text does not spend
+     * another AI call; a failed AI review can be retried by re-submitting,
+     * because lastAiReviewOk stays false on failure. */
+    if (text === lastAiReviewText && lastAiReviewOk) {
+      addBot("این رزومه را همین حالا بررسی کردم؛ نتیجه‌اش بالاتر در گفت‌وگوست.");
+      return;
+    }
+    lastAiReviewText = text;
+    lastAiReviewOk = false;
+    runAiReview(text);
   }
 
   /* ---------------- Q&A ---------------- */
@@ -314,7 +254,7 @@
         pendingFile = { text: text, format: "pdf", fileName: name };
         parsing.remove();
         fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی» بزن.";
-        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی» بزن تا بررسی‌اش کنم. خواندن فایل داخل همین مرورگر انجام می‌شود؛ بعد از «بررسی»، هوش مصنوعی هم عمیق بررسی می‌کند و برای آن متن به سرور فرستاده می‌شود.");
+        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی» بزن تا بررسی‌اش کنم. خواندن فایل داخل همین مرورگر انجام می‌شود؛ با «بررسی»، هوش مصنوعی بررسی‌اش می‌کند و برای آن متن به سرور فرستاده می‌شود.");
       });
     }).catch(function () {
       parsing.remove();
@@ -444,119 +384,6 @@
     }
   }
 
-  /* ---------------- sample gauge (landing) ----------------
-   * Real numbers: the weak sample is scored by the same engine that
-   * runs the chat review, so the gauge, checklist and scale bar can
-   * never drift from it. Checklist groups map engine check ids to
-   * the six rows; the badge is the count of issues in that group
-   * (error/warn only; infos are notes, not problems). */
-
-  var CHECK_GROUPS = [
-    { key: "ats", label: "خوانایی ATS", checks: ["ats"] },
-    { key: "experience", label: "سابقه کاری", checks: ["sections", "bulletsAchievement", "numbers", "actionVerbs", "bulletsCount", "dates", "overlap"] },
-    { key: "skills", label: "مهارت‌ها", checks: ["skills"] },
-    { key: "education", label: "تحصیلات", checks: ["education"] },
-    { key: "summary", label: "خلاصه", checks: ["summary"] },
-    { key: "contact", label: "هدر و اطلاعات تماس", checks: ["contact"] }
-  ];
-  var OTHER_LABELS = { personal: "اطلاعات شخصی", jobTitle: "عنوان شغلی", languages: "زبان", spelling: "املا", projects: "پروژه‌ها" };
-
-  function joinFa(items) {
-    if (items.length === 1) return items[0];
-    return items.slice(0, -1).join("، ") + " و " + items[items.length - 1];
-  }
-
-  function gaugeNeedlePos(score) {
-    var angle = (180 - score * 1.8) * Math.PI / 180;
-    return { x: 100 + 85 * Math.cos(angle), y: 105 - 85 * Math.sin(angle) };
-  }
-
-  (function fillSampleGauge() {
-    var scoreEl = document.getElementById("gaugeScore");
-    var gradeEl = document.getElementById("gaugeGrade");
-    var metaEl = document.getElementById("gaugeMeta");
-    var checksEl = document.getElementById("gaugeChecks");
-    var noteEl = document.getElementById("gaugeNote");
-    var markerEl = document.getElementById("gaugeScaleMarker");
-    var dotEl = document.getElementById("gaugeScaleDot");
-    var needleEl = document.getElementById("gaugeNeedle");
-    var topIssueEl = document.getElementById("gaugeTopIssue");
-    if (!scoreEl || !checksEl) return;
-    try {
-      var res = ENGINE.analyzeResume(SAMPLES.WEAK, { format: "paste", fileName: null });
-      scoreEl.textContent = faNum(res.score);
-      gradeEl.textContent = res.grade;
-      gradeEl.className = "grade-badge " + (res.score >= 70 ? "good" : res.score >= 50 ? "mid" : "bad");
-      if (metaEl) metaEl.textContent = "رزومه نمونه ضعیف · " + faNum(res.words) + " کلمه";
-      var grouped = {};
-      CHECK_GROUPS.forEach(function (g) { grouped[g.key] = 0; });
-      var others = [];
-      /* Only error/warn are problems. Infos are notes (e.g. «گیت‌هاب در
-       * هدر نیست»), not problems: they must not inflate the badges. */
-      var problems = res.issues.filter(function (f) { return f.severity === "error" || f.severity === "warn"; });
-      problems.forEach(function (f) {
-        var placed = false;
-        CHECK_GROUPS.forEach(function (g) {
-          if (g.checks.indexOf(f.check) !== -1) { grouped[g.key]++; placed = true; }
-        });
-        if (!placed) others.push(f.check);
-      });
-      checksEl.innerHTML = CHECK_GROUPS.map(function (g) {
-        var n = grouped[g.key];
-        var badge = n === 0
-          ? '<span class="check-badge good">✓<span class="sr-only">بدون ایراد</span></span>'
-          : '<span class="check-badge bad">' + faNum(n) + "</span>";
-        return '<li class="check-row"><span class="check-label">' + esc(g.label) + "</span>" + badge + "</li>";
-      }).join("");
-      if (noteEl) {
-        var note = "در مجموع " + faNum(problems.length) + " ایراد در این نمونه پیدا شد";
-        if (others.length) {
-          var labels = others.map(function (c) { return OTHER_LABELS[c] || c; });
-          note += "؛ " + faNum(others.length) + " تای دیگر در " + joinFa(labels) + " است";
-        }
-        note += ".";
-        noteEl.textContent = note;
-      }
-      var pos = Math.max(4, Math.min(96, res.score));
-      if (markerEl) { markerEl.style.left = pos + "%"; markerEl.textContent = faNum(res.score); }
-      if (dotEl) dotEl.style.left = pos + "%";
-      if (needleEl) {
-        var p = gaugeNeedlePos(res.score);
-        needleEl.setAttribute("cx", p.x.toFixed(1));
-        needleEl.setAttribute("cy", p.y.toFixed(1));
-      }
-      if (topIssueEl) topIssueEl.textContent = problems[0] ? problems[0].title : "ایرادی پیدا نشد";
-    } catch (err) {
-      if (topIssueEl) topIssueEl.textContent = "نمونه در گفت‌وگو قابل بررسی است.";
-    }
-  })();
-
-  /* ---------------- sample resume badge (landing) ----------------
-   * Same rule as the gauge: the strong sample is scored by the live
-   * engine, so the badge can never drift from it. The sample is a
-   * template on purpose, so it is scored with template: true: missing
-   * summary and placeholder dates are noted, not penalized. The ATS
-   * pill shows only when the engine finds no ATS error/warn on the
-   * strong sample. On engine error the badge stays "…" and the pill
-   * stays hidden: a number is never hardcoded. */
-  (function fillSampleResumeBadge() {
-    var badgeEl = document.getElementById("resumeScoreBadge");
-    var pillEl = document.getElementById("atsPill");
-    if (!badgeEl) return;
-    try {
-      var res = ENGINE.analyzeResume(SAMPLES.STRONG, { format: "paste", fileName: null, template: true });
-      badgeEl.textContent = faNum(res.score) + "٪";
-      if (pillEl) {
-        var atsBad = res.issues.some(function (f) {
-          return f.check === "ats" && (f.severity === "error" || f.severity === "warn");
-        });
-        pillEl.hidden = atsBad;
-      }
-    } catch (err) {
-      /* Leave the badge as "…" and the pill hidden. */
-    }
-  })();
-
   var strongSampleBtn2 = document.getElementById("strongSampleBtn2");
   if (strongSampleBtn2) {
     strongSampleBtn2.addEventListener("click", function () {
@@ -569,7 +396,7 @@
 
   function renderAiReview(review) {
     var score = typeof review.score === "number" ? review.score : null;
-    var barColor = "var(--green)"; /* Same as the instant review: one green meter. */
+    var barColor = "var(--green)"; /* One green meter; the grade word carries the verdict. */
     var scoreHtml = score === null ? "" :
       '<div class="score-row"><div class="score-num" style="color:' + barColor + '">' + faNum(score) + '</div>' +
       '<div class="score-side"><div class="score-out">از ۱۰۰</div><div class="grade">بررسی عمیق</div></div></div>' +
@@ -611,19 +438,19 @@
   }
 
   function runAiReview(forcedText) {
-    /* Freshest intent wins: an explicitly passed text (the auto-start after
-     * the instant review), then a pending file, then whatever is in the box,
-     * then the last reviewed resume (covers the file case: after the
-     * instant review the box is empty and the file is consumed, but the
-     * AI still needs its text). The Worker sends this text with the
-     * system prompt distilled from the Tech Immigrants analysis.
-     * Guests use it too (3/day per IP); sign-in raises the cap to 20/day. */
+    /* Freshest intent wins: an explicitly passed text (from runReview),
+     * then a pending file, then whatever is in the box, then the last
+     * reviewed resume (covers the file case: after a file review the box
+     * is empty and the file is consumed, but the AI still needs its
+     * text). The Worker sends this text with the system prompt distilled
+     * from the Tech Immigrants analysis. Guests use it too (3/day per
+     * IP); sign-in raises the cap to 20/day. */
     var text = forcedText || (pendingFile ? pendingFile.text : (inputEl.value.trim() || lastResumeText));
     if (!text || text.length < 80) {
-      addBot("برای بررسی عمیق، اول متن کامل رزومه را بچسبان یا یک فایل PDF یا Word انتخاب کن (حداقل ۸۰ کاراکتر).");
+      addBot("برای بررسی، اول متن کامل رزومه را بچسبان یا یک فایل PDF یا Word انتخاب کن (حداقل ۸۰ کاراکتر).");
       return;
     }
-    var typing = addTyping("در حال بررسی عمیق");
+    var typing = addTyping("در حال بررسی");
     window.RESUMATO_AUTH.apiFetch("/api/review", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -633,32 +460,39 @@
       if (res.status === 200) {
         return res.json().then(function (body) {
           if (!body || !body.review) throw new Error("bad review payload");
+          lastAiReviewOk = true;
           addBot(renderAiReview(body.review));
-          addBot("بررسی عمیق تمام شد. اگر سؤالی داری، همین‌جا بپرس.");
+          addBot("بررسی تمام شد. حالا می‌توانی از من بپرسی. مثلاً: «بولت‌هام چطوره؟» یا «طول رزومه‌م مناسبه؟» یا «برای آلمان عکس بذارم؟»");
+          showChips([
+            { label: "بولت‌هام چطوره؟", onClick: function () { ask("بولت‌هام چطوره؟"); } },
+            { label: "عدد لازم است؟", onClick: function () { ask("عدد در بولت‌ها لازم است؟"); } },
+            { label: "برای آلمان عکس بذارم؟", onClick: function () { ask("برای آلمان عکس بذارم؟"); } },
+            { label: "لینکدین چقدر مهم است؟", onClick: function () { ask("لینکدین چقدر مهم است؟"); } }
+          ]);
           markReviewed();
           loadHistory();
         });
       }
       if (res.status === 401) {
-        addBot("نشست ورودت تمام شده است. دوباره وارد شو تا بررسی عمیق انجام شود.");
+        addBot("نشست ورودت تمام شده است. دوباره وارد شو تا بررسی انجام شود.");
         window.RESUMATO_AUTH.openAuth("ai", function () { runAiReview(); });
         return;
       }
       return res.json().catch(function () { return null; }).then(function (body) {
-        var msg = (body && body.error) ? body.error : "بررسی عمیق انجام نشد.";
+        var msg = (body && body.error) ? body.error : "چت با هوش مصنوعی انجام نشد.";
         if (res.status === 429) {
-          var capMsg = msg + " سقف روزانه بررسی عمیق تمام شده است؛ فردا دوباره امتحان کن یا همین حالا از بررسی فوری استفاده کن.";
+          var capMsg = msg + " سقف روزانه بررسی تمام شده است؛ فردا دوباره امتحان کن.";
           if (!window.RESUMATO_AUTH || !window.RESUMATO_AUTH.isAuthed()) {
             capMsg += " با ورود با گوگل، سقف روزانه‌ات ۲۰ بررسی می‌شود.";
           }
           addBot(capMsg);
         } else {
-          addBot(msg + " دوباره امتحان کن، یا از بررسی فوری استفاده کن.");
+          addBot(msg + " دوباره امتحان کن.");
         }
       });
     }).catch(function () {
       typing.remove();
-      addBot("به سرور بررسی عمیق وصل نشدم. اینترنت را چک کن و دوباره امتحان کن، یا از بررسی فوری استفاده کن.");
+      addBot("به سرور بررسی وصل نشدم. اینترنت را چک کن و دوباره امتحان کن.");
     });
   }
 
@@ -704,7 +538,6 @@
     });
   }
 
-  aiReviewBtn.addEventListener("click", function () { runAiReview(); });
 
   /* ---------------- Review history ----------------
    * Account feature, not auth: it only calls window.RESUMATO_AUTH
@@ -844,7 +677,7 @@
   addBot(
     "سلام! من <strong>Rezomeh</strong> هستم؛ رزومه‌ات را بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants بررسی می‌کنم." +
     "<br><br>متن رزومه‌ات را اینجا بچسبان، یا یک فایل PDF یا Word انتخاب کن. من نمره می‌دهم، نقطه‌های قوت را می‌گویم و هر ایراد را با راه‌حل و مثال قبل/بعد نشان می‌دهم." +
-    "<br><br><strong>مهم:</strong> بررسی فوری هیچ‌وقت از این مرورگر خارج نمی‌شود؛ نه ثبت‌نامی، نه هزینه‌ای. بعد از آن، هوش مصنوعی هم به‌صورت خودکار عمیق بررسی می‌کند و برای آن متن به سرور فرستاده می‌شود؛ بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود."
+    "<br><br><strong>مهم:</strong> هوش مصنوعی بررسی‌اش می‌کند؛ متن برای بررسی به سرور فرستاده می‌شود. بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود و سابقه‌ات می‌ماند."
   );
   showChips([
     { label: "این ابزار رایگان است؟", onClick: function () { ask("این ابزار رایگان است؟"); } }

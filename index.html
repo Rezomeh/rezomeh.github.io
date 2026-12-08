@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rezomeh | بررسی رزومه</title>
-<meta name="description" content="Rezomeh: بررسی رایگان رزومه بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants. نمره، ایرادها و راه‌حل؛ بررسی فوری داخل مرورگر شما، بررسی عمیق با هوش مصنوعی.">
+<meta name="description" content="Rezomeh: بررسی رایگان رزومه با هوش مصنوعی بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants. نمره، ایرادها و راه‌حل.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
 
   <!-- ============ LANDING view ============ -->
   <div id="view-landing">
-    <!-- Hero: editorial headline + live sample gauge card -->
+    <!-- Hero: editorial headline + AI-reviewed sample gauge card -->
     <section class="hero" aria-label="معرفی Rezomeh">
       <div class="hero-text">
         <h1>نمره‌ی رزومه‌ات <span class="accent-word">چنده؟</span></h1>
@@ -53,7 +53,7 @@
         <div class="hero-cta">
           <button id="ctaStart" type="button" class="btn btn-solid btn-big">رزومه‌ام را بررسی کن</button>
         </div>
-        <p class="hero-privacy">بررسی فوری داخل همین مرورگر انجام می‌شود؛ برای بررسی عمیق با هوش مصنوعی، متن رزومه‌ات به سرور فرستاده می‌شود.</p>
+        <p class="hero-privacy">بررسی با هوش مصنوعی انجام می‌شود؛ متن رزومه‌ات برای بررسی به سرور فرستاده می‌شود.</p>
       </div>
       <div class="gauge-card" id="sampleGauge" aria-label="نمونه بررسی یک رزومه ضعیف">
         <div class="gauge-top">
@@ -66,41 +66,47 @@
               </linearGradient>
             </defs>
             <path d="M 15 105 A 85 85 0 0 1 185 105" pathLength="100" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round"></path>
-            <circle id="gaugeNeedle" cx="76" cy="23" r="8" fill="#ffffff" stroke="#0b3b2e" stroke-width="3"></circle>
+            <circle id="gaugeNeedle" cx="55" cy="33" r="8" fill="#ffffff" stroke="#0b3b2e" stroke-width="3"></circle>
           </svg>
-          <div class="gauge-score"><span id="gaugeScore">۴۱</span><span class="gauge-pct">٪</span></div>
+          <div class="gauge-score"><span id="gaugeScore">۳۲</span><span class="gauge-pct">٪</span></div>
           <p class="gauge-label">نمره رزومه</p>
           <p class="gauge-grade"><span class="grade-badge bad" id="gaugeGrade">نیاز به بازنویسی</span></p>
-          <p class="gauge-meta" id="gaugeMeta">رزومه نمونه ضعیف</p>
+          <p class="gauge-meta" id="gaugeMeta">رزومه نمونه ضعیف · ۱۹۰ کلمه</p>
         </div>
-        <ul class="check-list" id="gaugeChecks"></ul>
-        <p class="check-note" id="gaugeNote"></p>
+        <ul class="check-list" id="gaugeChecks">
+          <li class="check-row"><span class="check-label">اطلاعات شخصی اضافه: سن، جنسیت، وضعیت تاهل</span><span class="check-badge bad">خطا</span></li>
+          <li class="check-row"><span class="check-label">بولت‌ها شرح وظیفه‌اند، نه دستاورد</span><span class="check-badge bad">خطا</span></li>
+          <li class="check-row"><span class="check-label">هیچ عدد یا متریکی در رزومه نیست</span><span class="check-badge bad">خطا</span></li>
+          <li class="check-row"><span class="check-label">مهارت‌ها: لیست ۳۷ موردی، دسته‌بندی‌نشده و غیرقابل‌باور</span><span class="check-badge bad">خطا</span></li>
+          <li class="check-row"><span class="check-label">تاریخ‌ها فقط سال است و هم‌پوشانی با تحصیل توضیح داده نشده</span><span class="check-badge bad">خطا</span></li>
+          <li class="check-row"><span class="check-label">سرصفحه: عنوان شغلی نیست، تماس چندخطی است، لینک‌ها خام و طولانی‌اند</span><span class="check-badge warn">هشدار</span></li>
+        </ul>
+        <p class="check-note" id="gaugeNote">هوش مصنوعی در این نمونه ۱۰ ایراد پیدا کرد: ۵ خطای جدی، ۳ هشدار و ۲ نکته؛ و ۴ نقطه قوت دید.</p>
         <div class="scale-bar" dir="ltr">
           <div class="scale-track" aria-hidden="true"></div>
-          <span class="scale-dot" id="gaugeScaleDot" aria-hidden="true"></span>
-          <div class="scale-marker" id="gaugeScaleMarker" aria-hidden="true">۴۱</div>
+          <span class="scale-dot" id="gaugeScaleDot" style="left:32%" aria-hidden="true"></span>
+          <div class="scale-marker" id="gaugeScaleMarker" style="left:32%" aria-hidden="true">۳۲</div>
           <div class="scale-ticks" aria-hidden="true"><span style="left:0%">0</span><span style="left:30%">30</span><span style="left:60%">60</span><span style="left:75%">75</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
         </div>
-        <p class="gauge-top-issue">بزرگ‌ترین ایراد این نمونه: <strong id="gaugeTopIssue">در حال بررسی…</strong></p>
+        <p class="gauge-top-issue">بزرگ‌ترین ایراد این نمونه: <strong id="gaugeTopIssue">اطلاعات شخصی اضافه: سن، جنسیت، وضعیت تاهل</strong></p>
       </div>
     </section>
 
-    <!-- Sample resume card: the real strong sample, score filled live -->
+    <!-- Sample resume card: the real strong sample, AI score 57 -->
     <section class="sample-resume" aria-label="نمونه رزومه قوی">
       <p class="section-eyebrow">نمونه‌ی واقعی</p>
       <h2>رزومه‌ی <span class="accent-word">خوب</span> چه شکلیه؟</h2>
-      <p class="sample-resume-intro">این قالب کلی یک رزومه‌ی فرانت‌اند است؛ همان فایلی که به‌عنوان نمونه گذاشتیم. تاریخ‌ها و جای خالی‌ها عمداً پر نشده‌اند تا با اطلاعات خودت پرشان کنی؛ برای همین موتور برای نداشتن خلاصه و مشخص نبودن تاریخ از آن نمره کم نمی‌کند و به آن ۷۹ از ۱۰۰ می‌دهد.</p>
+      <p class="sample-resume-intro">این قالب کلی یک رزومه‌ی فرانت‌اند است؛ همان فایلی که به‌عنوان نمونه گذاشتیم. تاریخ‌ها و جای خالی‌ها عمداً پر نشده‌اند تا با اطلاعات خودت پرشان کنی؛ هوش مصنوعی به این قالب ۵۷ از ۱۰۰ می‌دهد و بزرگ‌ترین ایرادش تاریخ‌ها و معرفی شرکت‌های placeholder است.</p>
       <div class="sample-resume-grid">
         <div class="resume-showcase">
           <div class="resume-card resume-card-image" dir="ltr" lang="en">
             <a href="assets/sample-resume.jpg" target="_blank" rel="noopener"><img src="assets/sample-resume.jpg" alt="نمونه‌ی واقعی رزومه فرانت‌اند دولوپر" class="resume-image"></a>
             <p class="resume-image-hint" dir="rtl" lang="fa">برای خواندن کامل رزومه، روی تصویر بزن.</p>
           </div>
-          <p class="ats-pill" id="atsPill" hidden>✓ ATS قبول شد</p>
-          <p class="resume-score-badge"><span>نمره</span><strong id="resumeScoreBadge">…</strong></p>
+          <p class="resume-score-badge"><span>نمره</span><strong id="resumeScoreBadge">۵۷٪</strong></p>
         </div>
         <div class="sample-resume-side">
-          <p>موتور به این قالب ۷۹ می‌دهد. نقطه‌ی قوتش بولت‌های دستاوردمحور با عدد است؛ ۶۰٪ عملکرد بهتر و ۱۰۰٪ تحویل به‌موقع، و تجربه‌ی واقعی در اسنپ با ۴۸ میلیون کاربر. ایرادهایش: ۲۶ مهارت در یک لیست آمده، بخش پروژه و زبان جدا ندارد و یک شغل ۶ بولت دارد. خلاصه و تاریخ‌ها جای قالب‌اند و نمره کم نمی‌کنند. با دکمه‌ی زیر، همین متن را در گفت‌وگو بررسی کن و همه‌ی ایرادها را با راه‌حل ببین.</p>
+          <p>هوش مصنوعی به این قالب ۵۷ می‌دهد. ساختار کلی و ترتیب بخش‌ها درست است و بولت‌ها با فعل کنشی شروع می‌شوند، ولی رزومه نیمه‌کاره است: تاریخ‌ها و معرفی دو شرکت placeholder مانده‌اند و همین‌ها در ATS و نگاه ۱۰ ثانیه‌ای ریکروتر بدترین تاثیر را می‌گذارند. مهارت‌ها هم در یک لیست ۲۵ آیتمی بدون دسته‌بندی آمده‌اند و عددهای «۶۰٪» و «۱۰۰٪» قابل دفاع نیستند. با دکمه‌ی زیر، همین متن را در گفت‌وگو بررسی کن و همه‌ی ایرادها را با راه‌حل ببین.</p>
           <button id="strongSampleBtn2" type="button" class="btn btn-solid">این رزومه را بررسی کن</button>
         </div>
       </div>
@@ -118,13 +124,13 @@
         </li>
         <li>
           <span class="step-num" aria-hidden="true">۰۲</span>
-          <h3>بررسی فوری را ببین</h3>
-          <p>نمره می‌گیری و هر ایراد را با راه‌حل و مثال قبل و بعد می‌بینی؛ بدون ثبت‌نام.</p>
+          <h3>بررسی با هوش مصنوعی را ببین</h3>
+          <p>هوش مصنوعی نمره می‌دهد و هر ایراد را با راه‌حل می‌بینی؛ بدون ثبت‌نام.</p>
         </li>
         <li>
           <span class="step-num" aria-hidden="true">۰۳</span>
           <h3>اصلاح کن و دوباره بسنج</h3>
-          <p>با مثال‌های قبل و بعد رزومه را درست کن و دوباره بررسی‌اش کن تا نمره‌اش بالا برود.</p>
+          <p>با راه‌حل‌ها رزومه را درست کن و دوباره بررسی‌اش کن تا نمره‌اش بالا برود.</p>
         </li>
       </ol>
     </section>
@@ -153,19 +159,19 @@
       <h2>سؤال‌های <span class="accent-word">پرتکرار</span></h2>
       <details>
         <summary>بررسی رزومه رایگان است؟</summary>
-        <p>بله. بررسی فوری کاملاً رایگان است و برای همیشه رایگان می‌ماند. هیچ‌وقت کسی به‌خاطر پول از بررسی محروم نمی‌شود.</p>
+        <p>بله. بررسی با هوش مصنوعی کاملاً رایگان است و برای همیشه رایگان می‌ماند. هیچ‌وقت کسی به‌خاطر پول از بررسی محروم نمی‌شود.</p>
       </details>
       <details>
         <summary>رزومه‌ام آپلود می‌شود؟</summary>
-        <p>برای بررسی فوری، نه. بررسی فوری داخل همین مرورگر انجام می‌شود و متن رزومه هیچ‌جا فرستاده نمی‌شود. ولی بعد از بررسی فوری، هوش مصنوعی هم به‌صورت خودکار عمیق بررسی می‌کند و برای آن، متن به سرور فرستاده می‌شود.</p>
+        <p>بررسی با هوش مصنوعی انجام می‌شود و برای آن، متن رزومه‌ات به سرور فرستاده می‌شود. خواندن فایل PDF یا Word داخل همین مرورگر انجام می‌شود و فایل هیچ‌جا آپلود نمی‌شود.</p>
       </details>
       <details>
-        <summary>بررسی عمیق با هوش مصنوعی چیست؟</summary>
-        <p>یک بررسی دوم و عمیق‌تر است که با هوش مصنوعی انجام می‌شود. برای استفاده از آن باید وارد شوی؛ ورود رایگان است و بررسی عمیق سقف روزانه دارد. بررسی فوری بدون ورود هم همیشه در دسترس است.</p>
+        <summary>بررسی چطور انجام می‌شود؟</summary>
+        <p>یک بررسی است، با هوش مصنوعی: متن رزومه‌ات را می‌فرستی، نمره می‌گیری و هر ایراد را با راه‌حل می‌بینی. بدون ورود هم کار می‌کند؛ ورود رایگان است و سقف روزانه‌ات را از ۳ به ۲۰ بررسی می‌رساند.</p>
       </details>
       <details>
         <summary>چرا باید وارد شوم؟</summary>
-        <p>ورود فقط برای این است که بدانیم چه کسی از بررسی عمیق استفاده می‌کند و سقف روزانه رعایت شود. ورود برای پول گرفتن نیست؛ هیچ اشتراک و پرداختی در کار نیست.</p>
+        <p>ورود سقف روزانه‌ات را بالا می‌برد، سابقه‌ی بررسی‌هایت را نگه می‌دارد و چت با هوش مصنوعی درباره‌ی رزومه‌ات را باز می‌کند. ورود برای پول گرفتن نیست؛ هیچ اشتراک و پرداختی در کار نیست.</p>
       </details>
     </section>
 
@@ -183,7 +189,7 @@
 
     <section class="landing-final" aria-label="شروع بررسی">
       <h2>رزومه‌ی <span class="accent-word-light">خوب</span> از همین‌جا شروع می‌شود</h2>
-      <p>رایگان است و همیشه رایگان می‌ماند؛ بررسی فوری بدون ثبت‌نام.</p>
+      <p>رایگان است و همیشه رایگان می‌ماند؛ بررسی با هوش مصنوعی، بدون ثبت‌نام.</p>
       <button id="ctaStartBottom" type="button" class="btn btn-solid btn-big">رزومه‌ام را بررسی کن</button>
     </section>
   </div>
@@ -208,10 +214,6 @@
           <span id="fileName" class="file-name" role="status"></span>
           <span id="charCount" class="char-count"></span>
           <button id="sendBtn" type="button" class="btn btn-solid">بررسی</button>
-        </div>
-        <div class="composer-row">
-          <button id="aiReviewBtn" type="button" class="btn btn-ghost">بررسی عمیق با هوش مصنوعی</button>
-          <span class="ai-note">برای بررسی عمیق باید وارد شوی؛ رایگان است و سقف روزانه دارد.</span>
         </div>
       </div>
     </section>
@@ -291,7 +293,7 @@
   </div>
 
   <footer class="footer">
-    <p>Rezomeh، رایگان؛ بررسی فوری بدون ثبت‌نام داخل همین مرورگر انجام می‌شود.</p>
+    <p>Rezomeh، رایگان؛ بررسی با هوش مصنوعی، بدون ثبت‌نام.</p>
   </footer>
 </main>
 
@@ -300,7 +302,6 @@
 <script src="config.js"></script>
 <script src="anon.js"></script>
 <script src="rules.js"></script>
-<script src="engine.js"></script>
 <script src="samples.js"></script>
 <script src="auth.js"></script>
 <script src="app.js"></script>
