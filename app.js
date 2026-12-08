@@ -27,6 +27,7 @@
 
   var reviewed = false;
   var pendingFile = null; // { text, format, fileName }
+  var lastResumeText = ""; // text of the last reviewed resume (paste or file), so the AI review can reuse it after the box is cleared
 
   var faNum = function (n) { return Number(n).toLocaleString("fa-IR"); };
 
@@ -137,12 +138,14 @@
   function markReviewed() {
     if (!reviewed) {
       reviewed = true;
+      sendBtn.textContent = "چت";
       supportEl.hidden = false;
       supportEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
 
   function runReview(text, format, fileName) {
+    lastResumeText = text;
     var typing = addTyping();
     setTimeout(function () {
       typing.remove();
@@ -198,6 +201,15 @@
     }
     if (!text) {
       addBot("اول متن رزومه‌ات را اینجا بچسبان یا یک فایل PDF یا Word انتخاب کن. می‌توانی از دکمه‌های «رزومه نمونه» هم استفاده کنی تا ببینی چطور کار می‌کند.");
+      return;
+    }
+    if (reviewed && text.length < 80) {
+      /* After the first review the composer is a chat: a short message
+       * is a question, not a new resume. Longer pastes still start a
+       * fresh review (a second resume is long; a question is short). */
+      inputEl.value = "";
+      updateCount();
+      ask(text);
       return;
     }
     if (text.length < 80) {
@@ -285,8 +297,8 @@
         }
         pendingFile = { text: text, format: "pdf", fileName: name };
         parsing.remove();
-        fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی کن» بزن.";
-        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی کن» بزن تا بررسی‌اش کنم. متن فایل هیچ‌جا فرستاده نمی‌شود؛ همه‌چیز داخل همین مرورگر انجام می‌شود.");
+        fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی» بزن.";
+        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی» بزن تا بررسی‌اش کنم. متن فایل هیچ‌جا فرستاده نمی‌شود؛ همه‌چیز داخل همین مرورگر انجام می‌شود.");
       });
     }).catch(function () {
       parsing.remove();
@@ -308,8 +320,8 @@
       }
       pendingFile = { text: result.value, format: "docx", fileName: name };
       parsing.remove();
-      fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی کن» بزن.";
-      addBot("فایل Word خوانده شد. یک نکته از گروه: نسخه نهایی را همیشه PDF بفرست، هرگز Word. روی «بررسی کن» بزن.");
+      fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی» بزن.";
+      addBot("فایل Word خوانده شد. یک نکته از گروه: نسخه نهایی را همیشه PDF بفرست، هرگز Word. روی «بررسی» بزن.");
     }).catch(function () {
       parsing.remove();
       fileEl.value = "";
@@ -325,7 +337,7 @@
   function loadStrongSample() {
     inputEl.value = SAMPLES.STRONG;
     updateCount();
-    addBot("رزومه نمونه قوی را در کادر گذاشتم. روی «بررسی کن» بزن تا ببینی چه نمره‌ای می‌گیرد.");
+    addBot("رزومه نمونه قوی را در کادر گذاشتم. روی «بررسی» بزن تا ببینی چه نمره‌ای می‌گیرد.");
     inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
@@ -583,7 +595,12 @@
   }
 
   function runAiReview() {
-    var text = pendingFile ? pendingFile.text : inputEl.value.trim();
+    /* Freshest intent wins: a pending file, then whatever is in the box,
+     * then the last reviewed resume (covers the file case: after the
+     * instant review the box is empty and the file is consumed, but the
+     * AI still needs its text). The Worker sends this text with the
+     * system prompt distilled from the Tech Immigrants analysis. */
+    var text = pendingFile ? pendingFile.text : (inputEl.value.trim() || lastResumeText);
     if (!text || text.length < 80) {
       addBot("برای بررسی عمیق، اول متن کامل رزومه را بچسبان یا یک فایل PDF یا Word انتخاب کن (حداقل ۸۰ کاراکتر).");
       return;
