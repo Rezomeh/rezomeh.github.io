@@ -329,14 +329,40 @@
     inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  /* ---------------- support placeholder ---------------- */
+  /* ---------------- donation copy buttons ----------------
+   * Each .donate-copy button copies its data-copy value: the full
+   * wallet address, or the card number without spaces. */
 
-  var supportBtn = document.getElementById("supportBtn");
-  if (supportBtn) {
-    supportBtn.addEventListener("click", function () {
-      addBot("ممنون که به حمایت فکر می‌کنی. فعلاً لینک پرداخت تنظیم نشده است؛ وقتی رضا لینک را اضافه کند، اینجا فعال می‌شود. بررسی رزومه همیشه رایگان می‌ماند.");
-    });
+  function copyText(value, done) {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () { done(true); }, function () { done(false); });
+        return;
+      }
+      if (typeof document.execCommand === "function" && document.body) {
+        var ta = document.createElement("textarea");
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+        return;
+      }
+    } catch (err) { /* fall through to failure */ }
+    done(false);
   }
+
+  var donateCopyBtns = (typeof document.querySelectorAll === "function") ? document.querySelectorAll(".donate-copy") : [];
+  donateCopyBtns.forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy") || "", function (ok) {
+        btn.textContent = ok ? "کپی شد" : "کپی نشد؛ دستی کپی کن";
+        setTimeout(function () { btn.textContent = label; }, 2000);
+      });
+    });
+  });
 
   /* ---------------- views: landing <-> app ---------------- */
 

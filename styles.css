@@ -958,6 +958,27 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .support-card .btn-solid:hover { background: #ffffff; }
 .support-note { font-size: 14px; color: var(--strip-sub); margin: 10px 0 0 !important; }
 
+/* ---------- donation options inside the support card ---------- */
+.donate-note { font-size: 14px; color: var(--strip-sub); }
+.donate-group-title {
+  margin: 18px 0 10px; font-family: var(--font-display); font-size: 19px; font-weight: 900; color: var(--cream);
+}
+.donate-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.donate-row {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  background: #ffffff; color: var(--green);
+  border-radius: 12px; padding: 12px 14px;
+}
+.donate-name { font-size: 15px; font-weight: 900; }
+.donate-ticker { font-size: 13px; font-weight: 700; color: var(--muted); }
+.donate-chains { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.donate-addr {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px; line-height: 1.6; color: var(--ink-warm);
+  overflow-wrap: anywhere; background: none; border: none; padding: 0;
+}
+.donate-copy { align-self: flex-start; min-height: 40px; padding: 6px 14px; font-size: 14px; }
+
 /* ---------- footer: dark green band, shared chrome ---------- */
 .footer {
   margin: 0 calc(50% - 50vw) -28px;
