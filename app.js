@@ -117,31 +117,6 @@
     runAiReview(text);
   }
 
-  /* ---------------- Q&A ---------------- */
-
-  function answerQuestion(q) {
-    var query = q.toLowerCase();
-    var best = null, bestHits = 0;
-    RULES.QA.forEach(function (entry) {
-      var hits = 0;
-      entry.keys.forEach(function (k) {
-        if (query.indexOf(k.toLowerCase()) !== -1) hits++;
-      });
-      if (hits > bestHits) { bestHits = hits; best = entry; }
-    });
-    if (!best) best = RULES.FALLBACK;
-    return '<div class="qa"><div class="qa-head"><strong>' + esc(best.title) + "</strong>" + levelChip(best.level) + "</div><p>" + esc(best.answer) + "</p></div>";
-  }
-
-  function ask(q) {
-    addUser(q);
-    var typing = addTyping();
-    setTimeout(function () {
-      typing.remove();
-      addBot(answerQuestion(q));
-    }, 350);
-  }
-
   /* ---------------- input handling ---------------- */
 
   function submitResume() {
@@ -678,6 +653,7 @@
       { label: "کاربران ثبت‌نام‌شده", tag: "دقیق", value: s.registered_users },
       { label: "کاربران ناشناس وب", tag: "تقریبی", value: s.anonymous_web_users },
       { label: "کاربران ناشناس تلگرام", tag: "تقریبی", value: s.anonymous_bot_users },
+      { label: "رزومه‌های بررسی‌شده", tag: "", value: s.ai_reviews_completed },
       { label: "بررسی‌های وب", tag: "", value: reviews.web },
       { label: "بررسی‌های تلگرام", tag: "", value: reviews.bot },
       { label: "بررسی‌های عمیق با هوش مصنوعی", tag: "", value: s.ai_reviews_total }
@@ -720,9 +696,9 @@
       "<br><br>متن رزومه‌ات را اینجا بچسبان، یا یک فایل PDF یا Word انتخاب کن. من نمره می‌دهم، نقطه‌های قوت را می‌گویم و هر ایراد را با راه‌حل و مثال قبل/بعد نشان می‌دهم." +
       "<br><br><strong>مهم:</strong> هوش مصنوعی بررسی‌اش می‌کند؛ متن برای بررسی به سرور فرستاده می‌شود. بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود و سابقه‌ات می‌ماند."
     );
-    showChips([
-      { label: "این ابزار رایگان است؟", onClick: function () { ask("این ابزار رایگان است؟"); } }
-    ]);
+    /* No chips before a review (Reza 2026-12-08: the «این ابزار رایگان
+     * است؟» button is gone). The chips appear after the first review. */
+    showChips([]);
   }
 
   /* New chat / delete chat (Reza 2026-12-08): both reset the current
