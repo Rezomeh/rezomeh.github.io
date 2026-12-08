@@ -30,7 +30,7 @@
     <span id="authUserEmail" class="auth-email" hidden></span>
     <button id="telegramBtn" type="button" class="btn btn-ghost btn-small" hidden>اتصال تلگرام</button>
     <button id="logoutBtn" type="button" class="btn btn-ghost btn-small" hidden>خروج</button>
-    <button id="authBtn" type="button" class="btn btn-solid btn-small">ورود / ثبت‌نام</button>
+    <button id="authBtn" type="button" class="btn btn-google btn-small"><span class="google-g" aria-hidden="true">G</span>ادامه با گوگل</button>
     <span id="authStatus" class="auth-status" role="status"></span>
   </div>
   <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="باز کردن منو"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
@@ -252,31 +252,6 @@
     <button id="telegramCopyBtn" type="button" class="btn btn-solid" hidden>کپی لینک</button>
     <button id="telegramCloseBtn" type="button" class="btn btn-ghost">بستن</button>
   </div>
-</dialog>
-
-<!-- Auth dialog -->
-<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
-  <form id="authForm" method="dialog" novalidate>
-    <h2 id="authTitle">ورود / ثبت‌نام</h2>
-    <p id="authContext" class="auth-context">ورود فقط برای بررسی عمیق با هوش مصنوعی لازم است. بررسی فوری بدون ورود کار می‌کند.</p>
-    <button id="googleSignInBtn" type="button" class="btn btn-google"><span class="google-g" aria-hidden="true">G</span>ورود با گوگل</button>
-    <p class="auth-divider">یا با ایمیل ادامه بده</p>
-    <div class="auth-mode" role="group" aria-label="نوع ورود">
-      <button id="modeLogin" type="button" class="btn btn-ghost auth-mode-btn" aria-pressed="true">ورود</button>
-      <button id="modeRegister" type="button" class="btn btn-ghost auth-mode-btn" aria-pressed="false">ثبت‌نام</button>
-    </div>
-    <label class="auth-label" for="authEmail">ایمیل</label>
-    <input id="authEmail" type="email" class="auth-input" dir="ltr" autocomplete="email" required>
-    <label class="auth-label" for="authPassword">گذرواژه</label>
-    <input id="authPassword" type="password" class="auth-input" dir="ltr" autocomplete="current-password" minlength="8" required>
-    <p class="auth-hint">گذرواژه حداقل ۸ کاراکتر.</p>
-    <p id="authError" class="auth-error" role="alert" hidden></p>
-    <div class="auth-actions">
-      <button id="authSubmit" type="submit" class="btn btn-solid">وارد شو</button>
-      <button id="authClose" type="button" class="btn btn-ghost">بستن</button>
-    </div>
-    <p class="auth-note">ورود با گوگل یا ایمیل رایگان است. بررسی عمیق سقف روزانه دارد و هیچ اشتراک و پرداختی در کار نیست.</p>
-  </form>
 </dialog>
 
 <script src="config.js"></script>

@@ -210,6 +210,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .auth-email { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; max-width: 220px; }
 .auth-status { font-size: 13px; color: var(--muted); }
+.auth-area .btn-google { width: auto; }
 
 /* ---------- buttons: editorial, deep green ---------- */
 .btn {
@@ -1001,22 +1002,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .auth-dialog::backdrop { background: rgba(11, 59, 46, 0.6); }
 .auth-dialog h2 { margin: 0 0 6px; font-family: var(--font-display); font-size: 24px; font-weight: 900; }
 .auth-context { font-size: 15px; color: var(--muted-warm); margin: 0 0 14px; }
-.auth-mode { display: flex; gap: 8px; margin-bottom: 16px; }
-.auth-mode-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #ffffff; }
-.auth-label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-.auth-input {
-  width: 100%;
-  border: 1px solid var(--line-warm);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-family: inherit;
-  font-size: 16px;
-  background: #ffffff;
-  color: var(--ink-warm);
-  margin-bottom: 12px;
-}
-.auth-input:focus { outline: 3px solid var(--green-mid); outline-offset: 1px; border-color: var(--green-mid); }
-.auth-hint { font-size: 13px; color: var(--muted-warm); margin: -6px 0 12px; }
 .auth-error {
   color: var(--red);
   font-weight: 900;
@@ -1029,7 +1014,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   margin: 0 0 12px;
 }
 .auth-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.auth-note { font-size: 14px; color: var(--muted-warm); margin: 14px 0 0; }
 
 /* Google sign-in: primary button, white, green border, soft shadow. */
 .btn-google {
@@ -1047,16 +1031,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .btn-google:hover { background: var(--green-soft); box-shadow: 0 6px 18px rgba(11, 59, 46, 0.16); }
 .btn-google:active { transform: translate(0, 2px); box-shadow: 0 2px 8px rgba(11, 59, 46, 0.12); }
 .btn-google .google-g { font-family: var(--font-display); font-size: 22px; font-weight: 900; color: var(--green); }
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0;
-  font-size: 14px;
-  color: var(--muted-warm);
-  text-align: center;
-}
-.auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line-warm); }
 
 /* ---------- telegram dialog ---------- */
 .auth-status-line { font-size: 15px; margin: 0 0 12px; }
