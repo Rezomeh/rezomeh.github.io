@@ -1,5 +1,7 @@
 /* Rezomeh: chat UI + file parsing.
- * 100% client-side. Resume text never leaves the browser.
+ * The instant review is client-side. The AI deep review sends the resume
+ * text to the Worker (and OpenRouter), automatically after the instant
+ * review, or when the AI button is pressed.
  */
 (function () {
   "use strict";
@@ -28,6 +30,7 @@
   var reviewed = false;
   var pendingFile = null; // { text, format, fileName }
   var lastResumeText = ""; // text of the last reviewed resume (paste or file), so the AI review can reuse it after the box is cleared
+  var lastAiReviewText = ""; // resume text the AI deep review already ran for (auto-start once per text)
 
   var faNum = function (n) { return Number(n).toLocaleString("fa-IR"); };
 
@@ -138,7 +141,7 @@
   function markReviewed() {
     if (!reviewed) {
       reviewed = true;
-      sendBtn.textContent = "چت";
+      sendBtn.textContent = "ارسال";
       supportEl.hidden = false;
       supportEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -159,6 +162,13 @@
         { label: "لینکدین چقدر مهم است؟", onClick: function () { ask("لینکدین چقدر مهم است؟"); } }
       ]);
       markReviewed();
+      /* AI-first: the deep review starts by itself right after the instant
+       * preview, for guests too (3/day) and signed-in users (20/day).
+       * Once per resume text; the AI button stays for a manual re-run. */
+      if (text !== lastAiReviewText) {
+        lastAiReviewText = text;
+        runAiReview(text);
+      }
     }, 450);
   }
 
@@ -205,11 +215,17 @@
     }
     if (reviewed && text.length < 80) {
       /* After the first review the composer is a chat: a short message
-       * is a question, not a new resume. Longer pastes still start a
-       * fresh review (a second resume is long; a question is short). */
+       * is a question. Signed-in users chat with the AI about their
+       * resume; guests get the rule-based answers. Longer pastes still
+       * start a fresh review (a second resume is long; a question is
+       * short). */
       inputEl.value = "";
       updateCount();
-      ask(text);
+      if (window.RESUMATO_AUTH && window.RESUMATO_AUTH.isAuthed()) {
+        runAiChat(text);
+      } else {
+        ask(text);
+      }
       return;
     }
     if (text.length < 80) {
@@ -298,7 +314,7 @@
         pendingFile = { text: text, format: "pdf", fileName: name };
         parsing.remove();
         fileNameEl.textContent = "فایل انتخاب شد: " + name + ". روی «بررسی» بزن.";
-        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی» بزن تا بررسی‌اش کنم. متن فایل هیچ‌جا فرستاده نمی‌شود؛ همه‌چیز داخل همین مرورگر انجام می‌شود.");
+        addBot("فایل PDF خوانده شد (" + faNum(pdf.numPages) + " صفحه). روی «بررسی» بزن تا بررسی‌اش کنم. خواندن فایل داخل همین مرورگر انجام می‌شود؛ بعد از «بررسی»، هوش مصنوعی هم عمیق بررسی می‌کند و برای آن متن به سرور فرستاده می‌شود.");
       });
     }).catch(function () {
       parsing.remove();
@@ -594,22 +610,17 @@
       '<p class="src-note">این بررسی عمیق با هوش مصنوعی انجام شد و بر اساس همان تحلیل ۱۳۸٬۵۸۰ پیام گروه Tech Immigrants است. توصیه‌ها نظر اعضای جامعه‌اند، نه نتیجه تاییدشده.</p></div>';
   }
 
-  function runAiReview() {
-    /* Freshest intent wins: a pending file, then whatever is in the box,
+  function runAiReview(forcedText) {
+    /* Freshest intent wins: an explicitly passed text (the auto-start after
+     * the instant review), then a pending file, then whatever is in the box,
      * then the last reviewed resume (covers the file case: after the
      * instant review the box is empty and the file is consumed, but the
      * AI still needs its text). The Worker sends this text with the
-     * system prompt distilled from the Tech Immigrants analysis. */
-    var text = pendingFile ? pendingFile.text : (inputEl.value.trim() || lastResumeText);
+     * system prompt distilled from the Tech Immigrants analysis.
+     * Guests use it too (3/day per IP); sign-in raises the cap to 20/day. */
+    var text = forcedText || (pendingFile ? pendingFile.text : (inputEl.value.trim() || lastResumeText));
     if (!text || text.length < 80) {
       addBot("برای بررسی عمیق، اول متن کامل رزومه را بچسبان یا یک فایل PDF یا Word انتخاب کن (حداقل ۸۰ کاراکتر).");
-      return;
-    }
-    if (!window.RESUMATO_AUTH || !window.RESUMATO_AUTH.isAuthed()) {
-      addBot("برای بررسی عمیق با هوش مصنوعی باید وارد شوی. ورود رایگان است و بررسی عمیق سقف روزانه دارد.");
-      if (window.RESUMATO_AUTH) {
-        window.RESUMATO_AUTH.openAuth("ai", function () { runAiReview(); });
-      }
       return;
     }
     var typing = addTyping("در حال بررسی عمیق");
@@ -636,7 +647,11 @@
       return res.json().catch(function () { return null; }).then(function (body) {
         var msg = (body && body.error) ? body.error : "بررسی عمیق انجام نشد.";
         if (res.status === 429) {
-          addBot(msg + " سقف روزانه بررسی عمیق تمام شده است؛ فردا دوباره امتحان کن یا همین حالا از بررسی فوری استفاده کن.");
+          var capMsg = msg + " سقف روزانه بررسی عمیق تمام شده است؛ فردا دوباره امتحان کن یا همین حالا از بررسی فوری استفاده کن.";
+          if (!window.RESUMATO_AUTH || !window.RESUMATO_AUTH.isAuthed()) {
+            capMsg += " با ورود با گوگل، سقف روزانه‌ات ۲۰ بررسی می‌شود.";
+          }
+          addBot(capMsg);
         } else {
           addBot(msg + " دوباره امتحان کن، یا از بررسی فوری استفاده کن.");
         }
@@ -647,7 +662,49 @@
     });
   }
 
-  aiReviewBtn.addEventListener("click", runAiReview);
+  /* ---------------- AI chat about the resume ----------------
+   * Signed-in only: the question goes to POST /api/chat together with the
+   * last reviewed resume, and the model answers in plain Persian. Guests
+   * keep the rule-based Q&A (ask) below. */
+  function runAiChat(question) {
+    addUser(question);
+    if (!lastResumeText) {
+      addBot("اول رزومه‌ات را بررسی کن تا درباره‌اش حرف بزنیم.");
+      return;
+    }
+    var typing = addTyping("در حال فکر کردن");
+    window.RESUMATO_AUTH.apiFetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resume: lastResumeText, question: question })
+    }).then(function (res) {
+      typing.remove();
+      if (res.status === 200) {
+        return res.json().then(function (body) {
+          if (!body || typeof body.answer !== "string") throw new Error("bad chat payload");
+          addBot("<p>" + esc(body.answer).replace(/\n/g, "<br>") + "</p>");
+        });
+      }
+      if (res.status === 401) {
+        addBot("نشست ورودت تمام شده است. دوباره وارد شو تا چت با هوش مصنوعی ادامه پیدا کند.");
+        window.RESUMATO_AUTH.openAuth("ai", function () { runAiChat(question); });
+        return;
+      }
+      return res.json().catch(function () { return null; }).then(function (body) {
+        var msg = (body && body.error) ? body.error : "چت با هوش مصنوعی انجام نشد.";
+        if (res.status === 429) {
+          addBot(msg + " سؤال‌هایت را فعلاً از پاسخ‌های آماده زیر بپرس.");
+        } else {
+          addBot(msg + " دوباره امتحان کن، یا سؤالت را از پاسخ‌های آماده زیر بپرس.");
+        }
+      });
+    }).catch(function () {
+      typing.remove();
+      addBot("به سرور چت وصل نشدم. اینترنت را چک کن و دوباره امتحان کن.");
+    });
+  }
+
+  aiReviewBtn.addEventListener("click", function () { runAiReview(); });
 
   /* ---------------- Review history ----------------
    * Account feature, not auth: it only calls window.RESUMATO_AUTH
@@ -787,7 +844,7 @@
   addBot(
     "سلام! من <strong>Rezomeh</strong> هستم؛ رزومه‌ات را بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants بررسی می‌کنم." +
     "<br><br>متن رزومه‌ات را اینجا بچسبان، یا یک فایل PDF یا Word انتخاب کن. من نمره می‌دهم، نقطه‌های قوت را می‌گویم و هر ایراد را با راه‌حل و مثال قبل/بعد نشان می‌دهم." +
-    "<br><br><strong>مهم:</strong> بررسی فوری هیچ‌وقت از این مرورگر خارج نمی‌شود؛ نه ثبت‌نامی، نه هزینه‌ای. برای بررسی عمیق با هوش مصنوعی، دکمه‌اش را بزن؛ آن یکی رایگان است ولی ورود می‌خواهد."
+    "<br><br><strong>مهم:</strong> بررسی فوری هیچ‌وقت از این مرورگر خارج نمی‌شود؛ نه ثبت‌نامی، نه هزینه‌ای. بعد از آن، هوش مصنوعی هم به‌صورت خودکار عمیق بررسی می‌کند و برای آن متن به سرور فرستاده می‌شود؛ بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود."
   );
   showChips([
     { label: "این ابزار رایگان است؟", onClick: function () { ask("این ابزار رایگان است؟"); } }
