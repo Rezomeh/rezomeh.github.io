@@ -322,7 +322,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
  * no wrap. No justification here: justifying the line pushed a gap
  * to the start of the line (Reza 2026-12-08 05:20), so the H1 stays
  * right-aligned with nowrap. Desktop keeps the big clamp above. */
-@media (max-width: 759px) { .hero h1 { font-size: 9vw; white-space: nowrap; } }
+@media (max-width: 759px) { #view-landing .hero h1 { font-size: 9vw; white-space: nowrap; } }
 
 /* Hero entrance: staggered fade-up, one shot, ~0.9s total. */
 @keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -613,6 +613,15 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .source p:last-child { margin-bottom: 0; }
 .source a { color: var(--green-mid); font-weight: 700; }
 .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; background: #ffffff; }
+/* Wide tables scroll inside their own box instead of pushing the page wider
+ * than the phone (2026-12-08: the 4- and 5-column tables on analysis.html
+ * overflowed the viewport on iPhone). */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll > .data-table { margin: 16px 0; }
+@media (max-width: 640px) {
+  .data-table th, .data-table td { padding: 8px 10px; }
+  .data-table td { font-size: 16px; }
+}
 .data-table caption { text-align: start; font-weight: 700; padding-bottom: 8px; color: var(--muted-warm); }
 .data-table th, .data-table td { border: 1px solid var(--line-warm); padding: 10px 14px; text-align: start; }
 .data-table th { background: var(--green); color: var(--cream); font-weight: 700; }

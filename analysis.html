@@ -18,6 +18,7 @@
   color: var(--ink-warm);
   margin: -18px calc(50% - 50vw) 0;
   padding: 34px max(16px, calc(50vw - 440px)) 0;
+  overflow-x: clip;
 }
 .stats-wrap h1, .stats-wrap h2, .stats-wrap h3 { font-family: var(--font-display); }
 .stats-hero { grid-template-columns: 1fr; }
@@ -274,7 +275,8 @@
       <span class="dest-pill">✓ اختلاف‌های واقعی گروه</span>
       <article class="dest-rank">
         <h3>اختلاف‌نظرها و تناقض‌ها در رزومه</h3>
-        <table class="data-table">
+        <div class="table-scroll">
+<table class="data-table">
           <caption>هر سطر: یک موضوع، دو طرف، و وضعیت آن در داده</caption>
           <thead><tr><th scope="col">موضوع</th><th scope="col">طرف الف</th><th scope="col">طرف ب</th><th scope="col">وضعیت</th></tr></thead>
           <tbody>
@@ -289,6 +291,7 @@
             <tr><th scope="row">سافت‌اسکیل در برابر هارداسکیل</th><td>سافت‌اسکیل مهم‌تر است</td><td>تمرکز غالب گروه روی تکنولوژی و عدد است</td><td>اختلاف جهت‌گیری، حل‌نشده</td></tr>
           </tbody>
         </table>
+</div>
       </article>
     </div>
 
@@ -371,7 +374,8 @@
     <p class="section-eyebrow">از تاپیک General، ۸۴٬۳۴۵ پیام (۶۰٫۹٪)</p>
     <h2>General: همه‌چیزِ مهاجرت <span class="accent-word">کاریِ فنی</span></h2>
     <p>شمارش کلیدواژه (ذکر کلمه، نه سهم موضوع؛ یک پیام می‌تواند چند کلیدواژه داشته باشد):</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>پرتکرارترین کلیدواژه‌ها در General</caption>
       <thead><tr><th scope="col">کلیدواژه</th><th scope="col">پیام</th><th scope="col">سهم از General</th></tr></thead>
       <tbody>
@@ -395,6 +399,7 @@
         <tr><th scope="row">جاب‌سیکر</th><td>۲۲۶</td><td>۰٫۳٪</td></tr>
       </tbody>
     </table>
+</div>
     <p>کشورها در General (ذکر نام): آلمان ۳٬۸۷۱ (۴٫۶٪) در صدر، بعد هلند ۲٬۷۹۸ (۳٫۳٪)، انگلیس ۲٬۲۵۴ (۲٫۷٪)، کانادا ۱٬۰۷۵ (۱٫۳٪)، آمریکا ۱٬۰۵۳ (۱٫۲٪)، سوئد ۸۱۵ (۱٫۰٪)، اتریش ۳۸۷، فنلاند ۲۴۰، استرالیا ۲۳۲، دانمارک ۱۳۳، نروژ ۱۲۶، ایرلند ۷۰، سوئیس ۶۷. پناهندگی تقریباً غایب است (فقط ۱۳ پیام) و یک پیام صریح می‌گوید گروه برای پناهندگی نیست.</p>
     <div class="point-grid">
       <article class="point-card">
@@ -415,7 +420,8 @@
     <p class="section-eyebrow">از تاپیک فنی، ۱۱٬۴۳۱ پیام</p>
     <h2>فنی: فرانت‌اند پرحرف‌ترین <span class="accent-word">حوزه</span></h2>
     <p>نمونه قابل‌انتساب با reply_to_top_id: ‏۸٬۲۳۹ پیام از ۲٬۵۳۲ فرستنده یکتا در دو تاپیک مصاحبه و فنی. جنس گفت‌وگو عمدتاً پرسش‌وپاسخ کوتاه است: میانگین طول پیام غیرخالی در فنی ۱۲۷ کاراکتر؛ فقط ۷۹۶ پیام فنی بالای ۳۰۰ کاراکتر و ۷۱ پیام بالای ۱٬۰۰۰ کاراکتر دارند.</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>موضوعات فنی داغ (شمارش «بحث شدن»، نه «توصیه شدن»، در نمونه ۱۶٬۷۹۳ پیامی دو تاپیک)</caption>
       <thead><tr><th scope="col">موضوع</th><th scope="col">پیام</th></tr></thead>
       <tbody>
@@ -437,6 +443,7 @@
         <tr><th scope="row">میکروسرویس</th><td>۳۰</td></tr>
       </tbody>
     </table>
+</div>
     <p>کشورها در نمونه فنی و مصاحبه: آلمان ۳۳۹، انگلیس ۲۸۶، هلند ۲۸۵، بعد سوئد ۶۵، آمریکا ۵۲، کانادا ۴۳. پس بازار هدف بحث‌ها عمدتاً آلمان و هلند و انگلیس بود، نه آمریکا. اختلاف فرانت‌اند و بک‌اند بیشتر به عادت واژگانی برمی‌گردد تا واقعیت بازار؛ ولی فرانت‌اند به‌وضوح پرحرف‌ترین حوزه فنی گروه بود.</p>
     <div class="point-grid">
       <article class="point-card">
@@ -607,7 +614,8 @@
     <p class="section-eyebrow">از تاپیک موقعیت‌های شغلی، ۹۶۲ پیام</p>
     <h2>لینکدین کانال <span class="accent-word">اصلی</span> است</h2>
     <p>لینکدین با اختلاف، پرتکرارترین کانال است: ۳٬۶۰۲ پیام. سهم آن از کل پیام‌ها از ۱٫۴٪ (۲۰۲۰) به ۴٫۰٪ (۲۰۲۵) رسید. اما بیشتر پیام‌ها «چطور در لینکدین اپلای کنیم و پروفایل را درست کنیم» هستند، نه «از لینکدین آفر گرفتم». فقط ۵۲ پیام هم‌زمان لینکدین و جاب آفر دارند.</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>سایر کانال‌ها (تعداد پیام حاوی نام)</caption>
       <thead><tr><th scope="col">کانال</th><th scope="col">پیام</th></tr></thead>
       <tbody>
@@ -624,6 +632,7 @@
         <tr><th scope="row">جاب‌ویژن (ایرانی)</th><td>۳۱</td></tr>
       </tbody>
     </table>
+</div>
     <div class="point-grid">
       <article class="point-card">
         <p class="point-tag">پرتکرار در گروه</p>
@@ -863,7 +872,8 @@
         <p>سهم کانادا از ۴٫۵٪ در ۲۰۲۰ به ۰٫۳٪ در ۲۰۲۶ سقوط کرد؛ لینکدین و ریموت در ۲۰۲۴ تا ۲۰۲۵ سهمشان بالا ماند. یعنی بحث از «کدام کشور و ویزا» به‌تدریج به «چطور اپلای و ریموت کار کنیم» چرخید؛ این را نباید «تغییر مقصد مهاجران» خواند، فقط «تغییر موضوع گفت‌وگو» است.</p>
       </article>
     </div>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>روند موضوعی (سهم از کل پیام‌های هر سال)</caption>
       <thead><tr><th scope="col">موضوع</th><th scope="col">۲۰۲۰</th><th scope="col">۲۰۲۲</th><th scope="col">۲۰۲۴</th><th scope="col">۲۰۲۶</th></tr></thead>
       <tbody>
@@ -879,6 +889,7 @@
         <tr><th scope="row">ویزا</th><td>۴٫۸٪</td><td>۴٫۷٪</td><td>۳٫۸٪</td><td>۲٫۲٪</td></tr>
       </tbody>
     </table>
+</div>
     <p>در مصاحبه و فنی هم اوج بحث در ۲۰۲۳ بود: ۸٬۶۸۶ پیام از ۱۶٬۷۹۳ پیام نمونه (۵۲٪) مال ۲۰۲۳ است؛ سهم دو تاپیک از کل پیام‌ها: ۲۰۲۲: ۷٫۱٪، ۲۰۲۳: ۲۲٫۴٪، ۲۰۲۴: ۱۸٫۹٪، ۲۰۲۵: ۱۴٫۱٪، ۲۰۲۶: ۵٫۷٪. ورود AI به آماده‌سازی مصاحبه در ۲۰۲۵ دیده می‌شود؛ پیش از ۲۰۲۳ چنین توصیه‌ای در نمونه دیده نشد. تاپیک زبان هم همین چرخش را نشان می‌دهد: ۲٬۲۷۷ پیام در ۲۰۲۳، ۹۸۵ در ۲۰۲۴، ۳۹۰ در ۲۰۲۵، ۲۵۲ در ۲۰۲۶.</p>
   </section>
 
@@ -887,7 +898,8 @@
     <p class="section-eyebrow">بخش C: یادداشت‌های داده</p>
     <h2>این عددها از <span class="accent-word">کجا</span> آمده‌اند؟</h2>
     <p>فقط متن پیام‌ها خوانده شد؛ بدون مدیا. بازه داده ۲ اکتبر ۲۰۲۰ تا ۷ دسامبر ۲۰۲۶ است. شمارش‌ها با پایتون روی فایل اکسپورت انجام شد.</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>تعداد پیام به تفکیک سال (تاییدشده با پایتون)</caption>
       <thead><tr><th scope="col">سال</th><th scope="col">پیام</th><th scope="col">سهم</th></tr></thead>
       <tbody>
@@ -901,8 +913,10 @@
         <tr><th scope="row">جمع</th><td>۱۳۸٬۵۸۰</td><td>۱۰۰٪</td></tr>
       </tbody>
     </table>
+</div>
     <p>پرپیام‌ترین ماه کل دوره ژوئن ۲۰۲۲ با ۶٬۷۵۷ پیام بود؛ بعد از آن نوامبر ۲۰۲۲ (۵٬۲۸۳)، دسامبر ۲۰۲۲ (۴٬۷۵۸)، ژانویه ۲۰۲۳ (۴٬۴۹۵) و مه ۲۰۲۲ (۴٬۰۴۹).</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>پیام‌ها به تفکیک تاپیک</caption>
       <thead><tr><th scope="col">تاپیک</th><th scope="col">پیام</th><th scope="col">سهم</th></tr></thead>
       <tbody>
@@ -917,7 +931,9 @@
         <tr><th scope="row">VPN</th><td>۶۳۴</td><td>۰٫۵٪</td></tr>
       </tbody>
     </table>
-    <table class="data-table">
+</div>
+    <div class="table-scroll">
+<table class="data-table">
       <caption>تعداد پیام به تفکیک سال و تاپیک (General در برابر تاپیک‌های فرعی)</caption>
       <thead><tr><th scope="col">سال</th><th scope="col">General</th><th scope="col">تاپیک‌های فرعی</th></tr></thead>
       <tbody>
@@ -930,6 +946,7 @@
         <tr><th scope="row">۲۰۲۶</th><td>۹٬۹۱۹</td><td>۴٬۱۸۴</td></tr>
       </tbody>
     </table>
+</div>
     <div class="point-grid">
       <article class="point-card">
         <p class="point-tag">طول متن و مدیا</p>
@@ -942,7 +959,8 @@
         <p>۱۰٬۹۳۸ شناسه فرستنده یکتا و ۹٬۰۶۶ یوزرنیم یکتا (۸٬۵۵۰ شناسه در General). ۱۶۶ نفر ۱۰۰ پیام یا بیشتر، ۲٬۱۹۴ نفر ۱۰ پیام یا بیشتر، و ۲٬۸۱۳ یوزرنیم فقط ۱ پیام نوشته‌اند؛ یعنی بدنه بزرگی از مشارکت‌کنندگان گذری در کنار هسته فعال کوچک. ۱۰ نفر اول روی هم ۱۰٫۲٪ کل پیام‌ها و ۱۰۰ نفر اول ۲۵٫۷٪ را نوشته‌اند.</p>
       </article>
     </div>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>پرکارترین مشارکت‌کنندگان (یوزرنیم دقیقاً همان‌طور که در داده است)</caption>
       <thead><tr><th scope="col">رتبه</th><th scope="col">یوزرنیم</th><th scope="col">پیام</th><th scope="col">سهم کل</th></tr></thead>
       <tbody>
@@ -958,6 +976,7 @@
         <tr><th scope="row">۱۰</th><td>hsn0najafi</td><td>۴۹۳</td><td>۰٫۴٪</td></tr>
       </tbody>
     </table>
+</div>
     <p>۱۰ نفر اول کل گروه روی هم ۲۱٬۹۶۳ پیام (۱۵٫۸٪) نوشته‌اند. codaholic به‌تنهایی ۵٪ کل گروه را نوشته؛ ۴٬۳۵۸ پیام او در General است. او فقط از ۲۰۲۱-۰۹-۱۲ تا ۲۰۲۳-۱۰-۱۷ فعال بود؛ ۵۸۴ پیام در ۲۰۲۱، ۲٬۵۸۱ در ۲۰۲۲، ۳٬۷۶۰ در ۲۰۲۳ و بعد از آن صفر؛ و میانگین طول پیامش ۹۷ کاراکتر با ۱٬۹۱۰ لینک وب است. در دو تاپیک مصاحبه و فنی هم codaholic با ۵۵۲ پیام پرتکرارترین فرستنده است؛ یعنی بخشی از حجم بحث مدیون چند کاربر فعال است، نه توزیع یکنواخت اعضا.</p>
     <div class="dest-rank-wrap">
       <span class="dest-pill">✓ محدودیت‌ها، صریح</span>

@@ -18,6 +18,7 @@
   color: var(--ink-warm);
   margin: -18px calc(50% - 50vw) 0;
   padding: 34px max(16px, calc(50vw - 440px)) 0;
+  overflow-x: clip;
 }
 .stats-wrap h1, .stats-wrap h2, .stats-wrap h3 { font-family: var(--font-display); }
 .stats-hero { grid-template-columns: 1fr; }
@@ -374,7 +375,8 @@
     <p class="section-eyebrow">روش و حدود داده</p>
     <h2>این عددها از <span class="accent-word">کجا</span> آمده‌اند؟</h2>
     <p>فقط متن پیام‌ها خوانده شد؛ بدون مدیا. بازه داده ۲ اکتبر ۲۰۲۰ تا ۷ دسامبر ۲۰۲۶ است.</p>
-    <table class="data-table">
+    <div class="table-scroll">
+<table class="data-table">
       <caption>پیام‌ها به تفکیک تاپیک</caption>
       <tbody>
         <tr><th scope="row">General</th><td>۸۴٬۳۴۵</td><td>۶۰٫۹٪</td></tr>
@@ -388,6 +390,7 @@
         <tr><th scope="row">VPN</th><td>۶۳۴</td><td>۰٫۵٪</td></tr>
       </tbody>
     </table>
+</div>
     <p>۱۳۸٬۵۸۰ پیام باقی‌مانده خوانده شد؛ جدیدترین آیدی ۱۹۲٬۰۴۳ است و ۵۳٬۴۶۳ آیدی (۲۷٫۸٪) غایب‌اند؛ این‌ها عمدتاً پیام‌های حذف‌شده‌اند. پس همه شمارش‌ها «پیام‌های باقی‌مانده» است، نه کل تاریخ گروه.</p>
     <p>۱۰٬۹۳۸ شناسه فرستنده یکتا در گروه نوشتند؛ ۸۱٫۵٪ پیام‌ها ریپلای‌اند؛ میانگین طول متن ۱۳۳٫۵ کاراکتر و ۶٬۷۷۲ پیام (۴٫۹٪) بدون متن‌اند.</p>
     <p>عددها «تعداد پیام حاوی الگو» هستند، نه تعداد آدم؛ یک نکته را ممکن است یک نفر ده بار تکرار کرده باشد. انتساب تاپیک در فایل ناقص است و شمارش تاپیک‌ها از topics.json معتبر است.</p>
