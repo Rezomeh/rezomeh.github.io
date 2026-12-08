@@ -606,23 +606,14 @@
 
   aiReviewBtn.addEventListener("click", runAiReview);
 
-  /* ---------------- Telegram linking + review history ----------------
-   * Account features, not auth: they only call window.RESUMATO_AUTH
+  /* ---------------- Review history ----------------
+   * Account feature, not auth: it only calls window.RESUMATO_AUTH
    * (isAuthed / apiFetch / onAuthChange). No bot UI lives here; the
    * bot itself runs in the Worker. */
 
-  var telegramBtn = document.getElementById("telegramBtn");
-  var telegramDialog = document.getElementById("telegramDialog");
-  var telegramStatusEl = document.getElementById("telegramStatus");
-  var telegramLinkWrap = document.getElementById("telegramLinkWrap");
-  var telegramLinkEl = document.getElementById("telegramLink");
-  var telegramErrorEl = document.getElementById("telegramError");
-  var telegramCopyBtn = document.getElementById("telegramCopyBtn");
-  var telegramCloseBtn = document.getElementById("telegramCloseBtn");
   var historyEl = document.getElementById("history");
   var historyListEl = document.getElementById("historyList");
   var historyRefreshBtn = document.getElementById("historyRefreshBtn");
-  var telegramLinkUrl = "";
 
   function formatFaDate(raw) {
     if (!raw) return "";
@@ -689,74 +680,7 @@
     });
   }
 
-  function openTelegramDialog() {
-    if (!window.RESUMATO_AUTH || !window.RESUMATO_AUTH.isAuthed()) {
-      addBot("برای اتصال تلگرام اول باید وارد شوی.");
-      if (window.RESUMATO_AUTH) window.RESUMATO_AUTH.openAuth("header");
-      return;
-    }
-    telegramErrorEl.hidden = true;
-    telegramLinkWrap.hidden = true;
-    telegramCopyBtn.hidden = true;
-    telegramStatusEl.textContent = "در حال گرفتن لینک…";
-    if (telegramDialog.showModal) telegramDialog.showModal();
-    window.RESUMATO_AUTH.apiFetch("/api/telegram/link-code").then(function (res) {
-      if (res.status === 200) {
-        return res.json().then(function (body) {
-          var link = body && (body.link || body.url || body.deep_link || body.deepLink);
-          if (!link) throw new Error("no link in response");
-          telegramLinkUrl = link;
-          telegramLinkEl.textContent = link;
-          telegramLinkEl.href = link;
-          telegramLinkWrap.hidden = false;
-          telegramCopyBtn.hidden = false;
-          telegramStatusEl.textContent = "روی لینک زیر در تلگرام بزن تا حسابت وصل شود.";
-        });
-      }
-      if (res.status === 401) {
-        telegramStatusEl.textContent = "";
-        telegramErrorEl.textContent = "نشست ورودت تمام شده است؛ دوباره وارد شو و دوباره امتحان کن.";
-        telegramErrorEl.hidden = false;
-        return;
-      }
-      return res.json().catch(function () { return null; }).then(function (body) {
-        telegramStatusEl.textContent = "";
-        telegramErrorEl.textContent = (body && body.error) ? body.error : "لینک تلگرام گرفته نشد. دوباره امتحان کن.";
-        telegramErrorEl.hidden = false;
-      });
-    }).catch(function () {
-      telegramStatusEl.textContent = "";
-      telegramErrorEl.textContent = "به سرور وصل نشدم. اینترنت را چک کن و دوباره امتحان کن.";
-      telegramErrorEl.hidden = false;
-    });
-  }
-
-  function copyTelegramLink() {
-    if (!telegramLinkUrl) return;
-    function done(ok) {
-      telegramStatusEl.textContent = ok ? "لینک کپی شد." : "کپی خودکار نشد؛ لینک را دستی انتخاب و کپی کن.";
-    }
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(telegramLinkUrl).then(function () { done(true); }, function () { done(false); });
-      } else if (document.execCommand) {
-        var ta = document.createElement("textarea");
-        ta.value = telegramLinkUrl;
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        done(!!ok);
-      } else {
-        done(false);
-      }
-    } catch (err) {
-      done(false);
-    }
-  }
-
   function updateAccountUI(isAuthed) {
-    telegramBtn.hidden = !isAuthed;
     historyEl.hidden = !isAuthed;
     ownerStatsEl.hidden = true;
     if (isAuthed) { loadHistory(); loadOwnerStats(); }
@@ -813,9 +737,6 @@
     window.RESUMATO_AUTH.onAuthChange(updateAccountUI);
     updateAccountUI(window.RESUMATO_AUTH.isAuthed());
   }
-  telegramBtn.addEventListener("click", openTelegramDialog);
-  telegramCloseBtn.addEventListener("click", function () { if (telegramDialog.open) telegramDialog.close(); });
-  telegramCopyBtn.addEventListener("click", copyTelegramLink);
   historyRefreshBtn.addEventListener("click", loadHistory);
 
   /* ---------------- intro ---------------- */

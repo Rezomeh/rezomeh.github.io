@@ -27,10 +27,14 @@
     <a href="#faq">سؤال‌ها</a>
   </nav>
   <div class="auth-area" id="authArea">
-    <span id="authUserEmail" class="auth-email" hidden></span>
-    <button id="telegramBtn" type="button" class="btn btn-ghost btn-small" hidden>اتصال تلگرام</button>
-    <button id="logoutBtn" type="button" class="btn btn-ghost btn-small" hidden>خروج</button>
     <button id="authBtn" type="button" class="btn btn-google btn-small">ادامه با گوگل</button>
+    <button id="userMenuBtn" type="button" class="user-icon-btn" hidden aria-haspopup="true" aria-expanded="false" aria-controls="userMenu" aria-label="حساب کاربری">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+    </button>
+    <div id="userMenu" class="user-menu" hidden>
+      <span id="authUserEmail" class="auth-email"></span>
+      <button id="logoutBtn" type="button" class="btn btn-ghost btn-small">خروج</button>
+    </div>
     <span id="authStatus" class="auth-status" role="status"></span>
   </div>
   <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="باز کردن منو"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
@@ -242,17 +246,6 @@
 </main>
 
 <!-- Telegram link dialog -->
-<dialog id="telegramDialog" class="auth-dialog" aria-labelledby="telegramTitle">
-  <h2 id="telegramTitle">اتصال تلگرام</h2>
-  <p class="auth-context">روی لینک زیر در تلگرام بزن تا حساب تلگرامت به همین حساب وصل شود؛ بعد از آن بررسی‌های وب و تلگرام در یک سابقه می‌آیند.</p>
-  <p id="telegramStatus" class="auth-status-line" role="status">در حال گرفتن لینک…</p>
-  <p id="telegramLinkWrap" hidden><a id="telegramLink" href="#" target="_blank" rel="noopener" dir="ltr"></a></p>
-  <p id="telegramError" class="auth-error" role="alert" hidden></p>
-  <div class="auth-actions">
-    <button id="telegramCopyBtn" type="button" class="btn btn-solid" hidden>کپی لینک</button>
-    <button id="telegramCloseBtn" type="button" class="btn btn-ghost">بستن</button>
-  </div>
-</dialog>
 
 <script src="config.js"></script>
 <script src="anon.js"></script>

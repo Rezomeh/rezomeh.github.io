@@ -12,6 +12,12 @@
  * stores that token in localStorage, then sends it as
  * Authorization: Bearer on every API call.
  *
+ * Header state (Reza 2026-12-08): signed out shows only the
+ * «ادامه با گوگل» button; signed in shows only a 44px user icon
+ * next to the hamburger. Tapping the icon opens a small menu with
+ * just the Gmail address and the خروج button. There is no Telegram
+ * connect button in the header any more.
+ *
  * Why a Bearer token, not the httpOnly cookie? The site lives on
  * rezomeh.github.io while the API is on workers.dev, and iOS Safari
  * (ITP) drops the cross-site session cookie the callback sets, so the
@@ -35,6 +41,8 @@
   var API_BASE = (window.RESUMATO_API_BASE || "").replace(/\/$/, "");
 
   var authBtn = document.getElementById("authBtn");
+  var userMenuBtn = document.getElementById("userMenuBtn");
+  var userMenu = document.getElementById("userMenu");
   var logoutBtn = document.getElementById("logoutBtn");
   var authEmailEl = document.getElementById("authUserEmail");
   var authStatusEl = document.getElementById("authStatus");
@@ -71,11 +79,24 @@
   function setAuthedUI(email) {
     authed = !!email;
     authedEmail = email || "";
-    authEmailEl.hidden = !authed;
-    logoutBtn.hidden = !authed;
+    userMenuBtn.hidden = !authed;
     authBtn.hidden = authed;
+    if (!authed) closeUserMenu();
     if (authed) authEmailEl.textContent = authedEmail;
     authListeners.forEach(function (fn) { fn(authed, authedEmail); });
+  }
+
+  /* Signed-in menu: only the Gmail address + logout. */
+  function toggleUserMenu() {
+    var open = userMenu.hidden;
+    userMenu.hidden = !open;
+    userMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function closeUserMenu() {
+    if (!userMenu.hidden) {
+      userMenu.hidden = true;
+      userMenuBtn.setAttribute("aria-expanded", "false");
+    }
   }
 
   /* Google sign-in (the ONLY sign-in): a plain top-level navigation to
@@ -165,6 +186,17 @@
 
   authBtn.addEventListener("click", signInWithGoogle);
   logoutBtn.addEventListener("click", logout);
+  userMenuBtn.addEventListener("click", toggleUserMenu);
+  /* Close the menu on outside tap / Escape (guarded: the harness stub
+   * has no document.addEventListener, same as app.js). */
+  if (typeof document.addEventListener === "function") {
+    document.addEventListener("click", function (e) {
+      if (!userMenu.hidden && !userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) closeUserMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeUserMenu();
+    });
+  }
 
   handleAuthReturn();
 

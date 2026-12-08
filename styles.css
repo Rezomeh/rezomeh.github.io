@@ -202,15 +202,43 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-weight: 900; font-size: 20px; line-height: 1;
 }
 .auth-area {
+  position: relative;
   margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
+/* [hidden] must win in the header: .btn-google sets display:flex, which
+ * otherwise beats the UA [hidden] rule and keeps the Google button
+ * visible after sign-in (seen on iPhone 2026-12-08). */
+.site-header [hidden] { display: none !important; }
 .auth-email { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; max-width: 220px; }
 .auth-status { font-size: 13px; color: var(--muted); }
 .auth-area #authBtn { width: auto; height: 44px; min-height: 44px; padding: 0 14px; font-size: 15px; line-height: 1; white-space: nowrap; border-radius: 12px; }
+
+/* Signed-in user icon: a 44px square like the hamburger, next to it. */
+.user-icon-btn {
+  flex: 0 0 auto;
+  width: 44px; height: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: #ffffff; color: var(--green);
+  border: 2px solid var(--green); border-radius: 12px; cursor: pointer;
+  padding: 0;
+}
+.user-icon-btn:hover { background: var(--green-soft); }
+.user-icon-btn svg { display: block; }
+/* Dropdown under the icon: only the Gmail address + logout. */
+.user-menu {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+  min-width: 230px; max-width: min(280px, calc(100vw - 32px));
+  background: #ffffff; border: 2px solid var(--green); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(11, 59, 46, 0.18);
+  padding: 12px;
+}
+.user-menu .auth-email { max-width: 100%; }
+.user-menu #logoutBtn { width: 100%; }
 
 /* ---------- buttons: editorial, deep green ---------- */
 .btn {
