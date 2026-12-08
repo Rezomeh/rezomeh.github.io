@@ -210,7 +210,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .auth-email { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; max-width: 220px; }
 .auth-status { font-size: 13px; color: var(--muted); }
-.auth-area #authBtn { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 12px; }
+.auth-area #authBtn { width: 44px; min-height: 44px; padding: 4px 2px; font-size: 12px; line-height: 1.5; border-radius: 12px; }
 
 /* ---------- buttons: editorial, deep green ---------- */
 .btn {
@@ -1030,7 +1030,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .btn-google:hover { background: var(--green-soft); box-shadow: 0 6px 18px rgba(11, 59, 46, 0.16); }
 .btn-google:active { transform: translate(0, 2px); box-shadow: 0 2px 8px rgba(11, 59, 46, 0.12); }
-.btn-google .google-g { font-family: var(--font-display); font-size: 22px; font-weight: 900; color: var(--green); }
 
 /* ---------- telegram dialog ---------- */
 .auth-status-line { font-size: 15px; margin: 0 0 12px; }
