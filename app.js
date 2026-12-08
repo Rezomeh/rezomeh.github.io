@@ -18,6 +18,8 @@
   var supportEl = document.getElementById("support");
   var fileNameEl = document.getElementById("fileName");
   var countEl = document.getElementById("charCount");
+  var newChatBtn = document.getElementById("newChatBtn");
+  var deleteChatBtn = document.getElementById("deleteChatBtn");
 
   /* Views */
   var landingView = document.getElementById("view-landing");
@@ -93,7 +95,8 @@
       reviewed = true;
       sendBtn.textContent = "ارسال";
       supportEl.hidden = false;
-      supportEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      /* No auto-scroll to support (Reza 2026-12-08): revealing the
+       * section is enough; the user stays in the chat. */
     }
   }
 
@@ -155,17 +158,13 @@
     }
     if (reviewed && text.length < 80) {
       /* After the first review the composer is a chat: a short message
-       * is a question. Signed-in users chat with the AI about their
-       * resume; guests get the rule-based answers. Longer pastes still
-       * start a fresh review (a second resume is long; a question is
-       * short). */
+       * is a question, and it goes to the AI about the reviewed resume
+       * (Reza 2026-12-08, guests too, on the shared 3/day cap; the
+       * Worker serves them). Longer pastes still start a fresh review
+       * (a second resume is long; a question is short). */
       inputEl.value = "";
       updateCount();
-      if (window.RESUMATO_AUTH && window.RESUMATO_AUTH.isAuthed()) {
-        runAiChat(text);
-      } else {
-        ask(text);
-      }
+      runAiChat(text);
       return;
     }
     if (text.length < 80) {
@@ -472,10 +471,10 @@
           addBot(renderAiReview(body.review));
           addBot("بررسی تمام شد. حالا می‌توانی از من بپرسی. مثلاً: «بولت‌هام چطوره؟» یا «طول رزومه‌م مناسبه؟» یا «برای آلمان عکس بذارم؟»");
           showChips([
-            { label: "بولت‌هام چطوره؟", onClick: function () { ask("بولت‌هام چطوره؟"); } },
-            { label: "عدد لازم است؟", onClick: function () { ask("عدد در بولت‌ها لازم است؟"); } },
-            { label: "برای آلمان عکس بذارم؟", onClick: function () { ask("برای آلمان عکس بذارم؟"); } },
-            { label: "لینکدین چقدر مهم است؟", onClick: function () { ask("لینکدین چقدر مهم است؟"); } }
+            { label: "بولت‌هام چطوره؟", onClick: function () { runAiChat("بولت‌هام چطوره؟"); } },
+            { label: "عدد لازم است؟", onClick: function () { runAiChat("عدد در بولت‌ها لازم است؟"); } },
+            { label: "برای آلمان عکس بذارم؟", onClick: function () { runAiChat("برای آلمان عکس بذارم؟"); } },
+            { label: "لینکدین چقدر مهم است؟", onClick: function () { runAiChat("لینکدین چقدر مهم است؟"); } }
           ]);
           markReviewed();
           loadHistory();
@@ -505,9 +504,11 @@
   }
 
   /* ---------------- AI chat about the resume ----------------
-   * Signed-in only: the question goes to POST /api/chat together with the
-   * last reviewed resume, and the model answers in plain Persian. Guests
-   * keep the rule-based Q&A (ask) below. */
+   * Everyone, guests included: the question goes to POST /api/chat
+   * together with the last reviewed resume, and the model answers in
+   * plain Persian. Guests share the 3/day IP cap with reviews; sign-in
+   * raises it to 20/day. The rule-based Q&A (ask) below is only for
+   * general questions before any review. */
   function runAiChat(question) {
     addUser(question);
     if (!lastResumeText) {
@@ -535,9 +536,12 @@
       return res.json().catch(function () { return null; }).then(function (body) {
         var msg = (body && body.error) ? body.error : "چت با هوش مصنوعی انجام نشد.";
         if (res.status === 429) {
-          addBot(msg + " سؤال‌هایت را فعلاً از پاسخ‌های آماده زیر بپرس.");
+          /* The cap is shared with reviews (3/day for guests). Guests get
+           * the sign-in hint; signed-in users just wait until tomorrow. */
+          var authed = window.RESUMATO_AUTH && window.RESUMATO_AUTH.isAuthed();
+          addBot(msg + (authed ? "" : " با ورود با گوگل، سقف به ۲۰ در روز می‌رسد."));
         } else {
-          addBot(msg + " دوباره امتحان کن، یا سؤالت را از پاسخ‌های آماده زیر بپرس.");
+          addBot(msg + " دوباره امتحان کن.");
         }
       });
     }).catch(function () {
@@ -680,14 +684,56 @@
   }
   historyRefreshBtn.addEventListener("click", loadHistory);
 
-  /* ---------------- intro ---------------- */
+  /* ---------------- intro + new / delete chat ---------------- */
 
-  addBot(
-    "سلام! من <strong>Rezomeh</strong> هستم؛ رزومه‌ات را بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants بررسی می‌کنم." +
-    "<br><br>متن رزومه‌ات را اینجا بچسبان، یا یک فایل PDF یا Word انتخاب کن. من نمره می‌دهم، نقطه‌های قوت را می‌گویم و هر ایراد را با راه‌حل و مثال قبل/بعد نشان می‌دهم." +
-    "<br><br><strong>مهم:</strong> هوش مصنوعی بررسی‌اش می‌کند؛ متن برای بررسی به سرور فرستاده می‌شود. بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود و سابقه‌ات می‌ماند."
-  );
-  showChips([
-    { label: "این ابزار رایگان است؟", onClick: function () { ask("این ابزار رایگان است؟"); } }
-  ]);
+  function showIntro() {
+    addBot(
+      "سلام! من <strong>Rezomeh</strong> هستم؛ رزومه‌ات را بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants بررسی می‌کنم." +
+      "<br><br>متن رزومه‌ات را اینجا بچسبان، یا یک فایل PDF یا Word انتخاب کن. من نمره می‌دهم، نقطه‌های قوت را می‌گویم و هر ایراد را با راه‌حل و مثال قبل/بعد نشان می‌دهم." +
+      "<br><br><strong>مهم:</strong> هوش مصنوعی بررسی‌اش می‌کند؛ متن برای بررسی به سرور فرستاده می‌شود. بدون ورود هم کار می‌کند، ولی با ورود سقف روزانه‌ات بیشتر می‌شود و سابقه‌ات می‌ماند."
+    );
+    showChips([
+      { label: "این ابزار رایگان است؟", onClick: function () { ask("این ابزار رایگان است؟"); } }
+    ]);
+  }
+
+  /* New chat / delete chat (Reza 2026-12-08): both reset the current
+   * conversation to the fresh state. A completed review already lives
+   * in the signed-in user's history, so a new chat never loses it;
+   * delete asks first (two taps) because the name says delete. */
+  function resetChat() {
+    chatEl.innerHTML = "";
+    reviewed = false;
+    sendBtn.textContent = "بررسی";
+    lastResumeText = "";
+    lastAiReviewText = "";
+    lastAiReviewOk = false;
+    pendingFile = null;
+    fileNameEl.textContent = "";
+    inputEl.value = "";
+    updateCount();
+    supportEl.hidden = true;
+    showIntro();
+  }
+
+  newChatBtn.addEventListener("click", function () { resetChat(); });
+
+  var deleteArmed = false, deleteArmTimer = null;
+  deleteChatBtn.addEventListener("click", function () {
+    if (!deleteArmed) {
+      deleteArmed = true;
+      deleteChatBtn.textContent = "مطمئنی؟";
+      deleteArmTimer = setTimeout(function () {
+        deleteArmed = false;
+        deleteChatBtn.textContent = "حذف چت";
+      }, 5000);
+      return;
+    }
+    clearTimeout(deleteArmTimer);
+    deleteArmed = false;
+    deleteChatBtn.textContent = "حذف چت";
+    resetChat();
+  });
+
+  showIntro();
 })();

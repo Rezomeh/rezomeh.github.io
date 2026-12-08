@@ -792,6 +792,9 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .chat-sub { color: var(--strip-sub); font-size: 14px; font-weight: 500; margin-inline-start: auto; }
 
+/* New / delete chat: small ghost buttons on their own row under the head. */
+.chat-actions { display: flex; gap: 8px; padding: 10px 14px 0; justify-content: flex-end; }
+
 .chat {
   padding: 18px 14px;
   display: flex; flex-direction: column; gap: 14px;
