@@ -32,6 +32,8 @@
   var lastResumeText = ""; // text of the last reviewed resume (paste or file), so the AI review can reuse it after the box is cleared
   var lastAiReviewText = ""; // resume text the AI review already ran for
   var lastAiReviewOk = false; // the AI review for lastAiReviewText succeeded
+  var lastAiReview = null; // parsed review object of the last successful AI review, for the chat memory digest
+  var chatHistory = []; // {role: "user"|"assistant", text} turns of this chat; sent back each time so the AI sees the whole conversation (Reza 2026-12-08)
 
   var faNum = function (n) { return Number(n).toLocaleString("fa-IR"); };
 
@@ -468,6 +470,7 @@
         return res.json().then(function (body) {
           if (!body || !body.review) throw new Error("bad review payload");
           lastAiReviewOk = true;
+          lastAiReview = body.review;
           addBot(renderAiReview(body.review));
           addBot("بررسی تمام شد. حالا می‌توانی از من بپرسی. مثلاً: «بولت‌هام چطوره؟» یا «طول رزومه‌م مناسبه؟» یا «برای آلمان عکس بذارم؟»");
           showChips([
@@ -503,29 +506,54 @@
     });
   }
 
+  /* Compact digest of the last AI review, as the first memory item:
+   * score + summary + top issue titles, so a follow-up like «این ایراد
+   * رو بیشتر توضیح بده» has something to point at. */
+  function reviewDigest() {
+    if (!lastAiReview) return "";
+    var parts = [];
+    if (typeof lastAiReview.score === "number") parts.push("نمره بررسی: " + faNum(lastAiReview.score) + " از ۱۰۰");
+    if (typeof lastAiReview.summary === "string" && lastAiReview.summary.trim()) parts.push("خلاصه: " + lastAiReview.summary.trim());
+    var issues = Array.isArray(lastAiReview.issues) ? lastAiReview.issues : [];
+    var titles = issues.slice(0, 5).map(function (i) { return (i && typeof i.title === "string") ? i.title.trim() : ""; }).filter(function (t) { return t; });
+    if (titles.length) parts.push("ایرادهای اصلی: " + titles.join("؛ "));
+    return parts.join(" ").slice(0, 1000);
+  }
+
   /* ---------------- AI chat about the resume ----------------
    * Everyone, guests included: the question goes to POST /api/chat
    * together with the last reviewed resume, and the model answers in
    * plain Persian. Guests share the 3/day IP cap with reviews; sign-in
    * raises it to 20/day. The rule-based Q&A (ask) below is only for
-   * general questions before any review. */
+   * general questions before any review.
+   * Memory (Reza 2026-12-08): each question also sends the review
+   * digest + the turns of this chat so far (last 8), so the model sees
+   * the whole conversation and a follow-up connects to the previous
+   * messages. A turn is recorded only after a successful answer; a
+   * failed turn (cap, network) leaves no trace in memory. */
   function runAiChat(question) {
     addUser(question);
     if (!lastResumeText) {
       addBot("اول رزومه‌ات را بررسی کن تا درباره‌اش حرف بزنیم.");
       return;
     }
+    var history = [];
+    var digest = reviewDigest();
+    if (digest) history.push({ role: "assistant", text: "نتیجه بررسی رزومه: " + digest });
+    chatHistory.slice(-8).forEach(function (turn) { history.push(turn); });
     var typing = addTyping("در حال فکر کردن");
     window.RESUMATO_AUTH.apiFetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ resume: lastResumeText, question: question })
+      body: JSON.stringify({ resume: lastResumeText, question: question, history: history })
     }).then(function (res) {
       typing.remove();
       if (res.status === 200) {
         return res.json().then(function (body) {
           if (!body || typeof body.answer !== "string") throw new Error("bad chat payload");
           addBot("<p>" + esc(body.answer).replace(/\n/g, "<br>") + "</p>");
+          chatHistory.push({ role: "user", text: question }, { role: "assistant", text: body.answer });
+          if (chatHistory.length > 8) chatHistory.splice(0, chatHistory.length - 8);
         });
       }
       if (res.status === 401) {
@@ -708,6 +736,8 @@
     lastResumeText = "";
     lastAiReviewText = "";
     lastAiReviewOk = false;
+    lastAiReview = null;
+    chatHistory = [];
     pendingFile = null;
     fileNameEl.textContent = "";
     inputEl.value = "";
