@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rezomeh | تحلیل کامل گروه Tech Immigrants</title>
+<meta name="description" content="گزارش کامل تحلیل ۱۳۸٬۵۸۰ پیام گروه Tech Immigrants: راهنمای رزومه، مصاحبه، زبان، کشورها، حقوق، ریموت و روند ۲۰۲۰ تا ۲۰۲۶.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* analysis page only: cream wrapper like #view-landing, section spacing, bar labels */
+.stats-wrap {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink-warm);
+  margin: -18px calc(50% - 50vw) 0;
+  padding: 34px max(16px, calc(50vw - 440px)) 0;
+}
+.stats-wrap h1, .stats-wrap h2, .stats-wrap h3 { font-family: var(--font-display); }
+.stats-hero { grid-template-columns: 1fr; }
+.stats-section { padding: 44px 0 8px; }
+.stats-section h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.4;
+  margin: 0 0 20px;
+}
+.stats-section > p { margin: 0 0 12px; max-width: 68ch; text-align: justify; }
+.stats-section .point-grid { margin-top: 20px; }
+.stats-wrap .dest-name { min-width: 118px; }
+.stats-wrap a { color: var(--green-mid); font-weight: 700; }
+.stats-back { margin-inline-start: auto; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list li { padding: 6px 0; border-bottom: 1px solid var(--line-warm); }
+.toc-list li:last-child { border-bottom: none; }
+.toc-list a { font-size: 16px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
+
+<header class="site-header">
+  <a class="site-brand" href="index.html">
+    <span class="site-brand-text" lang="en">Rezomeh</span>
+  </a>
+  <a class="btn btn-ghost btn-small stats-back" href="index.html">بازگشت به Rezomeh</a>
+</header>
+
+<main class="page" id="mainContent">
+<div class="stats-wrap">
+
+  <!-- Hero: what this page is -->
+  <section class="hero stats-hero" aria-label="معرفی تحلیل">
+    <div class="hero-text">
+      <h1>رزومه، مصاحبه و <span class="accent-word">مهاجرت کاری</span></h1>
+      <p class="hero-tagline">گزارش کامل تحلیل ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants</p>
+      <p class="hero-sub">این صفحه گزارش کامل تحلیلی است که از خواندن ۱۳۸٬۵۸۰ پیام متنی گروه تلگرام Tech Immigrants ساخته شده؛ از ۲ اکتبر ۲۰۲۰ تا ۷ دسامبر ۲۰۲۶. فقط متن پیام‌ها خوانده شده و هر نکته با شمار تکرارش در گروه سنجیده شده است: جایی که نکته‌ای را خیلی‌ها تکرار کرده‌اند با جایی که فقط یک نفر یک بار گفته، فرق گذاشته شده و جایی که داده کم بوده، صادقانه گفته شده است.</p>
+    </div>
+  </section>
+
+  <!-- Dataset numbers -->
+  <div class="stats-strip" aria-label="اعداد داده">
+    <div class="stats-strip-inner">
+      <div class="strip-stat"><strong>۱۳۸٬۵۸۰</strong><span>پیام خوانده‌شده</span></div>
+      <div class="strip-stat"><strong>۲۰٬۵۲۲</strong><span>پیام تاپیک رزومه</span></div>
+      <div class="strip-stat"><strong>۹</strong><span>موضوع اصلی</span></div>
+      <div class="strip-stat"><strong>۲۰۲۰ تا ۲۰۲۶</strong><span>بازه داده</span></div>
+    </div>
+  </div>
+
+  <!-- Table of contents -->
+  <section class="stats-section" aria-label="فهرست گزارش">
+    <div class="dest-rank-wrap">
+      <article class="dest-rank">
+        <h3>فهرست گزارش</h3>
+        <ul class="toc-list">
+          <li><a href="#guide">بخش A: راهنمای رزومه</a></li>
+          <li><a href="#resume-ranking">رتبه‌بندی نکات رزومه</a> · <a href="#resume-mistakes">اشتباه‌های رایج</a> · <a href="#resume-disagreements">اختلاف‌نظرها</a></li>
+          <li><a href="#topics">بخش B: موضوع‌های دیگر گروه</a></li>
+          <li><a href="#general">General</a> · <a href="#technical">فنی</a> · <a href="#interview">مصاحبه</a> · <a href="#language">زبان</a> · <a href="#jobs">موقعیت‌های شغلی</a></li>
+          <li><a href="#countries">کشورها و مسیرهای مهاجرت</a> · <a href="#salary">حقوق، ریموت و جابجایی</a> · <a href="#trends">روند زمانی</a></li>
+          <li><a href="#data">بخش C: یادداشت‌های داده</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- A. Resume guide -->
+  <section class="stats-section" id="guide" aria-label="راهنمای رزومه">
+    <p class="section-eyebrow">بخش A: از تاپیک رزومه، ۲۰٬۵۲۲ پیام</p>
+    <h2>راهنمای <span class="accent-word">رزومه</span></h2>
+    <p>پرتکرارترین حرف گروه درباره رزومه این‌هاست: یک صفحه، ساده و PDF؛ بولت یعنی دستاورد، نه شرح وظیفه؛ عدد فقط اگر واقعی و قابل دفاع در مصاحبه باشد. خلاصه اجرایی گزارش هم همین‌هاست، به‌علاوه: بدون عکس و بدون سن و وضعیت تاهل، به‌جز استثنای آلمان؛ انگلیسی خوب برای شغل فنی کافی است و آلمانی مزیت است نه پیش‌شرط مصاحبه؛ لینکدین کانال اصلی جست‌وجوی کار است؛ آلمان و هلند پرتقاضاترین مقصدها هستند؛ و گرفتن جاب آفر از داخل ایران سخت دانسته شده است.</p>
+
+    <div class="dest-rank-wrap" id="resume-ranking">
+      <span class="dest-pill">✓ از تاپیک رزومه</span>
+      <article class="dest-rank">
+        <h3>رتبه‌بندی نکات بر اساس تکرار در تاپیک رزومه</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span class="dest-name">سابقه/تجربه کاری</span><span class="dest-bar"><span class="dest-fill" style="width: 100%;"></span></span><span class="dest-count">۸۱۸</span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span class="dest-name">زبان‌ها</span><span class="dest-bar"><span class="dest-fill" style="width: 95%;"></span></span><span class="dest-count">۷۷۶</span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span class="dest-name">پروژه</span><span class="dest-bar"><span class="dest-fill" style="width: 86%;"></span></span><span class="dest-count">۷۰۳</span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span class="dest-name">تحصیلات</span><span class="dest-bar"><span class="dest-fill" style="width: 75%;"></span></span><span class="dest-count">۶۱۵</span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span class="dest-name">مهارت‌ها</span><span class="dest-bar"><span class="dest-fill" style="width: 75%;"></span></span><span class="dest-count">۶۱۲</span></li>
+          <li class="check-row"><span class="check-badge good">۶</span><span class="dest-name">عدد/متریک/درصد در بولت‌ها</span><span class="dest-bar"><span class="dest-fill" style="width: 64%;"></span></span><span class="dest-count">۵۲۵</span></li>
+          <li class="check-row"><span class="check-badge good">۷</span><span class="dest-name">لینکدین</span><span class="dest-bar"><span class="dest-fill" style="width: 63%;"></span></span><span class="dest-count">۵۱۳</span></li>
+          <li class="check-row"><span class="check-badge good">۸</span><span class="dest-name">خلاصه/Summary</span><span class="dest-bar"><span class="dest-fill" style="width: 56%;"></span></span><span class="dest-count">۴۶۲</span></li>
+          <li class="check-row"><span class="check-badge good">۹</span><span class="dest-name">«یک صفحه»</span><span class="dest-bar"><span class="dest-fill" style="width: 53%;"></span></span><span class="dest-count">۴۳۷</span></li>
+          <li class="check-row"><span class="check-badge good">۱۰</span><span class="dest-name">عکس</span><span class="dest-bar"><span class="dest-fill" style="width: 46%;"></span></span><span class="dest-count">۳۷۶</span></li>
+          <li class="check-row"><span class="check-badge good">۱۱</span><span class="dest-name">بولت = دستاورد، نه وظیفه</span><span class="dest-bar"><span class="dest-fill" style="width: 39%;"></span></span><span class="dest-count">۳۱۶</span></li>
+          <li class="check-row"><span class="check-badge good">۱۲</span><span class="dest-name">قالب (template)</span><span class="dest-bar"><span class="dest-fill" style="width: 36%;"></span></span><span class="dest-count">۲۹۵</span></li>
+          <li class="check-row"><span class="check-badge good">۱۳</span><span class="dest-name">ATS</span><span class="dest-bar"><span class="dest-fill" style="width: 36%;"></span></span><span class="dest-count">۲۹۱</span></li>
+          <li class="check-row"><span class="check-badge good">۱۴</span><span class="dest-name">تطبیق با شرح شغل</span><span class="dest-bar"><span class="dest-fill" style="width: 30%;"></span></span><span class="dest-count">۲۴۵</span></li>
+          <li class="check-row"><span class="check-badge good">۱۵</span><span class="dest-name">گیت‌هاب</span><span class="dest-bar"><span class="dest-fill" style="width: 29%;"></span></span><span class="dest-count">۲۳۷</span></li>
+          <li class="check-row"><span class="check-badge good">۱۶</span><span class="dest-name">سن</span><span class="dest-bar"><span class="dest-fill" style="width: 28%;"></span></span><span class="dest-count">۲۳۱</span></li>
+          <li class="check-row"><span class="check-badge good">۱۷</span><span class="dest-name">غلط املایی/گرامری</span><span class="dest-bar"><span class="dest-fill" style="width: 26%;"></span></span><span class="dest-count">۲۱۲</span></li>
+          <li class="check-row"><span class="check-badge good">۱۸</span><span class="dest-name">فونت</span><span class="dest-bar"><span class="dest-fill" style="width: 24%;"></span></span><span class="dest-count">۱۹۶</span></li>
+          <li class="check-row"><span class="check-badge good">۱۹</span><span class="dest-name">ResumeWorded</span><span class="dest-bar"><span class="dest-fill" style="width: 23%;"></span></span><span class="dest-count">۱۹۱</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰</span><span class="dest-name">«دو صفحه»</span><span class="dest-bar"><span class="dest-fill" style="width: 21%;"></span></span><span class="dest-count">۱۶۸</span></li>
+          <li class="check-row"><span class="check-badge good">۲۱</span><span class="dest-name">کاورلتر</span><span class="dest-bar"><span class="dest-fill" style="width: 17%;"></span></span><span class="dest-count">۱۳۷</span></li>
+          <li class="check-row"><span class="check-badge good">۲۲</span><span class="dest-name">LaTeX</span><span class="dest-bar"><span class="dest-fill" style="width: 7%;"></span></span><span class="dest-count">۵۹</span></li>
+          <li class="check-row"><span class="check-badge good">۲۳</span><span class="dest-name">STAR به‌نام</span><span class="dest-bar"><span class="dest-fill" style="width: 5%;"></span></span><span class="dest-count">۴۲</span></li>
+          <li class="check-row"><span class="check-badge good">۲۴</span><span class="dest-name">وضعیت تاهل</span><span class="dest-bar"><span class="dest-fill" style="width: 3%;"></span></span><span class="dest-count">۲۱</span></li>
+          <li class="check-row"><span class="check-badge good">۲۵</span><span class="dest-name">هاروارد / Europass</span><span class="dest-bar"><span class="dest-fill" style="width: 1%;"></span></span><span class="dest-count">هرکدام ۱</span></li>
+          <li class="check-row"><span class="check-badge good">۲۶</span><span class="dest-name">حقوق در رزومه</span><span class="dest-bar"><span class="dest-fill" style="width: 1%;"></span></span><span class="dest-count">۵</span></li>
+        </ul>
+        <p class="check-note">شمارش در زیرمجموعه‌ی قابل‌انتساب تاپیک رزومه (۱۴٬۱۲۹ پیام) انجام شده است؛ عددها «تعداد پیام حاوی الگو» است، نه تعداد آدم.</p>
+        <p class="check-note">در تاپیک رزومه ۸۳۵ پیام ۵۰۰ کاراکتر یا بیشتر و فقط ۱۷۰ پیام ۱۰۰۰ کاراکتر یا بیشتر است؛ بیشتر گفت‌وگو کوتاه است و بررسی‌های عمیق دست عده کمی است. پرکارترین منتقدان بلندنویس: Ardawanism ‏(۲۸ بررسی بلند)، MrAdib ‏(۱۸)، IRSMD ‏(۱۳)، peyman3d ‏(۱۲)، Barzan_Hayati ‏(۱۱).</p>
+      </article>
+    </div>
+
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>یک صفحه، ساده، PDF</h3>
+        <p>«یک صفحه» ۴۳۷ بار در تاپیک آمده و توصیه صریح به یک‌صفحه‌ای کردن ۹۷ پیام است؛ دو صفحه سقف مطلق دانسته شد. فقط PDF بفرستید، هرگز Word؛ «PDF بفرستید» ۸۷ پیام دارد. قالب ساده، تک‌ستونه و سیاه‌سفید باشد و خوانایی در ATS را با کپی‌پیست متن در یک ادیتور ساده بسنجید.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>بولت یعنی دستاورد</h3>
+        <p>بولت‌ها دستاوردهایی هستند که باید رویشان وقت گذاشت؛ شرح وظیفه دستاورد نیست. برای هر شغل حداکثر ۵ بولت کافی دانسته شد؛ شغل آخر بیشتر و شغل‌های قدیمی‌تر کمتر.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>عدد، فقط اگر واقعی و قابل دفاع باشد</h3>
+        <p>عدد دادن توصیه غالب است (۵۲۵ پیام با الگوی عدد و متریک؛ الگوی «عدد بدهید» ۹۹ پیام)، اما یک مخالفت مفصل می‌گوید اگر نتوانی متریک را در مصاحبه توضیح دهی، به حساب عدم صداقت گذاشته می‌شود. نقطه مشترک هر دو طرف: عدد دروغ یا اغراق‌آمیز ممنوع است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>بدون عکس، سن و وضعیت تاهل</h3>
+        <p>قاعده غالب حذف همه اطلاعات شخصی غیر از تماس است؛ ۷۷ پیام صریحاً می‌گویند عکس نگذارید و وضعیت تاهل فقط در ۲۱ پیام آمده که همه به سمت حذف است. استثنای آلمان: دست‌کم دو منتقد عکس در رزومه آلمانی را عادی و حتی موثرتر دانستند.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>ترتیب بخش‌ها</h3>
+        <p>اجماع نسبی بر این ترتیب است: اطلاعات تماس و عنوان شغلی، سامری، مهارت‌ها، سابقه کاری، تحصیلات (فقط آخرین مدرک)، پروژه. عنوان شغلی باید بلافاصله بعد از اسم بیاید و شبیه شغلی باشد که برایش اپلای می‌کنید. سابقه کاری از جدید به قدیم؛ برعکس چیدن، اشتباه خوانده شد. تیترهای بخش‌ها استاندارد باشد؛ شایع‌ترین ایراد، جای اشتباه بخش‌ها یا تیتر اشتباه است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>سامری کوتاه، ۳ تا ۴ خط</h3>
+        <p>سامری را کوتاه نگه دارید، حداکثر سه خط؛ شش خط برای خلاصه زیاد دانسته شد. در سامری بولت‌پوینت ننویسید و تکنولوژی‌ها را تکرار نکنید؛ آن‌ها در بخش مهارت‌ها آمده‌اند. جمله «passionate about...» کلی دانسته شد و سامری باید دقیق و متناسب با شرح شغل باشد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>مهارت‌ها: دسته‌بندی‌شده و فشرده</h3>
+        <p>مهارت‌ها را دسته‌بندی کنید و در نهایت دو یا سه خط خلاصه کنید. فقط چیزی را بنویسید که واقعاً بلدید و در آگهی‌های شغلی می‌بینید؛ فهرست بلند باورپذیری را کم می‌کند. تکنولوژی را در هر شغل تکرار نکنید؛ یک بار در بخش مهارت‌ها کافی است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>زبان در رزومه: یک سطح کلی</h3>
+        <p>برای هر زبان یک سطح کلی بنویسید، بدون تفکیک زیرمهارت؛ در مثال‌ها A2 و B2 و C1 آمده است. جا انداختن بخش زبان، ایراد رایجی دانسته شد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">داده کم</p>
+        <h3>حقوق در رزومه: داده‌ای نیست</h3>
+        <p>حقوق در رزومه فقط در ۵ پیام آمده است؛ هیچ توصیه‌ای برای نوشتن یا ننوشتن حقوق در رزومه ثبت نشد. این‌جا به‌جای قاعده، صریح می‌گوییم داده کم است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>تطبیق با شرح شغل و کاورلتر</h3>
+        <p>برای هر شغل، رزومه را متناسب با نیازمندی‌های همان پوزیشن اصلاح کنید و کلمات کلیدی آگهی را بگیرید، اما عیناً کپی نکنید. کاورلتر ۱۳۷ پیام در تاپیک دارد و برای مهاجرت، برای هر شرکت جداگانه دانسته شد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>اشتباه‌های رایج</h3>
+        <p>پرتکرارترین تذکرها: غلط املایی و گرامری (۲۱۲ پیام)، تاریخ فقط با سال و بدون ماه، لینک کامل به‌جای هایپرلینک، بیش از ۵۰٪ متن بولد، و فرستادن عکس یا اسکرین‌شات رزومه به‌جای PDF.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>انگلیسی کافی است؛ لینکدین کانال اصلی است</h3>
+        <p>برای شغل‌های فنی، انگلیسی خوب معمولاً کافی دانسته شد و آلمانی مزیت است، نه پیش‌شرط مصاحبه. لینکدین با ۳٬۶۰۲ پیام، پرتکرارترین کانال جست‌وجوی کار است. جزئیات هر دو در <a href="#language">بخش زبان</a> و <a href="#jobs">بخش جست‌وجوی کار</a> آمده است.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- A continued: skills/projects/education detail, mistakes, disagreements, examples, gaps -->
+  <section class="stats-section" aria-label="جزئیات راهنمای رزومه">
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>سطح مهارت را نشان بدهیم یا نه؟</h3>
+        <p>یک سو پیشنهاد می‌کند سطح را نشان دهید، از بیگینر تا ادونس یا درجه‌بندی تصویری؛ سوی دیگر می‌گوید برای اسکیل‌ها درصد ننویس، در مصاحبه مشخص می‌شود. هر دو موضع تک‌نفره است و فقط ۷ پیام صریح درباره درصد یا ستاره مهارت در تاپیک هست؛ گروه در این مورد اجماع ندارد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">از چند تجربه</p>
+        <h3>سافت‌اسکیل: مهم، ولی جایش روشن نیست</h3>
+        <p>یک استدلال مفصل می‌گوید مهارت‌های نرم به‌طور کلی مهم‌تر از مهارت‌های سخت‌اند و چیزی که به آفر می‌رساند، نشان دادن رویکرد مثبت است، نه اعداد. اما جای مشخص سافت‌اسکیل (بخش جدا یا داخل سامری) در داده روشن نشد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">نظر یک نفر</p>
+        <h3>Highlight Skills در برابر Skills</h3>
+        <p>یک تمایز تک‌نفره: Skills یعنی «هر چی بلدم»، Highlight Skills یعنی «نقاط قوت من که من را از برنامه‌نویس‌های دیگر ممتاز می‌کند» و باید با مدرک همراه باشد؛ مثلاً اگر CI/CD را در هایلایت نوشتی، یعنی خیلی بلدی و کل جریانش را خودت راه انداخته‌ای.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>پروژه‌ها: لینک بدهید، کیفیت بر کمیت</h3>
+        <p>«پروژه لینک/هایپرلینک» ۸۲ پیام دارد؛ برای تازه‌کار، پروژه جای تجربه را می‌گیرد. در تمجید از پروژه‌های قوی، مقیاس ذکر شد، نه تعداد؛ مثلاً Mobile ID برای ۴۰ میلیون کاربر. اگر مدرک دوره دارید، لینک وریفیکیشن آن را هایپرلینک کنید؛ بخش دوره‌ها را می‌توان به لینکدین منتقل کرد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>تحصیلات: فقط آخرین مدرک، برای باتجربه‌ها</h3>
+        <p>ترتیب داخل بخش: اول مقطع، بعد رشته، بعد دانشگاه و تاریخ. برای باتجربه‌ها فقط آخرین مدرک و تاریخش؛ اگر ارشد دارید، کارشناسی را هم بنویسید. معدل فقط ۳۴ پیام دارد و فقط در بافت دکتری بحث شد؛ برای دکتری، معدل پایین را باید با مقاله جبران کرد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>محل سکونت در رزومه: اختلاف حل‌نشده</h3>
+        <p>یک سو می‌گوید وقتی از ایران اپلای می‌کنید، لوکیشن را نگذارید؛ سوی دیگر می‌گوید کشور را ذکر کنید، مثلاً Sanandaj, Iran. این موضوع آن‌قدر مهم بوده که یک پست FAQ دارد، اما متن کامل آن در داده نیست؛ پس موضع نهایی گروه را نمی‌توان اعلام کرد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>فرمت، ATS و قالب‌ها: اعداد کلیدی</h3>
+        <p>قالب ساده و تک‌ستونه ۱۰۱ پیام؛ جدول فقط ۱۳ پیام و لحن آن‌ها منفی است. ResumeWorded با ۱۹۱ پیام، پرتکرارترین ابزار بررسی رزومه در گروه است، اما نمره ابزار هدف نیست. LaTeX ‏۵۹ پیام و Overleaf ‏۷۳ پیام؛ LaTeX تحسین شد، ولی یک هشدار مفصل می‌گوید پکیج‌های LaTeX گاهی کاراکترهایی تولید می‌کنند که ATS کلمه را پیدا نمی‌کند و رزومه اتومات ریجکت می‌شود. هوش مصنوعی برای نوشتن رزومه فقط ۲۷ پیام دارد و اجماعی درباره آن نیست.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>سامری: کوتاه، یا حذف کامل؟</h3>
+        <p>توصیه غالب سامری کوتاه ۳ تا ۴ خطی است. در برابر آن، یک صدای ۲۰۲۶ (ترجمه یک پست Reddit) می‌گوید پاراگراف Professional Summary را حذف کنید و مستقیم با جدیدترین تجربه شروع کنید؛ این نظر یک استخدام‌کننده خارجیِ ترجمه‌شده است، نه موضع اعضای گروه. قدیمی‌ترین نظر هم برعکس است: پاراگراف Objectives در ۲۰۲۰ «خیلی مهم» دانسته شد.</p>
+      </article>
+    </div>
+
+    <div class="dest-rank-wrap" id="resume-mistakes">
+      <span class="dest-pill">✓ از بررسی رزومه‌های واقعی</span>
+      <article class="dest-rank">
+        <h3>اشتباه‌های رایجی که مدام تذکر داده شد</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span>رزومه طولانی یا پر از فضای خالی؛ محتوای یک‌صفحه‌ای در دو صفحه پخش شده</span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span>بولت‌های وظیفه‌محور به‌جای دستاورد</span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span>عددهای اغراق‌آمیز یا غیرقابل دفاع</span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span>غلط املایی و گرامری (۲۱۲ پیام)؛ راه‌حل پیشنهادی: Grammarly و QuillBot</span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span>سکشن‌ها در جای اشتباه یا با تیتر اشتباه</span></li>
+          <li class="check-row"><span class="check-badge good">۶</span><span>مهارت‌های زیاد و نامرتبط</span></li>
+          <li class="check-row"><span class="check-badge good">۷</span><span>تاریخ فقط با سال، بدون ماه؛ و تاریخ شروع شغل فعلی جاافتاده</span></li>
+          <li class="check-row"><span class="check-badge good">۸</span><span>شرکت ایرانی بدون معرفی یک‌خطی</span></li>
+          <li class="check-row"><span class="check-badge good">۹</span><span>لینک کامل به‌جای هایپرلینک؛ URLهای طولانی</span></li>
+          <li class="check-row"><span class="check-badge good">۱۰</span><span>بیش از ۵۰٪ متن بولد؛ بولد و آندرلاین هم‌زمان «اضافه‌کاری» است</span></li>
+          <li class="check-row"><span class="check-badge good">۱۱</span><span>فاصله حروف در هدرها؛ فاصله بین حرف‌ها با کلمه‌ها تقریباً برابر است</span></li>
+          <li class="check-row"><span class="check-badge good">۱۲</span><span>فرستادن عکس یا اسکرین‌شات رزومه به‌جای PDF</span></li>
+          <li class="check-row"><span class="check-badge good">۱۳</span><span>اطلاعات شخصی اضافه (سن، جنسیت، عکس، تاهل)</span></li>
+          <li class="check-row"><span class="check-badge good">۱۴</span><span>سامری بولت‌دار، طولانی یا پر از تکنولوژی</span></li>
+          <li class="check-row"><span class="check-badge good">۱۵</span><span>تکرار تکنولوژی‌ها در هر شغل</span></li>
+          <li class="check-row"><span class="check-badge good">۱۶</span><span>لینک به گیت‌هاب خالی، لینکدین محدودشده یا پروفایل دیگران</span></li>
+          <li class="check-row"><span class="check-badge good">۱۷</span><span>شماره صفحه در رزومه یک‌صفحه‌ای</span></li>
+          <li class="check-row"><span class="check-badge good">۱۸</span><span>کلمه Lebenslauf به‌عنوان تیتر</span></li>
+          <li class="check-row"><span class="check-badge good">۱۹</span><span>رنگ متن کم‌کنتراست یا نامناسب چاپ</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰</span><span>دروغ یا رزومه جعلی؛ یک عضو صریح اعتراف می‌کند با رزومه الکی مصاحبه گرفت، در برابر هشدار که عدم صداقت یعنی پایان پروسه مصاحبه</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="dest-rank-wrap" id="resume-disagreements">
+      <span class="dest-pill">✓ اختلاف‌های واقعی گروه</span>
+      <article class="dest-rank">
+        <h3>اختلاف‌نظرها و تناقض‌ها در رزومه</h3>
+        <table class="data-table">
+          <caption>هر سطر: یک موضوع، دو طرف، و وضعیت آن در داده</caption>
+          <thead><tr><th scope="col">موضوع</th><th scope="col">طرف الف</th><th scope="col">طرف ب</th><th scope="col">وضعیت</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">عدد در دستاوردها</th><td>غالب: عدد بدهید (۵۲۵ پیام)</td><td>«لزومی به نوشتن عدد و درصد نیست»؛ impact غیرعددی بهتر است</td><td>اختلاف واقعی؛ نقطه مشترک: عدد دروغ یا اغراق‌آمیز ممنوع</td></tr>
+            <tr><th scope="row">عکس</th><td>غالب: بدون عکس (۷۷ پیام صریح)</td><td>آلمان: عکس عادی و حتی با کانورژن بالاتر</td><td>اختلاف کشورمحور، نه مطلق</td></tr>
+            <tr><th scope="row">محل سکونت (ایران)</th><td>حذف لوکیشن وقتی از ایران اپلای می‌کنید</td><td>کشور را ذکر کنید، مثلاً Sanandaj, Iran</td><td>حل‌نشده؛ FAQ هم دارد</td></tr>
+            <tr><th scope="row">سامری</th><td>غالب: کوتاه ۳ تا ۴ خط</td><td>حذف کامل (ترجمه ۲۰۲۶)؛ قدیمی: Objectives مهم است (۲۰۲۰)</td><td>روند زمانی + یک صدای مخالف ترجمه‌ای</td></tr>
+            <tr><th scope="row">Europass</th><td>توصیه ۲۰۲۰ تا ۲۰۲۱</td><td>نمره ۳۴ در ResumeWorded با Europass؛ بعداً دیگر توصیه نشد</td><td>توصیه منقضی‌شده</td></tr>
+            <tr><th scope="row">سطح مهارت</th><td>نشان بده، بیگینر تا ادونس</td><td>درصد ننویس</td><td>هر دو تک‌نفره؛ اجماع نیست</td></tr>
+            <tr><th scope="row">یک صفحه / دو صفحه</th><td>یک صفحه برای زیر ۱۰ سال</td><td>قاعده «زیر ۱۰ سال یک صفحه، بالای ۱۰ سال دو صفحه» را گوینده‌اش «نه تایید و نه رد» می‌کند</td><td>قاعده نقل‌شده، نه اجماع‌شده</td></tr>
+            <tr><th scope="row">LaTeX</th><td>تحسین‌شده</td><td>تله انکدینگ و ریجکت ATS</td><td>مشروط: فقط با تست ATS</td></tr>
+            <tr><th scope="row">سافت‌اسکیل در برابر هارداسکیل</th><td>سافت‌اسکیل مهم‌تر است</td><td>تمرکز غالب گروه روی تکنولوژی و عدد است</td><td>اختلاف جهت‌گیری، حل‌نشده</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>بولت مبهم، به بولت با جزئیات و نقش</h3>
+        <p>قبل: «I have developed a web API with Django»؛ «نمی‌تواند معیار سنجش خوبی باشد». بعد: «I individually worked on and developed an API for [business context] that had shown promising benchmarks and boosted our performance by 20%»، به‌علاوه یک جمله جداگانه برای کار تیمی. نکته: همین پیام توصیه به عدد می‌کند، در حالی که مخالفت با عدد، همان عدد ۲۰٪ را زیر سؤال می‌برد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>دستاورد عددی، در برابر دستاورد غیرعددی</h3>
+        <p>نسخه عددی: «Refactored x which resulted in 50% increase in code readability». نسخه پیشنهادی: «Refactored x in accordance with the team's coding standards which resulted in enhanced shared understanding of the code among developers and a higher level of consistency in the code base»؛ استدلال: impact ملموس مهم‌تر از درصد است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>شرح وظیفه، به دستاورد با مقیاس</h3>
+        <p>قبل: «مسئول مدیریت حساب‌های شبکه‌های اجتماعی بودم.» بعد: «با استفاده از ویدئوهای کوتاه هدفمند، تعامل ارگانیک را طی ۶ ماه، ۳۵٪ افزایش دادم.» و اگر عدد نیست: «بودجه مربوط به ۴ دپارتمان را مدیریت می‌کردم.»</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>دسته‌بندی مهارت‌ها، به‌جای فهرست به‌هم‌ریخته</h3>
+        <p>به‌جای فهرست به‌هم‌ریخته، چهار دسته: Programming Languages and Backend ‏(Java Spring Boot, Python, C/C++, PHP, REST APIs, Microservices, JUnit)، Databases ‏(MySQL, Elasticsearch, Redis)، DevOps and Infrastructure ‏(Docker, Git, RabbitMQ, CI/CD, Linux, GitHub Actions)، Cloud and Security ‏(Encryption, OWASP Top 10, ISO/IEC 2…).</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>سامری کلیشه‌ای، به سامری دقیق</h3>
+        <p>به‌جای پایان‌بندی «passionate about...» که «کمی کلی» است، سامری باید «با توجه به جاب دسکریپشن» بگوید دقیقاً دنبال چیست.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>لیست تکنولوژی، به‌جای دستاورد</h3>
+        <p>«من این را زدم، این هم لیست ۲۰ تا تکنولوژی که در آن بوده؛ دستاورد نیست.» راه‌حل: تکنولوژی‌ها فقط در بخش مهارت‌ها، یک بار.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>سطح زبان، به‌جای تفکیک زیرمهارت</h3>
+        <p>به‌جای تفکیک Reading و Writing و غیره برای هر زبان، یک سطح کلی: «Englisch: A2 ، Deutsch: B2 ، Persian: Muttersprache».</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مثال قبل/بعد</p>
+        <h3>هدر تماس، در یک خط</h3>
+        <p>به‌جای چیدن ستونی لینکدین و تلفن و ایمیل زیر هم، «در یک خط کنار هم بنویسید؛ به جای قرار دادن لینک کامل هم می‌توانید هایپرلینک کنید».</p>
+      </article>
+    </div>
+
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ صادقانه: داده کم است</span>
+      <article class="dest-rank">
+        <h3>چیزهایی که در داده نیامد یا شواهدش کم بود (رزومه)</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge warn">؟</span><span>هاروارد: فقط ۱ پیام؛ «قالب هاروارد» توصیه پرتکرار گروه نیست؛ یک توصیه تک‌نفره در ۲۰۲۶ است</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>Europass بعد از ۲۰۲۱: دیگر توصیه نشد و یک تجربه منفی (نمره ۳۴) ثبت شده است</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>STAR به‌نام: فقط ۴۲ پیام؛ چارچوب مشخص STAR در گروه جا نیفتاده است</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>حقوق در رزومه: فقط ۵ پیام؛ هیچ توصیه‌ای استخراج نشد</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>وضعیت تاهل: فقط ۲۱ پیام؛ جهت حذف روشن است اما بحث عمیقی نیست</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>سربازی و معافیت در رزومه: ۱۹ پیام؛ قاعده‌ای استخراج نشد</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>گپ شغلی در رزومه: ۹۲ پیام با الگوی گپ، اما قاعده کلی ثبت نشد؛ فقط برای گپ تحصیلی در اپلای دکتری توصیه به توضیح در کاورلتر هست</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>رفرنس: ذکر شد اما قاعده روشن استخراج نشد</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>عکس و قاعده خاص برای کانادا: نیامد. تنها استثنای کشوریِ ثبت‌شده، آلمان است</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>فونت خاص: فونت ۱۹۶ بار ذکر شد اما نام فونتِ توصیه‌شده به‌صورت رتبه‌بندی‌شده استخراج نشد؛ بحث عمدتاً سایز و فاصله حروف بود</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>Canva: ‏۴۰ بار ذکر شد اما موضع موافق یا مخالف روشن استخراج نشد</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>معدل و GPA: فقط ۳۴ پیام؛ فقط در بافت دکتری بحث شد</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>قاعده «۱۰ سال، ۲ صفحه»: نقل‌شده اما از طرف گوینده‌اش تایید یا رد نشده است</span></li>
+        </ul>
+        <p class="check-note">منابع کلیدی داخل گروه برای رزومه: فهرست FAQ رزومه (نمونه رزومه، اشتباهات متداول، چطور استاندارد بنویسیم، گرامر، ابزار تمپلت، سایت‌های بررسی رزومه، عکس، محل زندگی، فریلنسرها، اعداد در دستاوردها، دانشجو و تحصیلات، ResumeWorded، تجربه ریکروترها از ATS). متن کامل این FAQها در فایل اکسپورت نبود؛ فقط فهرستشان.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B. Other topics -->
+  <section class="stats-section" id="topics" aria-label="موضوع‌های دیگر گروه">
+    <p class="section-eyebrow">بخش B: موضوع‌های دیگر گروه</p>
+    <h2>گروه، فراتر از <span class="accent-word">رزومه</span></h2>
+    <p>General با ۸۴٬۳۴۵ پیام (۶۰٫۹٪) عملاً «همه‌چیزِ مهاجرت کاریِ فنی» است. این بخش، موضوع‌های دیگر گروه را با همان روش می‌شمارد: تاپیک فنی، مصاحبه، زبان، موقعیت‌های شغلی، کشورها، حقوق و ریموت، تاپیک‌های کوچک، و روند زمانی.</p>
+  </section>
+
+  <!-- B-1 General -->
+  <section class="stats-section" id="general" aria-label="General">
+    <p class="section-eyebrow">از تاپیک General، ۸۴٬۳۴۵ پیام (۶۰٫۹٪)</p>
+    <h2>General: همه‌چیزِ مهاجرت <span class="accent-word">کاریِ فنی</span></h2>
+    <p>شمارش کلیدواژه (ذکر کلمه، نه سهم موضوع؛ یک پیام می‌تواند چند کلیدواژه داشته باشد):</p>
+    <table class="data-table">
+      <caption>پرتکرارترین کلیدواژه‌ها در General</caption>
+      <thead><tr><th scope="col">کلیدواژه</th><th scope="col">پیام</th><th scope="col">سهم از General</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">مدرک / تحصیل / اپلای / دانشگاه</th><td>۶٬۷۵۶</td><td>۸٫۰٪</td></tr>
+        <tr><th scope="row">رزومه</th><td>۵٬۱۹۲</td><td>۶٫۲٪</td></tr>
+        <tr><th scope="row">مصاحبه</th><td>۴٬۷۵۸</td><td>۵٫۶٪</td></tr>
+        <tr><th scope="row">ویزا</th><td>۴٬۵۵۷</td><td>۵٫۴٪</td></tr>
+        <tr><th scope="row">زبان / آیلتس / تافل</th><td>۳٬۱۴۲</td><td>۳٫۷٪</td></tr>
+        <tr><th scope="row">سفارت</th><td>۱٬۹۰۲</td><td>۲٫۳٪</td></tr>
+        <tr><th scope="row">لینکدین</th><td>۲٬۲۰۶</td><td>۲٫۶٪</td></tr>
+        <tr><th scope="row">حقوق / دستمزد</th><td>۲٬۲۲۷</td><td>۲٫۶٪</td></tr>
+        <tr><th scope="row">اقامت</th><td>۱٬۳۱۲</td><td>۱٫۶٪</td></tr>
+        <tr><th scope="row">ریجکت / رد</th><td>۱٬۱۹۷</td><td>۱٫۴٪</td></tr>
+        <tr><th scope="row">سابقه کار</th><td>۱٬۱۹۶</td><td>۱٫۴٪</td></tr>
+        <tr><th scope="row">جاب‌آفر / پیشنهاد شغلی</th><td>۹۰۸</td><td>۱٫۱٪</td></tr>
+        <tr><th scope="row">بلوکارت / کارت آبی</th><td>۶۵۸</td><td>۰٫۸٪</td></tr>
+        <tr><th scope="row">مالیات</th><td>۶۸۹</td><td>۰٫۸٪</td></tr>
+        <tr><th scope="row">اجاره / مسکن</th><td>۹۶۹</td><td>۱٫۱٪</td></tr>
+        <tr><th scope="row">دورکاری / ریموت</th><td>۱٬۲۴۸</td><td>۱٫۵٪</td></tr>
+        <tr><th scope="row">تمکن مالی</th><td>۲۵۴</td><td>۰٫۳٪</td></tr>
+        <tr><th scope="row">جاب‌سیکر</th><td>۲۲۶</td><td>۰٫۳٪</td></tr>
+      </tbody>
+    </table>
+    <p>کشورها در General (ذکر نام): آلمان ۳٬۸۷۱ (۴٫۶٪) در صدر، بعد هلند ۲٬۷۹۸ (۳٫۳٪)، انگلیس ۲٬۲۵۴ (۲٫۷٪)، کانادا ۱٬۰۷۵ (۱٫۳٪)، آمریکا ۱٬۰۵۳ (۱٫۲٪)، سوئد ۸۱۵ (۱٫۰٪)، اتریش ۳۸۷، فنلاند ۲۴۰، استرالیا ۲۳۲، دانمارک ۱۳۳، نروژ ۱۲۶، ایرلند ۷۰، سوئیس ۶۷. پناهندگی تقریباً غایب است (فقط ۱۳ پیام) و یک پیام صریح می‌گوید گروه برای پناهندگی نیست.</p>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>گروه اساساً پرسش‌وپاسخ است</h3>
+        <p>۲۴٫۰٪ پیام‌های General علامت سؤال دارند (۲۰٬۲۵۹ پیام). الگوی «میشه/می‌شه» در ۹٬۶۵۳ پیام (۱۱٫۴٪) آمده؛ پرسشِ امکان‌سنجیِ شخصی. «چطور/چگونه» ۱٬۸۰۸ (۲٫۱٪)، «آیا» ۱٬۲۷۴ (۱٫۵٪)، «کسی هست…» ۶۶۶ (۰٫۸٪)، «به نظرتون» ۴۹۰، «کسی تجربه…» ۴۴۸، «امکانش هست» ۳۵۴، «کسی میدونه» ۲۵۶.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>توصیه‌های کلیِ تکرارشونده</h3>
+        <p>«حتما» در ۳٬۴۰۹ پیام (۴٫۰٪)، «به نظرم» ۲٬۰۶۶ (۲٫۴٪)، «توصیه» ۴۰۹، «پیشنهاد می‌کنم» ۲۴۷، «بهترین راه/روش» ۹۵، «تجربه من» ۱۷۸. محتوای توصیه‌ها: روی یک کشور خاص زوم نکنید و هم‌زمان چند کشور را دنبال کنید؛ درگیر دفتر مهاجرتی یا موسسه نشوید؛ مراقب جاب‌آفرهای پولی و سوری باشید. موسسه‌ها در ۲۲۳ پیام و کلاهبرداری در ۶۹ پیام ذکر شده‌اند. «شانس» در ۹۳۴ پیام آمده؛ گفتمان گروه بین «شانس» و «قابل‌کنترل بودن مسیر» در نوسان است.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-2 Technical -->
+  <section class="stats-section" id="technical" aria-label="فنی">
+    <p class="section-eyebrow">از تاپیک فنی، ۱۱٬۴۳۱ پیام</p>
+    <h2>فنی: فرانت‌اند پرحرف‌ترین <span class="accent-word">حوزه</span></h2>
+    <p>نمونه قابل‌انتساب با reply_to_top_id: ‏۸٬۲۳۹ پیام از ۲٬۵۳۲ فرستنده یکتا در دو تاپیک مصاحبه و فنی. جنس گفت‌وگو عمدتاً پرسش‌وپاسخ کوتاه است: میانگین طول پیام غیرخالی در فنی ۱۲۷ کاراکتر؛ فقط ۷۹۶ پیام فنی بالای ۳۰۰ کاراکتر و ۷۱ پیام بالای ۱٬۰۰۰ کاراکتر دارند.</p>
+    <table class="data-table">
+      <caption>موضوعات فنی داغ (شمارش «بحث شدن»، نه «توصیه شدن»، در نمونه ۱۶٬۷۹۳ پیامی دو تاپیک)</caption>
+      <thead><tr><th scope="col">موضوع</th><th scope="col">پیام</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DevOps / ابر</th><td>۳۵۱ (داکر و کوبرنتیز ۱۶۷، AWS ‏۸۴، Azure ‏۴۳)</td></tr>
+        <tr><th scope="row">فرانت‌اند</th><td>۳۰۵ (در برابر بک‌اند ۲۹ با واژه فارسی؛ backend انگلیسی ۳۹)</td></tr>
+        <tr><th scope="row">موبایل / فلاتر</th><td>۲۱۲ (فلاتر به‌تنهایی ۴۲)</td></tr>
+        <tr><th scope="row">پایتون</th><td>۲۰۴</td></tr>
+        <tr><th scope="row">ری‌اکت</th><td>۱۹۸</td></tr>
+        <tr><th scope="row">دیتا / ML / AI</th><td>۱۹۶</td></tr>
+        <tr><th scope="row">دیتابیس / SQL</th><td>۱۹۶</td></tr>
+        <tr><th scope="row">انگولار / ویو</th><td>۱۹۳</td></tr>
+        <tr><th scope="row">جاوا</th><td>۱۸۴</td></tr>
+        <tr><th scope="row">جاوااسکریپت / تایپ‌اسکریپت</th><td>۱۴۱</td></tr>
+        <tr><th scope="row">دات‌نت / C#</th><td>۱۳۷</td></tr>
+        <tr><th scope="row">امنیت</th><td>۶۰</td></tr>
+        <tr><th scope="row">گو</th><td>۵۹</td></tr>
+        <tr><th scope="row">دیزاین پترن</th><td>۴۶</td></tr>
+        <tr><th scope="row">کلین کد / تست‌نویسی</th><td>۴۲</td></tr>
+        <tr><th scope="row">میکروسرویس</th><td>۳۰</td></tr>
+      </tbody>
+    </table>
+    <p>کشورها در نمونه فنی و مصاحبه: آلمان ۳۳۹، انگلیس ۲۸۶، هلند ۲۸۵، بعد سوئد ۶۵، آمریکا ۵۲، کانادا ۴۳. پس بازار هدف بحث‌ها عمدتاً آلمان و هلند و انگلیس بود، نه آمریکا. اختلاف فرانت‌اند و بک‌اند بیشتر به عادت واژگانی برمی‌گردد تا واقعیت بازار؛ ولی فرانت‌اند به‌وضوح پرحرف‌ترین حوزه فنی گروه بود.</p>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اجماع چند نفر</p>
+        <h3>مفاهیم عمیق مهم‌تر از زبان خاص</h3>
+        <p>«زبان برنامه‌نویسی فقط یک ابزار است و آن چیزی که مهم است، درک عمیق از مفاهیم و دیزاین پترن‌ها و سیستم دیزاین است.» هر زبانی که الان استفاده می‌شود بازار کار دارد؛ مهم این است که اصول مهندسی نرم‌افزار را یاد بگیری و بتوانی بین زبان‌ها سوییچ کنی. از هر زبان در بخشی که خوب است استفاده کن: Go برای سرور پرترافیک و میکروسرویس و DevOps، Node برای HTTP سرور، Python برای کارهای اسکریپتی.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">توصیه‌ی تکرارشده</p>
+        <h3>تسلط بر استکِ همان شرکت، نه همه‌چیز</h3>
+        <p>اگر در دسکریپشن Azure آمده، از Azure solutions می‌پرسند؛ اگر دیزاین پترن خاصی آمده، روی همان‌ها مسلط شو. برای فرانت‌اند، یک رودمپ کامل داده شد: HTML5 ‏(SEO و Accessibility)، CSS3 ‏(Flexbox، Grid، Responsive)، SASS و BEM، JavaScript ES6+، Git و GitHub، Vite و NPM، Tailwind، Vue.js ‏(Nuxt) یا React.js ‏(Next)، TypeScript، و Clean Code.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">از چند تجربه</p>
+        <h3>ابر، کانتینر و تست اتوماسیون</h3>
+        <p>«کمتر شرکتی پیدا می‌شود که روی AWS نباشد؛ آن‌هایی هم که نیستند روی GCP یا Azure هستند» و کوبرنتیز هم نام برده شد. تست اتوماسیون در ۲۰۲۵: «الان خیلی Playwright ترند شده» و سرعتش از Robot Framework و قابلیت‌هایش از Cypress بیشتر است؛ پیشنهاد پیاده‌سازی با Python و آشنایی با مفاهیم ISTQB. انگلیسی ۲۲۷ بار در نمونه و ۳٬۶۳۲ بار در کل گروه آمده؛ گیت‌هاب و پروژه شخصی ۱۱۸ بار.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>پایتون برای وب خوب نیست؟</h3>
+        <p>یک پیام می‌گوید «پایتون برای وب خوب نیست، فقط اسکریپت‌های کوتاه یا مربوط به داده»؛ ادعای یک نفر که با «زبان فقط ابزار است» و «هر زبانی بازار کار دارد» در تضاد است. درباره Vue هم گفته شد آسیب به مقیاس کدبیس «جواب اشتباهی» است؛ مشکل scale به تصمیم‌ها و مدیریت وابستگی برمی‌گردد، نه فریم‌ورک UI.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-3 Interview -->
+  <section class="stats-section" id="interview" aria-label="مصاحبه">
+    <p class="section-eyebrow">از تاپیک مصاحبه، ۱۱٬۳۳۰ پیام</p>
+    <h2>مصاحبه دادن خودش یک <span class="accent-word">مهارت</span> است</h2>
+    <p>نمونه قابل‌انتساب: ۸٬۵۵۴ پیام. میانگین طول پیام غیرخالی ۱۳۷ کاراکتر؛ فقط ۹۲۰ پیام بالای ۳۰۰ کاراکتر و ۶۱ پیام بالای ۱٬۰۰۰ کاراکتر. «تجربه مفصل» کمیاب است. «رد شدم» ۳۵۹ بار و «قبول شدم/آفر» ۲۹۶ بار در نمونه آمده، ولی بیشترشان بدون شرح مراحل‌اند.</p>
+    <article class="stages-card">
+      <h3>مراحل مصاحبه، به ترتیب</h3>
+      <ul class="check-list">
+        <li class="check-row"><span>غربال رزومه</span><span class="check-badge good">۱</span></li>
+        <li class="check-row"><span>تماس HR</span><span class="check-badge good">۲</span></li>
+        <li class="check-row"><span>مصاحبه فنی / تک‌لید</span><span class="check-badge good">۳</span></li>
+        <li class="check-row"><span>تست عملی یا کدینگ</span><span class="check-badge good">۴</span></li>
+        <li class="check-row"><span>سیستم دیزاین <span class="stage-tag">گاهی</span></span><span class="check-badge good">۵</span></li>
+        <li class="check-row"><span>فرهنگ / کالچر <span class="stage-tag">گاهی</span></span><span class="check-badge good">۶</span></li>
+        <li class="check-row"><span>مذاکره آفر</span><span class="check-badge good">۷</span></li>
+      </ul>
+      <p class="check-note">این ترتیب از کنار هم گذاشتن چند تجربه به دست آمده، نه از یک سند رسمی. واژه «مرحله» در نمونه ۲۵۳ بار و در کل گروه ۱٬۳۲۳ بار آمده؛ «مصاحبه نهایی/onsite» ‏۷۹ بار در نمونه، «غربال/اسکرینینگ» ۳۳ بار.</p>
+    </article>
+    <div class="point-grid interview-extras">
+      <article class="tip-card">
+        <p class="tip-big">۳۰ ثانیه</p>
+        <h3>معرفی‌ات را شب قبل آماده و حفظ کن</h3>
+        <p>به‌جای گشتن دنبال منابع، یک معرفی کوتاه از خودت بساز:</p>
+        <p class="resume-skills"><span>کی هستی</span><span>سابقه</span><span>حوزه تخصصی</span><span>محل زندگی</span></p>
+      </article>
+      <article class="reject-card">
+        <p class="reject-pill"><span class="grade-badge bad">رد شدن یعنی ضعف نیست</span></p>
+        <h3>شرکت دنبال متناسب‌ترین است</h3>
+        <p>ریجکت رزومه لزوماً به ضعف مهارت برنمی‌گردد؛ شرکت دنبال متناسب‌ترین نیروست، نه بهترین نیرو. نکته تکراری: رد شدن در مرحله بررسی رزومه جدا از رد شدن در مصاحبه بحث می‌شد.</p>
+      </article>
+    </div>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">توصیه‌ی تکرارشده</p>
+        <h3>در HR فنی حرف نزن</h3>
+        <p>HR با ۱٬۵۰۷ پیام در کل گروه، موضوعی جدی است، نه مرحله‌ای تشریفاتی. توصیه تکرارشده: در جلسه HR وارد فضای فنی نشوید، سطح گفت‌وگو را غیرفنی نگه دارید، درباره شرکت تحقیق کنید و دلیل مشخص و مرتبط با همان شرکت بیاورید. از موضع ضعف وارد نشوید؛ اگر از لحاظ فنی قوی هستید، نباید از روی موضع ضعف وارد جلسات HR شوید.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اجماع چند نفر</p>
+        <h3>مذاکره حقوق: اول عدد نهایی را نگو</h3>
+        <p>شرکت از قبل رنج حقوقی دارد و سؤال حقوق فقط برای فهمیدن نزدیک بودن درخواست توست؛ بگو «کمتر از این مقدار کار نمی‌کنم»، نه «اینقدر می‌خواهم». مذاکره واقعی بعد از آفر است. هدف‌گذاری روی آستانه بلوکارت هم در چانه‌زنی مطرح شد. میزان پافشاری بستگی دارد به چند آفر همزمان داری، چقدر به این آفر نیاز داری و چقدر دست بالا را داری.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">توصیه‌های پرتکرار</p>
+        <h3>آماده‌سازی: از جاب دسکریپشن شروع کن</h3>
+        <p>پرتکرارترین توصیه‌ها: جاب دسکریپشن را خط‌به‌خط بخوان و بر اساس آن آماده شو؛ روی مهارت‌های رزومه‌ات مسلط باش؛ درباره شرکت تحقیق کن و سؤال بپرس؛ معرفی‌ات را تمرین کن و خودت را ضبط کن؛ بعد از هر مصاحبه بنویس و فیدبک بگیر. «فیدبک» ۹۶ بار در نمونه و ۸۹۴ بار در کل گروه آمده؛ «ماک» ۷۷ بار در نمونه و ۴۸۹ بار در کل گروه.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">از چند تجربه</p>
+        <h3>سیستم دیزاین برای سنیور مهم است</h3>
+        <p>«سیستم دیزاین» فقط ۳۸ بار در نمونه (۷۷ بار در کل گروه) آمده، ولی هر جا آمده وزنش بالاست؛ برای سنیور، سطح را سیستم دیزاین نشان می‌دهد. الگوریتم ۱۳۴ بار و لیت‌کد فقط ۳۱ بار در نمونه آمده است. سؤالات رفتاری فقط ۲۵ بار در نمونه و متد STAR به‌صورت صریح فقط ۶ بار؛ پس STAR یک توصیه واقعی ولی کم‌تکرار است. «لایو کدینگ» ۶۵ بار در نمونه و «take-home» فقط ۱۵ بار.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">منابع نام‌برده‌شده</p>
+        <h3>یوتیوب، جاب دسکریپشن و AI</h3>
+        <p>یوتیوب (عمومی) ۲۴۷ بار در نمونه؛ پرتکرارترین منبع. بعد گیت‌هاب (خواندن کد پروژه‌های بزرگ) ۱۹۴، Glassdoor ‏۷۵، یودمی ۷۰، کورسرا ۴۹، roadmap.sh ‏۳۰، LeetCode و NeetCode و Blind 75 ‏۳۱، HackerRank ‏۹، Grokking ‏۴، Cracking the Coding Interview ‏۳، Blind ‏۱، ChatGPT و AI برای آماده‌سازی ۸۴. کتاب‌ها و پلتفرم‌های کلاسیک مصاحبه به‌ندرت نام برده شده‌اند؛ توصیه واقعی و پرتکرار، یوتیوب، خواندن جاب دسکریپشن و استفاده از AI برای تولید سؤال است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">منع شد</p>
+        <h3>پکیج‌های فروشی، دروغ، جواب غلط</h3>
+        <p>سایت‌های فروش پکیج با لحن تند «عامل اصلی بی‌سواد شدن فرد برنامه‌نویس» خوانده شدند؛ «پکیج» ۸۹ بار در نمونه آمده و فضای کلی گروه به دوره‌های فروشی بدبین است. شب قبل مصاحبه دنبال منابع گشتن منع شد. دروغ و اغراق در رزومه ۳۴ بار در نمونه و ۳۰۵ بار در کل گروه آمده؛ جواب غلط دادن وقتی بلد نیستی هم منع شد. گفتن «فقط می‌خواهم بیایم» و از موضع ضعف حرف زدن هم منع شد.</p>
+      </article>
+    </div>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ فقط تجربه‌های دست‌اول و مفصل</span>
+      <article class="dest-rank">
+        <h3>تجربه‌های واقعی مصاحبه</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span>آفر سنیور فول‌استک با تست ۷ ساعته: مرحله اول سؤالات کلاسیک فنی، مرحله دوم ساخت وبلاگ از صفر بدون فریم‌ورک در ۷ ساعت با تأکید بر کامیت‌های زیاد در گیت؛ جواب هر مرحله یک تا دو هفته طول کشید</span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span>HR و بعد تک‌لید، پوزیشن بسته شد: جلسه HR خیلی حرفه‌ای بود؛ جلسه تک‌لید برعکس بود و وعده assignment هرگز نفرستاده شد؛ نتیجه اخلاقی: نزدیک‌ترین زمان مصاحبه را بگیرید و پروسه را سریع پیش ببرید</span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span>رد در HR فرانت‌اند به‌خاطر دو سؤال: ریکروتر پرسید چرا React و Vue استفاده می‌کنی و Angular استفاده نمی‌کنی؛ و سؤال اول «از کمپانی ما بگو» بود که گوینده اشتباه جواب داد؛ مراحل بعدی سیستم دیزاین، کد چلنج و کالچر فیت بود</span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span>تجربه چند مصاحبه برای سنیور: بیشتر سؤال‌ها از جاب دسکریپشن بود؛ سیستم دیزاین حتی وقتی در دسکریپشن نبود هم پرسیده شد؛ اگر چیزی را بلد نیستی جواب غلط نده</span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span>بیست مصاحبه و رسیدن آماده‌سازی HR به ۴ ساعت: بعد از حدود ۲۰ مصاحبه، بار روانی مرحله HR از بین رفته و آماده‌سازی به حدود ۴ ساعت مفید و متمرکز رسیده است؛ روش: شکستن مسئله به بخش کوچک و استفاده از AI با متد STAR و سطح اسپیکینگ B1</span></li>
+          <li class="check-row"><span class="check-badge good">۶</span><span>ریجکت‌های زیاد با وجود قوی‌تر شدن فنی: گوینده در کرونا که جونیور بود آفر گرفته بود، ولی حالا با وجود دانش فنی بسیار بیشتر و رزومه قوی، گرفتار ریجکتی‌های زیادی شده؛ او علت را وضعیت بازار می‌داند؛ یک تجربه شخصی است و نمی‌توان آن را به کل گروه تعمیم داد</span></li>
+          <li class="check-row"><span class="check-badge good">۷</span><span>مانع ایرانی بودن، صریح و مستند: عده زیادی در لینکدین دچار محدودیت شده‌اند و پاسپورت ایران در سامانه احراز هویت پشتیبانی نمی‌شود؛ متوسط پردازش ویزای تحصیلی کانادا برای ایرانی‌ها ۴۴ هفته بود و بعد ۳۳ هفته شد؛ و خود او تجربه دارد که «خیلی محترمانه گفتند به دلیل ایرانی بودن شما امکان همکاری نیست»؛ «ویزا/ایرانی بودن» در نمونه کاری ۳۹۹ بار و در کل گروه ۵٬۳۰۴ بار آمده</span></li>
+          <li class="check-row"><span class="check-badge good">۸</span><span>اورکوالیفای و اشتباه خودم در تسک: برای دو پوزیشن Android Engineer و Lead Android Engineer مصاحبه داد؛ برای یکی overqualified شد و برای دیگری «با اشتباه خودم ریجکت شدم»</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اجماع‌ها</p>
+        <h3>در مصاحبه، چه چیزی اجماع دارد</h3>
+        <p>شرکت دنبال نیروی متناسب است، نه بهترین نیرو. مصاحبه دادن خودش مهارت است و با تمرین بهتر می‌شود. تحقیق درباره شرکت و سؤال پرسیدن امتیاز می‌آورد. زبان ابزار است؛ مفاهیم عمیق مهم‌اند. HR را دست‌کم نگیرید و آنجا فنی حرف نزنید. در مذاکره حقوق، اول عدد نهایی نگویید.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>در مصاحبه، چه چیزی اختلاف دارد</h3>
+        <p>الگوریتم برای فرانت‌اند چقدر مهم است؟ یک سو می‌گوید فرانت‌اند قویِ کم‌الگوریتم بر الگوریتم‌قویِ کم‌فرانت ترجیح دارد؛ سوی دیگر می‌گوید اول حل مسئله و چلنج الگوریتمی. شاتگانی یا اسنایپری؟ تجربه یک نفر به نفع اسنایپری است، اما در کل نمونه فقط ۱ پیام «شاتگانی/اسنایپری» آمده؛ پس «اجماع به نفع اسنایپری» در داده نیست. حفظ کردن جواب‌ها در برابر طبیعی بودن هم داوری نشده است.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-4 Language -->
+  <section class="stats-section" id="language" aria-label="زبان">
+    <p class="section-eyebrow">از تاپیک زبان، ۷٬۵۲۵ پیام</p>
+    <h2>زبان: انگلیسی کافی است، آلمانی <span class="accent-word">مزیت</span></h2>
+    <p>بسامد کلیدواژه‌ها در کل گروه: زبان ۶٬۰۱۴ پیام، انگلیسی ۳٬۴۲۸، آلمانی ۱٬۹۵۲، آیلتس ۸۸۶.</p>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ در کل گروه</span>
+      <article class="dest-rank">
+        <h3>پرتکرارترین کلیدواژه‌های زبان و سطوح CEFR</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span class="dest-name">زبان</span><span class="dest-bar"><span class="dest-fill" style="width: 100%;"></span></span><span class="dest-count">۶٬۰۱۴</span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span class="dest-name">انگلیسی</span><span class="dest-bar"><span class="dest-fill" style="width: 57%;"></span></span><span class="dest-count">۳٬۴۲۸</span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span class="dest-name">آلمانی</span><span class="dest-bar"><span class="dest-fill" style="width: 32%;"></span></span><span class="dest-count">۱٬۹۵۲</span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span class="dest-name">آیلتس</span><span class="dest-bar"><span class="dest-fill" style="width: 15%;"></span></span><span class="dest-count">۸۸۶</span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span class="dest-name">B1</span><span class="dest-bar"><span class="dest-fill" style="width: 9%;"></span></span><span class="dest-count">۵۵۶</span></li>
+          <li class="check-row"><span class="check-badge good">۶</span><span class="dest-name">B2</span><span class="dest-bar"><span class="dest-fill" style="width: 9%;"></span></span><span class="dest-count">۵۴۶</span></li>
+          <li class="check-row"><span class="check-badge good">۷</span><span class="dest-name">A2</span><span class="dest-bar"><span class="dest-fill" style="width: 5%;"></span></span><span class="dest-count">۲۹۰</span></li>
+          <li class="check-row"><span class="check-badge good">۸</span><span class="dest-name">A1</span><span class="dest-bar"><span class="dest-fill" style="width: 4%;"></span></span><span class="dest-count">۲۱۹</span></li>
+          <li class="check-row"><span class="check-badge good">۹</span><span class="dest-name">C1</span><span class="dest-bar"><span class="dest-fill" style="width: 4%;"></span></span><span class="dest-count">۲۱۷</span></li>
+        </ul>
+        <p class="check-note">تعداد پیام حاوی کلمه در کل گروه؛ میله‌ها نسبت به «زبان» کشیده شده‌اند. B1 و B2 پرتکرارترین سطوح‌اند، اما بیشتر این‌ها سوال‌اند، نه قاعده؛ هیچ سطح واحدی به‌عنوان حداقل اجماعی برای همه آلمان از داده بیرون نمی‌آید.</p>
+      </article>
+    </div>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اجماع تکرارشونده</p>
+        <h3>انگلیسی کافی است، آلمانی مزیت</h3>
+        <p>برای شغل‌های فنی، انگلیسی خوب معمولاً کافی دانسته شد؛ آلمانی «مزیت» است، نه پیش‌شرط مصاحبه. اختلاف‌نظر فقط بر سر «لازم» در برابر «مفید» است، نه بر سر اصل مفید بودن آلمانی. جای مشخص B1: اقامت دائم آلمان با بلوکارت، ۲۱ ماه با B1 در برابر ۳۳ ماه با A1.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>آیلتس: ۸۸۶ پیام، ولی نه برای آلمانِ کاری</h3>
+        <p>آیلتس عمدتاً در دو بافت آمده: کانادا و تحصیل، و اثبات انگلیسی برای کارفرما یا سفارت. برای آلمانِ کاری تقریباً غایب است: فقط ۴۲ پیام هم‌زمان «آلمان» و «آیلتس» دارند، در برابر ۱٬۶۶۰ پیام هم‌زمان «آلمان» و «آلمانی». نمره‌های کنار «آیلتس»: ۷ در ۲۴ مورد، ۸ در ۱۳ مورد، ۶ در ۱۱ مورد، ۶٫۵ در ۱۰ مورد و ۵٫۵ در ۴ مورد؛ این‌ها «نمره لازم» نیستند. تافل ۱۸۵ پیام و دولینگو ۱۸۶ پیام دارند؛ دولینگو بیشتر ابزار تمرین زبان است، نه مدرک جایگزین آیلتس. گوته در ۹۱ پیام و Telc فقط در ۵ پیام آمده است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">اختلاف‌نظر</p>
+        <h3>«آیلتس برای ویزای کاری اروپا لازم است»؟</h3>
+        <p>این ادعا در گروه مطرح شد، اما پاسخ‌های گروه آن را تایید نکردند و داده کلی هم با آن هم‌خوان نیست؛ پس در این گروه اجماع ندارد و بیشتر به‌عنوان باور نادرست مطرح و رد شده است. برای هلند و سوئد هم بحث زبان کشور مقصد بسیار کم‌رنگ‌تر از آلمان است؛ شواهد کافی برای اینکه بگوییم «برای هلند هلندی لازم است یا نیست» در داده نیست.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">منابع توصیه‌شده</p>
+        <h3>نقشه راه انگلیسی و آلمانی</h3>
+        <p>انگلیسی: کتاب‌های کمبریج آیلتس (جلد ۱۲، ۱۳، ۱۴) به‌علاوه ماک؛ سایت رایگان سنجش ieltsonlinetests.com به‌جای ماک پولی؛ برای لیسنینگ کتاب‌های Tactics، سایت elllo.org، پادکست‌های BBC 6 Minute و British Council؛ برای ریدینگ Active Skills for Reading و داستان‌های Oxford Bookworms سطح ۲ تا ۵؛ برای اسپیکینگ کلاس دیسکاشن با استاد فیدبک‌دهنده. آلمانی: شواهد کم است؛ گوته ۹۱ پیام و Telc ‏۵ پیام. نام کتاب‌های Menschen و Studio D و Sicher در نمونه‌های بلند تقریباً دیده نشد؛ اگر دنبال «بهترین کتاب آلمانی» هستید، این دیتاست پاسخ پرتکراری ندارد.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-5 Jobs -->
+  <section class="stats-section" id="jobs" aria-label="موقعیت‌های شغلی">
+    <p class="section-eyebrow">از تاپیک موقعیت‌های شغلی، ۹۶۲ پیام</p>
+    <h2>لینکدین کانال <span class="accent-word">اصلی</span> است</h2>
+    <p>لینکدین با اختلاف، پرتکرارترین کانال است: ۳٬۶۰۲ پیام. سهم آن از کل پیام‌ها از ۱٫۴٪ (۲۰۲۰) به ۴٫۰٪ (۲۰۲۵) رسید. اما بیشتر پیام‌ها «چطور در لینکدین اپلای کنیم و پروفایل را درست کنیم» هستند، نه «از لینکدین آفر گرفتم». فقط ۵۲ پیام هم‌زمان لینکدین و جاب آفر دارند.</p>
+    <table class="data-table">
+      <caption>سایر کانال‌ها (تعداد پیام حاوی نام)</caption>
+      <thead><tr><th scope="col">کانال</th><th scope="col">پیام</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Indeed</th><td>۲۵۵</td></tr>
+        <tr><th scope="row">Glassdoor</th><td>۱۹۴</td></tr>
+        <tr><th scope="row">StackOverflow Jobs</th><td>۸۰</td></tr>
+        <tr><th scope="row">Relocate.me</th><td>۶۵</td></tr>
+        <tr><th scope="row">Xing</th><td>۴۶</td></tr>
+        <tr><th scope="row">StepStone</th><td>۳۴</td></tr>
+        <tr><th scope="row">Honeypot</th><td>۳۲</td></tr>
+        <tr><th scope="row">Hired</th><td>۱۶</td></tr>
+        <tr><th scope="row">ای‌استخدام (ایرانی)</th><td>۱۵۴</td></tr>
+        <tr><th scope="row">جابینجا (ایرانی)</th><td>۷۳</td></tr>
+        <tr><th scope="row">جاب‌ویژن (ایرانی)</th><td>۳۱</td></tr>
+      </tbody>
+    </table>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>جاب آفر در برابر جاب سیکر</h3>
+        <p>جاب آفر ۱٬۱۴۸ پیام و جاب سیکر ۲۶۲ پیام؛ جاب آفر مسیر غالب بحث است. تجربه شاخص جاب آفر از ایران (کانادا): حدود ۹۰ جا اپلای با رزومه و سابقه خیلی خوب، فقط دو تا به مصاحبه رسید؛ «خیلی شانس پایینی هست که از ایران بشه جاب آفر گرفت، ۱۰۰٪ غیرممکن نیست ولی خیلی شانسش کمه». این یک تجربه فردی مهم است، نه نرخ عمومی. جاب سیکر قدیمی آلمان در بحث‌ها «تمام‌شده» تلقی شد و «کارت شانس» جدید فقط در ۹۰ پیام آمده؛ برای تحلیل آن شواهد کم است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">هشدار تکرارشونده</p>
+        <h3>کاریابی واسطه: ۹۰ تا ۹۵ درصد آگهی‌ها</h3>
+        <p>ریکروتر و هد هانتر و آژانس ۷۷۵ پیام دارند. هشدار مفصل و تکرارشونده: ۹۰ تا ۹۵ درصد آگهی‌ها در سایت‌های کاریابی در واقع آگهی کاریابی‌هاست، و دسته‌ای «عملاً کاری نمی‌کنند و فقط وقت و پول‌تان را می‌گیرند». اداره کار آلمان برای قراردادهای واسطه‌ای آستانه بالاتری (۵۵٬۲۰۰ یورو در سال ۲۰۲۰) می‌خواهد و کاریابی ۲۰ تا ۳۰ هزار یورو روی حقوق می‌گذارد، پس قرارداد ۷۰ تا ۸۰ هزار یورویی می‌شود که کمتر شرکتی می‌پذیرد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>قرارداد و پروبیشن</h3>
+        <p>«قرارداد» ۱٬۶۱۴ پیام و «آزمایشی/probation» ‏۱۴۰ پیام؛ مثلاً «معمولاً ۶ ماه تستی هست، با notice معمولاً یک‌ماهه قطع همکاری». مذاکره: «مرسوم این است که در مصاحبه با شرکت‌ها در مرحله چانه‌زنی سر حقوق سعی کنید به بلوکارت برسید»؛ یعنی آستانه بلوکارت به‌عنوان هدف مذاکره مطرح شده، نه فقط شرط ویزا. رفرال ۲٬۰۸۱ پیام دارد، اما «معرفی» کلمه عمومی است و این عدد اغراق‌آمیز است؛ به‌عنوان «رفرال مهم‌ترین کانال است» نمی‌توان از آن نتیجه گرفت.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">داده کم</p>
+        <h3>چه شرکت‌هایی بیشتر آفر دادند؟ معلوم نیست</h3>
+        <p>نام شرکت خاص به‌ندرت در پیام‌های بلند آمده؛ در نمونه‌های بررسی‌شده Daimler و Ferchau فقط در تحلیل کاریابی آمده‌اند. پس «چه شرکت‌هایی بیشتر آفر دادند» از این دیتاست قابل استخراج نیست؛ صادقانه کم است. فیلتر کاربردیِ تکرارشده: در StackOverflow Jobs «فقط مواردی که Visa Sponsorship و Relocation Paid دارند را فیلتر کنید؛ هفته‌ای یک‌بار هم چک کنید کافی است».</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-6 Countries -->
+  <section class="stats-section" id="countries" aria-label="مقصدهای مهاجرت">
+    <p class="section-eyebrow">از تاپیک General</p>
+    <h2>آلمان و هلند در صدر <span class="accent-word">مقصدها</span></h2>
+    <p>در تاپیک General، نام کشورها بارها ذکر شده است؛ آلمان و هلند با فاصله پرتقاضاترین مقصدها هستند. عددها «تعداد پیام حاوی نام کشور» است.</p>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ از تاپیک General</span>
+      <article class="dest-rank">
+        <h3>پرتکرارترین مقصدها</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span class="dest-name">آلمان</span><span class="dest-bar"><span class="dest-fill" style="width: 100%;"></span></span><span class="dest-count">۳٬۸۷۱ <span class="dest-share">· ۴٫۶٪</span></span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span class="dest-name">هلند</span><span class="dest-bar"><span class="dest-fill" style="width: 72%;"></span></span><span class="dest-count">۲٬۷۹۸ <span class="dest-share">· ۳٫۳٪</span></span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span class="dest-name">انگلیس</span><span class="dest-bar"><span class="dest-fill" style="width: 58%;"></span></span><span class="dest-count">۲٬۲۵۴ <span class="dest-share">· ۲٫۷٪</span></span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span class="dest-name">کانادا</span><span class="dest-bar"><span class="dest-fill" style="width: 28%;"></span></span><span class="dest-count">۱٬۰۷۵ <span class="dest-share">· ۱٫۳٪</span></span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span class="dest-name">آمریکا</span><span class="dest-bar"><span class="dest-fill" style="width: 27%;"></span></span><span class="dest-count">۱٬۰۵۳ <span class="dest-share">· ۱٫۲٪</span></span></li>
+        </ul>
+        <p class="check-note">تعداد دفعات ذکر نام کشور در تاپیک General؛ درصد، سهم از پیام‌های General است و میله‌ها نسبت به آلمان، پرتکرارترین مقصد، کشیده شده‌اند.</p>
+      </article>
+    </div>
+    <article class="case-card">
+      <p class="case-big">۲ از ۹۰</p>
+      <p class="case-label">اپلای برای کانادا به مصاحبه رسید</p>
+      <p class="case-note">یک تجربه‌ی واقعی از گروه، نه نرخ عمومی (پیام ۵۰۹).</p>
+    </article>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>آلمان: ۵٬۳۴۵ پیام، مسیر جاب آفر و بلوکارت</h3>
+        <p>مسیر غالب: جاب آفر و ویزای کاری و بلوکارت. هم‌پوشانی: آلمان و بلوکارت ۲۵۹ پیام، آلمان و جاب آفر ۱۷۵ پیام، آلمان و آلمانی ۱٬۶۶۰ پیام. آستانه‌های ژوئن ۲۰۲۲: بلوکارت ۵۶٬۴۰۰ یورو در سال، برای IT با مدرک مرتبط ۴۳٬۹۹۲ یورو؛ اقامت متخصصین ۴۶٬۵۳۰ یورو؛ متخصصین IT ‏۵۰٬۷۶۰ یورو؛ اقامت دائم بعد از ۲۱ ماه با B1 یا ۳۳ ماه با A1. هشدار زمانی: این اعداد مال ژوئن ۲۰۲۲ است؛ از آن‌ها به‌عنوان «قانون امروز» استفاده نکنید. قانون جدید ۲۰۲۳: کاهش حداقل حقوق برای IT، کاهش سابقه لازم از ۳ سال در ۷ سال اخیر به ۲ سال، حذف نیاز به مدرک دانشگاهی معتبر برای IT، و حذف اثبات زبان آلمانی؛ با این قید خود نویسنده که تصویب به‌معنی اجرا از فردا در سفارت تهران نیست.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>هلند: ۳٬۶۸۶ پیام، انگلیسی کافی دانسته می‌شود</h3>
+        <p>مسیر غالب: جاب آفر و ویزای کاری. هلند و جاب آفر ۱۱۵ پیام؛ هلند و بلوکارت فقط ۳۶ پیام؛ یعنی بلوکارت برای هلند تقریباً مطرح نیست. مزایا: انگلیسی کافی دانسته می‌شود، بازار کار باز. معایب نام‌برده‌شده: هزینه مسکن و زندگی؛ بحث ۳۰٪ ruling فقط در ۷۸ پیام، یعنی معافیت مالیاتی هلند در این گروه موضوع پررنگی نیست. زبان هلندی در ۴۴۵ پیام آمده، اما بیشتر سوال است تا الزام.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">افول محسوس</p>
+        <h3>کانادا: ۱٬۲۷۲ پیام، از ۴٫۵٪ به ۰٫۳٪</h3>
+        <p>مسیر غالب در بحث: اکسپرس انتری و تحصیل، نه جاب آفر. سهم کانادا از کل پیام‌ها از ۴٫۵٪ در ۲۰۲۰ به ۰٫۳٪ در ۲۰۲۶ سقوط کرد؛ شدیدترین افول در میان کشورها. اکسپرس انتری فقط ۷۰ پیام. علت این افول از داده معلوم نیست؛ حدس نزنید.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">داده کم</p>
+        <h3>آمریکا: ۱٬۳۸۹ پیام، بحث کم‌عمق</h3>
+        <p>H1B فقط ۲۸ پیام، لاتاری ۵۷ پیام. یعنی مسیر کاری آمریکا در این گروه تقریباً تحلیل نشده است. بیشتر پیام‌ها مقایسه آمریکا با اروپا یا سوال کلی است. برای آمریکا از این دیتاست نمی‌توان مسیر قابل‌اتکایی استخراج کرد؛ صادقانه کم است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">داده کم</p>
+        <h3>سوئد: ۱٬۰۵۲ پیام، افول بعد از ۲۰۲۳</h3>
+        <p>سهم سوئد از ۱٫۰٪ (۲۰۲۲) به ۰٫۲٪ (۲۰۲۶) رسید؛ در ۲۰۲۴ فقط ۴۲ پیام حاوی «سوئد» آمده. مسیر مشخص و مزایا و معایب متمایز در نمونه‌ها دیده نشد. شواهد برای سوئد کم و عمدتاً قدیمی (۲۰۲۱ تا ۲۰۲۳) است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">فقط بسامد، بدون عمق</p>
+        <h3>سایر کشورها</h3>
+        <p>اتریش ۵۱۲، ترکیه ۱٬۱۳۳ (بیشتر بافت ترانزیت و اقامت موقت است، نه مقصد نهایی کاری)، فنلاند ۳۰۹، استرالیا ۳۰۰، اسپانیا ۲۹۰، فرانسه ۲۷۹، دبی و امارات ۳۹۹، دانمارک ۱۶۶، نروژ ۱۵۰، پرتغال ۱۳۹، استونی ۱۹۳، ایرلند ۸۰، سوئیس ۸۲. برای هیچ‌کدام مسیر و مزایا و معایب تکرارشونده در نمونه‌ها دیده نشد؛ فقط نام‌بردن پراکنده.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">موضوع فراگیر</p>
+        <h3>ویزا و سفارت</h3>
+        <p>«ویزا» ۵٬۴۴۸ پیام، «سفارت» ۲٬۱۶۵ پیام، «وقت سفارت» ۱۳۰ پیام، «تمکن مالی» ۱۵۶ پیام، «مسدود» ۵۵ پیام. یعنی گرفتن وقت سفارت و مدارک مالی، دغدغه عملی تکرارشونده است، اما عدد مشخص تمکن یا زمان انتظار به‌صورت اجماعی در نمونه‌ها بیرون نیامد. هشدار تکرارشونده درباره موسسات مهاجرتی: به قول «۱۰۰٪» اعتماد نکنید.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-7 Salary, remote, relocation -->
+  <section class="stats-section" id="salary" aria-label="حقوق، ریموت و جست‌وجوی کار">
+    <p class="section-eyebrow">حقوق، ریموت و جست‌وجوی کار</p>
+    <h2>حقوق و <span class="accent-word">ریموت</span>: بدون جدول اجماعی</h2>
+    <p>اعداد حقوق در این گروه پراکنده، قدیمی و بیشتر «آستانه قانونی» یا «یک آفرِ فردی» هستند، نه میانگین بازار. هیچ جدول حقوقیِ اجماعی از داده بیرون نمی‌آید.</p>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اعداد واقعی</p>
+        <h3>حقوق: فقط آستانه‌ها و عددهای فردی</h3>
+        <p>آستانه‌های قانونی آلمان (۲۰۲۰ تا ۲۰۲۲، امروز معتبر نیستند): بلوکارت ۵۶٬۴۰۰ و ۴۳٬۹۹۲ یورو؛ قرارداد واسطه‌ای ۵۵٬۲۰۰ یورو. اعداد دلاری بسیار کم‌اند: «100k» در ۸ پیام، «60k» در ۶ پیام، «70k» در ۳ پیام؛ بسیار کم‌تعداد و بدون کشور یا سطح مشخص در بیشتر موارد. از این‌ها میانگین نسازید. یک عدد فردی ۲۰۲۵: پوزیشن شبکه و اتوماسیون «از ۸۰ هزار به بالا». «مالیات» ۷۱۶ پیام و «بیمه» ۸۴۸ پیام؛ پرتکرار، اما عدد یا نرخ مشخص تکرارشونده دیده نشد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">داده کم</p>
+        <h3>حقوق در رزومه: داده‌ای نیست</h3>
+        <p>فقط ۵ پیام صریح درباره حقوق در رزومه؛ هیچ توصیه‌ای برای نوشتن یا ننوشتن آن ثبت نشد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">دو فهرست فردی، نه اجماع</p>
+        <h3>هزینه زندگی: هلند و فرانسه</h3>
+        <p>هلند (فهرست فردی، ۲۰۲۱): «خونه ۱۲۰۰ تا ۱۸۰۰ ماهیانه؛ بیمه خونه ۱۵ تا ۵۰ یورو؛ بیمه درمانی ۹۰ تا ۱۲۰ (نفری)؛ موبایل ۵۰ تا؛ اینترنت خونه ۳۷ تا ۸۰ یورو؛ پول آب ۳۰ تا ۵۰؛ بیمه ماشین ۴۵؛ اسپاتیفای فمیلی ۱۵». این یک فهرست فردی ۲۰۲۱ است؛ قیمت‌های ۲۰۲۶ نیستند. فرانسه دانشجویی (۲۰۲۰): هزینه ماهانه حداکثر حدود ۶۰۰ یورو؛ اجاره ۵۰۰ یورو با کمک CAF که «نصفه این مبلغ را پرداخت می‌کند». اجاره به‌طور کلی ۳۰۸ پیام دارد؛ مضمون تکرارشونده «اجاره سریع و رقابتی است؛ آگهی‌ها چند روزه پر می‌شوند».</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>ریموت: ۱٬۹۱۳ پیام</h3>
+        <p>سهم ریموت از ۰٫۵٪ در ۲۰۲۰ به ۲٫۲٪ در ۲۰۲۵ رسید؛ از معدود موضوعاتی که سهمش در اواخر دوره بالا رفت. مانع تکرارشونده از ایران: لیست سیاه FATF. اختلاف واقعی در گروه: ریموت از ایران «ممکنِ سخت» دانسته شده و هم «مسدودِ تحریمی». هم‌پوشانی «ریموت و ایران» ۵۱۱ پیام و «ریموت و ویزا/اسپانسر» ۱۷۹ پیام است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">از چند تجربه</p>
+        <h3>ریلوکیشن: ۷۵۷ پیام</h3>
+        <p>یک تجربه مثبت فردی: شرکتی همه هزینه‌های ریلوکیشن را داد و فرد تقریباً هیچ هزینه‌ای نکرد. اما پرداخت کامل، قاعده تضمین‌شده دانسته نشده و پاسخ درصدیِ تکرارشونده‌ای در داده نیست. فیلتر «Relocation Paid» در StackOverflow Jobs نشان می‌دهد ریلوکیشنِ پولی به‌عنوان معیار جست‌وجو استفاده می‌شده است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>لینکدین کانال اصلی است</h3>
+        <p>لینکدین با ۳٬۶۰۲ پیام، با اختلاف پرتکرارترین کانال است؛ سهمش از ۱٫۴٪ در ۲۰۲۰ به ۴٫۰٪ در ۲۰۲۵ رسید. اما فقط ۵۲ پیام هم‌زمان لینکدین و جاب آفر دارند؛ بیشتر پیام‌ها «چطور در لینکدین اپلای کنیم» است، نه «از لینکدین آفر گرفتم». سایر کانال‌ها: Indeed ‏۲۵۵، Glassdoor ‏۱۹۴، StackOverflow Jobs ‏۸۰.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">پرتکرار در گروه</p>
+        <h3>جاب آفر در برابر جاب سیکر</h3>
+        <p>جاب آفر ۱٬۱۴۸ پیام و جاب سیکر ۲۶۲ پیام؛ جاب آفر مسیر غالب بحث است. جاب سیکر قدیمی آلمان در بحث‌ها «تمام‌شده» تلقی شد و «کارت شانس» جدید فقط در ۹۰ پیام آمده؛ برای تحلیل آن شواهد کم است.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-8 Small topics -->
+  <section class="stats-section" id="small-topics" aria-label="تاپیک‌های کوچک">
+    <p class="section-eyebrow">تاپیک‌های کوچک</p>
+    <h2>اطلاع‌رسانی، VPN و پیشنهاد <span class="accent-word">برای ادمین‌ها</span></h2>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">شواهد کم</p>
+        <h3>اطلاع‌رسانی: ۶۳۶ پیام</h3>
+        <p>فقط ۲۸۸ پیام در فایل قابل‌انتساب است (بازه ۲۰۲۲-۱۲-۱۰ تا ۲۰۲۶-۱۱-۲۹). بیش از نیمی از پیام‌های منتسب (۱۵۲ از ۲۸۸، ۵۲٫۸٪) متن خالی دارند؛ محتوای آن‌ها در فایل نیست. پیام‌های متنی موجود عمدتاً خلاصه و لینک وبینارها و لایوهای گروه است. Saharlead با ۱۲۶ و codaholic با ۶۲ پیام، اصلی‌ترین ارسال‌کننده‌های این تاپیک‌اند.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">تاپیک تازه، مه ۲۰۲۶</p>
+        <h3>VPN: ‏۶۳۴ پیام</h3>
+        <p>۴۸۰ پیام قابل‌انتساب، فقط از ۲۰۲۶-۰۵-۱۶ تا ۲۰۲۶-۱۱-۲۶؛ تاپیک در ۱۶ مه ۲۰۲۶ ساخته شد. محتوایش دور زدن فیلترینگ و تحریم است، نه مهاجرت: «شکن» در ۱۴ پیام، v2ray در ۷، پروکسی ۴، تور ۶، outline ‏۲، وایرگارد ۱، DNS ‏۱. پرکارترین‌ها: hsngdz1 با ۳۵، Stoyt با ۲۲، linuxmaster14 با ۲۰ پیام.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">بازخورد به ساختار فروم</p>
+        <h3>پیشنهاد برای ادمین‌ها: ۱٬۱۹۵ پیام</h3>
+        <p>۸۴۵ پیام قابل‌انتساب (۲۰۲۲-۱۱-۱۰ تا ۲۰۲۶-۰۹-۱۹). عمدتاً بازخورد به خود ساختار فروم در روزهای اول راه‌اندازی تاپیک‌ها (نوامبر ۲۰۲۲): تشکر از ادمین‌ها، بحث اینکه تاپیک زبان عمومی باشد، مقایسه با دیسکورد و محدودیت تعداد تاپیک تلگرام، موافقت با کار ریموت ارزی، و پیشنهاد معرفی کارفرمایان ایرانی غیرحرفه‌ای. codaholic با ۱۹۶ پیام فعال‌ترین فرد این تاپیک است.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-9 Consensus and disagreements -->
+  <section class="stats-section" id="consensus" aria-label="اجماع‌ها و اختلاف‌نظرها">
+    <p class="section-eyebrow">جمع‌بندی بخش B</p>
+    <h2>اجماع‌ها و <span class="accent-word">اختلاف‌نظرهای</span> فراگیر</h2>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ تکرار در سال‌ها و نویسندگان مختلف</span>
+      <article class="dest-rank">
+        <h3>اجماع‌های نسبتاً محکم</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۱</span><span>انگلیسی برای شغل فنی کافی است؛ آلمانی مزیت است، نه پیش‌شرط مصاحبه</span></li>
+          <li class="check-row"><span class="check-badge good">۲</span><span>لینکدین کانال اصلی جست‌وجوی کار است (۳٬۶۰۲ پیام؛ سهم رو به رشد تا ۲۰۲۵)</span></li>
+          <li class="check-row"><span class="check-badge good">۳</span><span>آلمان و هلند پرتقاضاترین مقصدهای کاری‌اند (۵٬۳۴۵ و ۳٬۶۸۶ پیام)</span></li>
+          <li class="check-row"><span class="check-badge good">۴</span><span>گرفتن جاب آفر از داخل ایران سخت است؛ تجربه ۹۰ اپلای و ۲ مصاحبه و هشدارهای کاریابی</span></li>
+          <li class="check-row"><span class="check-badge good">۵</span><span>به قول «۱۰۰٪» موسسات و کاریابی‌ها اعتماد نکنید</span></li>
+          <li class="check-row"><span class="check-badge good">۶</span><span>بلوکارت مسیر مرجع آلمان است، با آستانه حقوقی و مزیت اقامت دائم سریع‌تر</span></li>
+          <li class="check-row"><span class="check-badge good">۷</span><span>شرکت دنبال نیروی متناسب است، نه بهترین نیرو</span></li>
+          <li class="check-row"><span class="check-badge good">۸</span><span>مصاحبه دادن خودش مهارت است و با تمرین بهتر می‌شود</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ اختلاف‌های واقعی</span>
+      <article class="dest-rank">
+        <h3>اختلاف‌نظرهای واقعی</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge warn">؟</span><span>«بدون آلمانی اصلاً اپلای نکن» در برابر «اول بیا، بعد یاد بگیر»</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>«آیلتس برای ویزای کاری اروپا لازم است» در برابر «لازم نیست»؛ داده با دومی هم‌خوان‌تر است</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>«ریموت از ایران ممکن است» در برابر «تحریم آن را می‌بندد»</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>جاب سیکر: «می‌ارزد ۶ ماه بروم» در برابر «الان جاب سیکری وجود ندارد»؛ بیشتر اختلاف زمانی (۲۰۲۰ در برابر ۲۰۲۱) است تا اختلاف نظری</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>آلمان در برابر آمریکا: «ایرانی‌ها اصلاً نمی‌توانند بروند آمریکا» در برابر سکوت داده درباره H1B ‏(۲۸ پیام)</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>الگوریتم برای فرانت‌اند چقدر مهم است؟</span></li>
+          <li class="check-row"><span class="check-badge warn">؟</span><span>شاتگانی یا اسنایپری؟ تجربه یک نفر به نفع اسنایپری است؛ در کل نمونه فقط ۱ پیام آمده؛ پس «اجماع به نفع اسنایپری» در داده نیست</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- B-10 Trends -->
+  <section class="stats-section" id="trends" aria-label="روند زمانی">
+    <p class="section-eyebrow">۷ سال گفت‌وگو</p>
+    <h2>روند ۲۰۲۰ تا <span class="accent-word">۲۰۲۶</span></h2>
+    <p>اوج بحث مهاجرت کاری ۲۰۲۲ تا ۲۰۲۳ بود؛ بعد از آن حجم گروه به حدود یک‌سوم اوج رسید و در ۲۰۲۶ تا حدی برگشت.</p>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ تا ۷ دسامبر ۲۰۲۶</span>
+      <article class="dest-rank">
+        <h3>پیام‌ها به تفکیک سال</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge good">۲۰۲۰</span><span class="dest-name">شروع گروه</span><span class="dest-bar"><span class="dest-fill" style="width: 4%;"></span></span><span class="dest-count">۲٬۰۰۶</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۱</span><span class="dest-name">رشد</span><span class="dest-bar"><span class="dest-fill" style="width: 29%;"></span></span><span class="dest-count">۱۳٬۶۳۰</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۲</span><span class="dest-name">اوج</span><span class="dest-bar"><span class="dest-fill" style="width: 100%;"></span></span><span class="dest-count">۴۶٬۳۵۶</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۳</span><span class="dest-name">سال تاپیک‌ها</span><span class="dest-bar"><span class="dest-fill" style="width: 84%;"></span></span><span class="dest-count">۳۸٬۷۶۱</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۴</span><span class="dest-name">افول</span><span class="dest-bar"><span class="dest-fill" style="width: 31%;"></span></span><span class="dest-count">۱۴٬۵۰۸</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۵</span><span class="dest-name">افول</span><span class="dest-bar"><span class="dest-fill" style="width: 20%;"></span></span><span class="dest-count">۹٬۲۱۶</span></li>
+          <li class="check-row"><span class="check-badge good">۲۰۲۶</span><span class="dest-name">بازگشت نسبی</span><span class="dest-bar"><span class="dest-fill" style="width: 30%;"></span></span><span class="dest-count">۱۴٬۱۰۳</span></li>
+        </ul>
+        <p class="check-note">۲۰۲۰ از ۱۰ مهر شروع شد و ۲۰۲۶ تا ۷ دسامبر است؛ میله‌ها نسبت به ۲۰۲۲، پرپیام‌ترین سال، کشیده شده‌اند.</p>
+      </article>
+    </div>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">اوج</p>
+        <h3>۲۰۲۲: ۴۶٬۳۵۶ پیام</h3>
+        <p>پرپیام‌ترین ماه کل دوره ژوئن ۲۰۲۲ با ۶٬۷۵۷ پیام بود. نقطه عطف ۱۰ نوامبر ۲۰۲۲ است: اولین پیام تاپیک‌دار و شروع فروم؛ از آن ماه سهم General سقوط کرد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">سال تاپیک‌ها</p>
+        <h3>۲۰۲۳: ۳۸٬۷۶۱ پیام</h3>
+        <p>۷۰٫۵٪ پیام‌ها در تاپیک‌های فرعی بودند و General به حدود ۸۰۰ تا ۱٬۴۰۰ پیام در ماه افتاد.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">افول</p>
+        <h3>۲۰۲۴ تا ۲۰۲۵: یک‌سوم اوج</h3>
+        <p>۱۴٬۵۰۸ و ۹٬۲۱۶ پیام؛ حجم تقریباً به یک‌سوم اوج رسید. خروج پرکارترین کاربر (codaholic) با همین دوره هم‌زمان است؛ هم‌زمانی است، نه اثبات علت.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">بازگشت نسبی</p>
+        <h3>۲۰۲۶: ۱۴٬۱۰۳ پیام</h3>
+        <p>General دوباره غالب شد (۹٬۹۱۹ پیام، ۷۰٪) و مارس و آوریل قله بودند. تاپیک VPN هم دقیقاً در همین سال، ۱۶ مه ۲۰۲۶، ساخته شد. نمونه ۱ مارس ۲۰۲۶ نشان می‌دهد بخشی از این موج به قطع اینترنت در ایران مربوط است.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">چرخش موضوعی</p>
+        <h3>از «کدام کشور» به «چطور اپلای کنیم»</h3>
+        <p>سهم کانادا از ۴٫۵٪ در ۲۰۲۰ به ۰٫۳٪ در ۲۰۲۶ سقوط کرد؛ لینکدین و ریموت در ۲۰۲۴ تا ۲۰۲۵ سهمشان بالا ماند. یعنی بحث از «کدام کشور و ویزا» به‌تدریج به «چطور اپلای و ریموت کار کنیم» چرخید؛ این را نباید «تغییر مقصد مهاجران» خواند، فقط «تغییر موضوع گفت‌وگو» است.</p>
+      </article>
+    </div>
+    <table class="data-table">
+      <caption>روند موضوعی (سهم از کل پیام‌های هر سال)</caption>
+      <thead><tr><th scope="col">موضوع</th><th scope="col">۲۰۲۰</th><th scope="col">۲۰۲۲</th><th scope="col">۲۰۲۴</th><th scope="col">۲۰۲۶</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">آیلتس</th><td>۰٫۶٪</td><td>۰٫۴٪</td><td>۰٫۸٪</td><td>۰٫۳٪</td></tr>
+        <tr><th scope="row">آلمانی</th><td>۰٫۴٪</td><td>۱٫۳٪</td><td>۱٫۸٪</td><td>۰٫۶٪</td></tr>
+        <tr><th scope="row">بلوکارت</th><td>۰٫۲٪</td><td>۰٫۸٪</td><td>۰٫۵٪</td><td>۰٫۱٪</td></tr>
+        <tr><th scope="row">جاب آفر</th><td>۱٫۲٪</td><td>۱٫۰٪</td><td>۰٫۸٪</td><td>۰٫۵٪</td></tr>
+        <tr><th scope="row">هلند</th><td>۱٫۰٪</td><td>۳٫۱٪</td><td>۲٫۷٪</td><td>۱٫۴٪</td></tr>
+        <tr><th scope="row">کانادا</th><td>۴٫۵٪</td><td>۱٫۱٪</td><td>۰٫۷٪</td><td>۰٫۳٪</td></tr>
+        <tr><th scope="row">سوئد</th><td>۰٫۵٪</td><td>۱٫۰٪</td><td>۰٫۳٪</td><td>۰٫۲٪</td></tr>
+        <tr><th scope="row">ریموت</th><td>۰٫۵٪</td><td>۱٫۳٪</td><td>۱٫۶٪</td><td>۱٫۳٪</td></tr>
+        <tr><th scope="row">لینکدین</th><td>۱٫۴٪</td><td>۲٫۳٪</td><td>۲٫۷٪</td><td>۲٫۰٪</td></tr>
+        <tr><th scope="row">ویزا</th><td>۴٫۸٪</td><td>۴٫۷٪</td><td>۳٫۸٪</td><td>۲٫۲٪</td></tr>
+      </tbody>
+    </table>
+    <p>در مصاحبه و فنی هم اوج بحث در ۲۰۲۳ بود: ۸٬۶۸۶ پیام از ۱۶٬۷۹۳ پیام نمونه (۵۲٪) مال ۲۰۲۳ است؛ سهم دو تاپیک از کل پیام‌ها: ۲۰۲۲: ۷٫۱٪، ۲۰۲۳: ۲۲٫۴٪، ۲۰۲۴: ۱۸٫۹٪، ۲۰۲۵: ۱۴٫۱٪، ۲۰۲۶: ۵٫۷٪. ورود AI به آماده‌سازی مصاحبه در ۲۰۲۵ دیده می‌شود؛ پیش از ۲۰۲۳ چنین توصیه‌ای در نمونه دیده نشد. تاپیک زبان هم همین چرخش را نشان می‌دهد: ۲٬۲۷۷ پیام در ۲۰۲۳، ۹۸۵ در ۲۰۲۴، ۳۹۰ در ۲۰۲۵، ۲۵۲ در ۲۰۲۶.</p>
+  </section>
+
+  <!-- C. Data notes -->
+  <section class="stats-section" id="data" aria-label="یادداشت‌های داده">
+    <p class="section-eyebrow">بخش C: یادداشت‌های داده</p>
+    <h2>این عددها از <span class="accent-word">کجا</span> آمده‌اند؟</h2>
+    <p>فقط متن پیام‌ها خوانده شد؛ بدون مدیا. بازه داده ۲ اکتبر ۲۰۲۰ تا ۷ دسامبر ۲۰۲۶ است. شمارش‌ها با پایتون روی فایل اکسپورت انجام شد.</p>
+    <table class="data-table">
+      <caption>تعداد پیام به تفکیک سال (تاییدشده با پایتون)</caption>
+      <thead><tr><th scope="col">سال</th><th scope="col">پیام</th><th scope="col">سهم</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">۲۰۲۰ (از ۱۰ مهر)</th><td>۲٬۰۰۶</td><td>۱٫۴٪</td></tr>
+        <tr><th scope="row">۲۰۲۱</th><td>۱۳٬۶۳۰</td><td>۹٫۸٪</td></tr>
+        <tr><th scope="row">۲۰۲۲</th><td>۴۶٬۳۵۶</td><td>۳۳٫۵٪</td></tr>
+        <tr><th scope="row">۲۰۲۳</th><td>۳۸٬۷۶۱</td><td>۲۸٫۰٪</td></tr>
+        <tr><th scope="row">۲۰۲۴</th><td>۱۴٬۵۰۸</td><td>۱۰٫۵٪</td></tr>
+        <tr><th scope="row">۲۰۲۵</th><td>۹٬۲۱۶</td><td>۶٫۷٪</td></tr>
+        <tr><th scope="row">۲۰۲۶ (تا ۷ دسامبر)</th><td>۱۴٬۱۰۳</td><td>۱۰٫۲٪</td></tr>
+        <tr><th scope="row">جمع</th><td>۱۳۸٬۵۸۰</td><td>۱۰۰٪</td></tr>
+      </tbody>
+    </table>
+    <p>پرپیام‌ترین ماه کل دوره ژوئن ۲۰۲۲ با ۶٬۷۵۷ پیام بود؛ بعد از آن نوامبر ۲۰۲۲ (۵٬۲۸۳)، دسامبر ۲۰۲۲ (۴٬۷۵۸)، ژانویه ۲۰۲۳ (۴٬۴۹۵) و مه ۲۰۲۲ (۴٬۰۴۹).</p>
+    <table class="data-table">
+      <caption>پیام‌ها به تفکیک تاپیک</caption>
+      <thead><tr><th scope="col">تاپیک</th><th scope="col">پیام</th><th scope="col">سهم</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">General</th><td>۸۴٬۳۴۵</td><td>۶۰٫۹٪</td></tr>
+        <tr><th scope="row">رزومه</th><td>۲۰٬۵۲۲</td><td>۱۴٫۸٪</td></tr>
+        <tr><th scope="row">فنی</th><td>۱۱٬۴۳۱</td><td>۸٫۲٪</td></tr>
+        <tr><th scope="row">مصاحبه</th><td>۱۱٬۳۳۰</td><td>۸٫۲٪</td></tr>
+        <tr><th scope="row">زبان</th><td>۷٬۵۲۵</td><td>۵٫۴٪</td></tr>
+        <tr><th scope="row">پیشنهاد برای ادمین‌ها</th><td>۱٬۱۹۵</td><td>۰٫۹٪</td></tr>
+        <tr><th scope="row">موقعیت‌های شغلی</th><td>۹۶۲</td><td>۰٫۷٪</td></tr>
+        <tr><th scope="row">اطلاع‌رسانی</th><td>۶۳۶</td><td>۰٫۵٪</td></tr>
+        <tr><th scope="row">VPN</th><td>۶۳۴</td><td>۰٫۵٪</td></tr>
+      </tbody>
+    </table>
+    <table class="data-table">
+      <caption>تعداد پیام به تفکیک سال و تاپیک (General در برابر تاپیک‌های فرعی)</caption>
+      <thead><tr><th scope="col">سال</th><th scope="col">General</th><th scope="col">تاپیک‌های فرعی</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">۲۰۲۰</th><td>۲٬۰۰۶</td><td>۰</td></tr>
+        <tr><th scope="row">۲۰۲۱</th><td>۱۳٬۶۳۰</td><td>۰</td></tr>
+        <tr><th scope="row">۲۰۲۲</th><td>۳۸٬۸۲۴</td><td>۷٬۵۳۲</td></tr>
+        <tr><th scope="row">۲۰۲۳</th><td>۱۱٬۴۵۶</td><td>۲۷٬۳۰۵</td></tr>
+        <tr><th scope="row">۲۰۲۴</th><td>۴٬۵۹۸</td><td>۹٬۹۱۰</td></tr>
+        <tr><th scope="row">۲۰۲۵</th><td>۳٬۹۲۰</td><td>۵٬۲۹۶</td></tr>
+        <tr><th scope="row">۲۰۲۶</th><td>۹٬۹۱۹</td><td>۴٬۱۸۴</td></tr>
+      </tbody>
+    </table>
+    <div class="point-grid">
+      <article class="point-card">
+        <p class="point-tag">طول متن و مدیا</p>
+        <h3>پیام‌ها کوتاه‌اند؛ ۸۱٫۵٪ ریپلای</h3>
+        <p>پیام با متن خالی: ۶٬۷۷۲ پیام (۴٫۹٪)؛ از این‌ها ۲٬۳۹۶ پیام مدیا دارند و ۴٬۳۷۶ پیام نه متن دارند نه نوع مدیای ثبت‌شده. میانگین طول متن: ۱۳۳٫۵ کاراکتر روی همه پیام‌ها؛ میانه ۷۶ کاراکتر؛ بلندترین پیام ۴٬۴۱۷ کاراکتر. پیام بالای ۱٬۰۰۰ کاراکتر: ۱٬۱۸۹ پیام (۰٫۸۶٪)؛ بالای ۵۰۰ کاراکتر: ۵٬۴۷۸ (۴٫۰٪). مدیا: بدون مدیا ۱۲۸٬۳۶۶ (۹۲٫۶٪)؛ لینک و پیش‌نمایش وب ۴٬۲۰۷ (۳٫۰٪)؛ سند ۳٬۹۴۷ (۲٫۸٪)؛ عکس ۲٬۰۵۳ (۱٫۵٪)؛ نظرسنجی فقط ۷ عدد. ۸۱٫۵٪ پیام‌ها ریپلای هستند (۱۱۲٬۹۰۵ پیام)؛ گروه ذاتاً گفت‌وگومحور است، نه کانال اطلاع‌رسانی.</p>
+      </article>
+      <article class="point-card">
+        <p class="point-tag">مشارکت‌کنندگان</p>
+        <h3>۱۰٬۹۳۸ شناسه فرستنده یکتا</h3>
+        <p>۱۰٬۹۳۸ شناسه فرستنده یکتا و ۹٬۰۶۶ یوزرنیم یکتا (۸٬۵۵۰ شناسه در General). ۱۶۶ نفر ۱۰۰ پیام یا بیشتر، ۲٬۱۹۴ نفر ۱۰ پیام یا بیشتر، و ۲٬۸۱۳ یوزرنیم فقط ۱ پیام نوشته‌اند؛ یعنی بدنه بزرگی از مشارکت‌کنندگان گذری در کنار هسته فعال کوچک. ۱۰ نفر اول روی هم ۱۰٫۲٪ کل پیام‌ها و ۱۰۰ نفر اول ۲۵٫۷٪ را نوشته‌اند.</p>
+      </article>
+    </div>
+    <table class="data-table">
+      <caption>پرکارترین مشارکت‌کنندگان (یوزرنیم دقیقاً همان‌طور که در داده است)</caption>
+      <thead><tr><th scope="col">رتبه</th><th scope="col">یوزرنیم</th><th scope="col">پیام</th><th scope="col">سهم کل</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">۱</th><td>codaholic</td><td>۶٬۹۲۵</td><td>۵٫۰٪</td></tr>
+        <tr><th scope="row">۲</th><td>Saharlead</td><td>۱٬۵۵۸</td><td>۱٫۱٪</td></tr>
+        <tr><th scope="row">۳</th><td>avadrb</td><td>۱٬۲۵۶</td><td>۰٫۹٪</td></tr>
+        <tr><th scope="row">۴</th><td>jimmyheller</td><td>۷۹۶</td><td>۰٫۶٪</td></tr>
+        <tr><th scope="row">۵</th><td>siavashgharib</td><td>۷۵۸</td><td>۰٫۵٪</td></tr>
+        <tr><th scope="row">۶</th><td>sjabd</td><td>۶۹۵</td><td>۰٫۵٪</td></tr>
+        <tr><th scope="row">۷</th><td>moslem_hadi</td><td>۵۹۱</td><td>۰٫۴٪</td></tr>
+        <tr><th scope="row">۸</th><td>parhamheidari</td><td>۵۳۶</td><td>۰٫۴٪</td></tr>
+        <tr><th scope="row">۹</th><td>Behnoosh_mo</td><td>۵۳۲</td><td>۰٫۴٪</td></tr>
+        <tr><th scope="row">۱۰</th><td>hsn0najafi</td><td>۴۹۳</td><td>۰٫۴٪</td></tr>
+      </tbody>
+    </table>
+    <p>۱۰ نفر اول کل گروه روی هم ۲۱٬۹۶۳ پیام (۱۵٫۸٪) نوشته‌اند. codaholic به‌تنهایی ۵٪ کل گروه را نوشته؛ ۴٬۳۵۸ پیام او در General است. او فقط از ۲۰۲۱-۰۹-۱۲ تا ۲۰۲۳-۱۰-۱۷ فعال بود؛ ۵۸۴ پیام در ۲۰۲۱، ۲٬۵۸۱ در ۲۰۲۲، ۳٬۷۶۰ در ۲۰۲۳ و بعد از آن صفر؛ و میانگین طول پیامش ۹۷ کاراکتر با ۱٬۹۱۰ لینک وب است. در دو تاپیک مصاحبه و فنی هم codaholic با ۵۵۲ پیام پرتکرارترین فرستنده است؛ یعنی بخشی از حجم بحث مدیون چند کاربر فعال است، نه توزیع یکنواخت اعضا.</p>
+    <div class="dest-rank-wrap">
+      <span class="dest-pill">✓ محدودیت‌ها، صریح</span>
+      <article class="dest-rank">
+        <h3>محدودیت‌های این تحلیل</h3>
+        <ul class="check-list">
+          <li class="check-row"><span class="check-badge warn">۱</span><span>آیدی‌های حذف‌شده: جدیدترین آیدی ۱۹۲٬۰۴۳ است ولی فقط ۱۳۸٬۵۸۰ پیام موجود است؛ ۵۳٬۴۶۳ آیدی (۲۷٫۸٪) غایب‌اند. این‌ها عمدتاً پیام‌های حذف‌شده‌اند. پس همه شمارش‌ها «پیام‌های باقی‌مانده» است، نه کل تاریخ گروه</span></li>
+          <li class="check-row"><span class="check-badge warn">۲</span><span>انتساب تاپیک در فایل ناقص است: reply_to_top_id برای تاپیک‌های فرعی کمتر از topics.json می‌شمارد (رزومه ۱۴٬۱۲۹ در برابر ۲۰٬۵۲۲؛ زبان ۵٬۱۴۹ در برابر ۷٬۵۲۵). شمارش تاپیک‌ها از topics.json معتبر است، اما تحلیل محتوای تاپیک‌های فرعی فقط روی زیرمجموعه قابل‌انتساب انجام شده</span></li>
+          <li class="check-row"><span class="check-badge warn">۳</span><span>عکس و مدیای رزومه‌ها در متن نیست: در کل فایل فقط ۲٬۰۵۳ عکس و ۳٬۹۴۷ سند هست؛ به تاپیک رزومه فقط ۸۹ عکس و ۱۶۵ سند منتسب شده است. یعنی محتوای تصویری رزومه‌ها در این دیتاست تحلیل‌پذیر نیست</span></li>
+          <li class="check-row"><span class="check-badge warn">۴</span><span>متن خالیِ بی‌مدیا (۴٬۳۷۶ پیام) ماهیت نامشخص دارد و در شمارش کلیدواژه غایب است</span></li>
+          <li class="check-row"><span class="check-badge warn">۵</span><span>کلیدواژه‌شماری تقریبی است: تطبیق زیررشته‌ای است و ذکر یک کلمه به معنای «موضوع اصلی پیام» نیست؛ درصدها را باید «ذکر» خواند، نه «سهم موضوع»</span></li>
+          <li class="check-row"><span class="check-badge warn">۶</span><span>نظرها نظر اعضای جامعه است، نه نتیجه تاییدشده: هیچ توصیه‌ای در این گزارش با منبع رسمی یا نتیجه مهاجرتی واقعی راستی‌آزمایی نشده است. تاریخ‌ها و شرایط ویزا هم از ۲۰۲۰ تا ۲۰۲۶ عوض شده‌اند، پس توصیه قدیمی را نمی‌توان به امروز تعمیم داد</span></li>
+          <li class="check-row"><span class="check-badge warn">۷</span><span>یوزرنیم‌ها ناپایدارند: یک نفر ممکن است یوزرنیم عوض کرده باشد؛ رتبه‌بندی مشارکت‌کنندگان بر اساس یوزرنیم ثبت‌شده در هر پیام است، نه هویت یکتا</span></li>
+          <li class="check-row"><span class="check-badge warn">۸</span><span>برای تاپیک اطلاع‌رسانی شواهد کم بود (بیش از نیمی از پیام‌های منتسب متن ندارند) و برای علت جهش ژوئن ۲۰۲۲ و علت دقیق افول ۲۰۲۴ تا ۲۰۲۵ در داده چیزی فراتر از هم‌زمانی پیدا نشد؛ این بخش‌ها را نمی‌توان با قطعیت توضیح داد</span></li>
+          <li class="check-row"><span class="check-badge warn">۹</span><span>برای آمریکا (H1B ‏۲۸ پیام)، کارت شانس جدید (۹۰ پیام)، ۳۰٪ ruling هلند (۷۸ پیام)، اکسپرس انتری (۷۰ پیام)، شرکت‌های مشخص استخدام‌کننده، نرخ موفقیت کانال‌ها، حقوقِ به‌روز و میانگین بازار، منابع کتاب آلمانی و Telc ‏(۵ پیام)، و سوئد و کانادا بعد از ۲۰۲۳، شواهد کم است و نتیجه‌گیری قابل اتکا ممکن نیست</span></li>
+          <li class="check-row"><span class="check-badge warn">۱۰</span><span>بخشی از محتوای زبانِ ۲۰۲۴ به بعد، بازنشر پاسخ هوش مصنوعی است، نه تجربه زیسته؛ در استناد به آن احتیاط کنید</span></li>
+        </ul>
+      </article>
+    </div>
+    <p><a href="https://t.me/techimmigrants" target="_blank" rel="noopener">گروه Tech Immigrants در تلگرام</a></p>
+  </section>
+
+  <footer class="footer">
+    <p>تحلیل گروه Tech Immigrants، Rezomeh؛ <a href="index.html">بازگشت به بررسی رزومه</a></p>
+  </footer>
+</div>
+</main>
+</body>
+</html>
