@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rezomeh | بررسی رزومه</title>
+<meta name="description" content="Rezomeh: بررسی رایگان رزومه بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants. نمره، ایرادها و راه‌حل، همه داخل مرورگر شما و بدون ارسال متن رزومه‌ات.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
+
+<header class="site-header">
+  <a class="site-brand" href="#view-landing" id="brandLink">
+    <span class="site-brand-text" lang="en">Rezomeh</span>
+  </a>
+  <nav class="site-nav" id="siteNav" aria-label="بخش‌های صفحه">
+    <a href="#sampleGauge">نمونه بررسی</a>
+    <a href="#how">سه مرحله</a>
+    <a href="#source">منبع داده</a>
+    <a href="#faq">سؤال‌ها</a>
+  </nav>
+  <div class="auth-area" id="authArea">
+    <span id="authUserEmail" class="auth-email" hidden></span>
+    <button id="telegramBtn" type="button" class="btn btn-ghost btn-small" hidden>اتصال تلگرام</button>
+    <button id="logoutBtn" type="button" class="btn btn-ghost btn-small" hidden>خروج</button>
+    <button id="authBtn" type="button" class="btn btn-solid btn-small">ورود / ثبت‌نام</button>
+    <span id="authStatus" class="auth-status" role="status"></span>
+  </div>
+  <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="باز کردن منو"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+</header>
+
+<main class="page" id="mainContent">
+
+  <!-- ============ LANDING view ============ -->
+  <div id="view-landing">
+    <!-- Hero: editorial headline + live sample gauge card -->
+    <section class="hero" aria-label="معرفی Rezomeh">
+      <div class="hero-text">
+        <h1>نمره‌ی رزومه‌ات <span class="accent-word">چنده؟</span></h1>
+        <p class="hero-tagline">رزومه‌ت ۶ ثانیه وقت داره</p>
+        <p class="hero-sub">Rezomeh رزومه‌ات را بر اساس ۱۳۸٬۵۸۰ پیام واقعی گروه Tech Immigrants بررسی می‌کند؛ نمره می‌دهد و هر ایراد را با راه‌حل و مثال قبل و بعد نشان می‌دهد.</p>
+        <div class="hero-cta">
+          <button id="ctaStart" type="button" class="btn btn-solid btn-big">رزومه‌ام را بررسی کن</button>
+        </div>
+        <p class="hero-privacy">بررسی فوری داخل همین مرورگر انجام می‌شود؛ متن رزومه‌ات هیچ‌جا فرستاده نمی‌شود.</p>
+      </div>
+      <div class="gauge-card" id="sampleGauge" aria-label="نمونه بررسی یک رزومه ضعیف">
+        <div class="gauge-top">
+          <svg class="gauge-svg" viewBox="0 0 200 115" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#d43d2a"></stop>
+                <stop offset="0.5" stop-color="#f2b705"></stop>
+                <stop offset="1" stop-color="#14684f"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M 15 105 A 85 85 0 0 1 185 105" pathLength="100" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round"></path>
+            <circle id="gaugeNeedle" cx="76" cy="23" r="8" fill="#ffffff" stroke="#0b3b2e" stroke-width="3"></circle>
+          </svg>
+          <div class="gauge-score"><span id="gaugeScore">۴۱</span><span class="gauge-pct">٪</span></div>
+          <p class="gauge-label">نمره رزومه</p>
+          <p class="gauge-grade"><span class="grade-badge bad" id="gaugeGrade">نیاز به بازنویسی</span></p>
+          <p class="gauge-meta" id="gaugeMeta">رزومه نمونه ضعیف</p>
+        </div>
+        <ul class="check-list" id="gaugeChecks"></ul>
+        <p class="check-note" id="gaugeNote"></p>
+        <div class="scale-bar" dir="ltr">
+          <div class="scale-track" aria-hidden="true"></div>
+          <span class="scale-dot" id="gaugeScaleDot" aria-hidden="true"></span>
+          <div class="scale-marker" id="gaugeScaleMarker" aria-hidden="true">۴۱</div>
+          <div class="scale-ticks" aria-hidden="true"><span style="left:0%">0</span><span style="left:30%">30</span><span style="left:60%">60</span><span style="left:75%">75</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
+        </div>
+        <p class="gauge-top-issue">بزرگ‌ترین ایراد این نمونه: <strong id="gaugeTopIssue">در حال بررسی…</strong></p>
+      </div>
+    </section>
+
+    <!-- Sample resume card: the real strong sample, score filled live -->
+    <section class="sample-resume" aria-label="نمونه رزومه قوی">
+      <p class="section-eyebrow">نمونه‌ی واقعی</p>
+      <h2>رزومه‌ی <span class="accent-word">خوب</span> چه شکلیه؟</h2>
+      <p class="sample-resume-intro">این قالب کلی یک رزومه‌ی فرانت‌اند است؛ همان فایلی که به‌عنوان نمونه گذاشتیم. تاریخ‌ها و جای خالی‌ها عمداً پر نشده‌اند تا با اطلاعات خودت پرشان کنی؛ برای همین موتور برای نداشتن خلاصه و مشخص نبودن تاریخ از آن نمره کم نمی‌کند و به آن ۷۹ از ۱۰۰ می‌دهد.</p>
+      <div class="sample-resume-grid">
+        <div class="resume-showcase">
+          <div class="resume-card resume-card-image" dir="ltr" lang="en">
+            <a href="assets/sample-resume.jpg" target="_blank" rel="noopener"><img src="assets/sample-resume.jpg" alt="نمونه‌ی واقعی رزومه فرانت‌اند دولوپر" class="resume-image"></a>
+            <p class="resume-image-hint" dir="rtl" lang="fa">برای خواندن کامل رزومه، روی تصویر بزن.</p>
+          </div>
+          <p class="ats-pill" id="atsPill" hidden>✓ ATS قبول شد</p>
+          <p class="resume-score-badge"><span>نمره</span><strong id="resumeScoreBadge">…</strong></p>
+        </div>
+        <div class="sample-resume-side">
+          <p>موتور به این قالب ۷۹ می‌دهد. نقطه‌ی قوتش بولت‌های دستاوردمحور با عدد است؛ ۶۰٪ عملکرد بهتر و ۱۰۰٪ تحویل به‌موقع، و تجربه‌ی واقعی در اسنپ با ۴۸ میلیون کاربر. ایرادهایش: ۲۶ مهارت در یک لیست آمده، بخش پروژه و زبان جدا ندارد و یک شغل ۶ بولت دارد. خلاصه و تاریخ‌ها جای قالب‌اند و نمره کم نمی‌کنند. با دکمه‌ی زیر، همین متن را در گفت‌وگو بررسی کن و همه‌ی ایرادها را با راه‌حل ببین.</p>
+          <button id="strongSampleBtn2" type="button" class="btn btn-solid">این رزومه را بررسی کن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three steps: the real process, nothing else -->
+    <section class="steps" id="how" aria-label="سه مرحله تا رزومه‌ی بهتر">
+      <p class="section-eyebrow">سه مرحله</p>
+      <h2>سه مرحله تا رزومه‌ی <span class="accent-word">بهتر</span></h2>
+      <ol class="steps-list">
+        <li>
+          <span class="step-num" aria-hidden="true">۰۱</span>
+          <h3>رزومه‌ات را بچسبان یا آپلود کن</h3>
+          <p>متن را بچسبان یا فایل PDF و Word بده؛ خواندن فایل داخل همین مرورگر انجام می‌شود.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">۰۲</span>
+          <h3>بررسی فوری را ببین</h3>
+          <p>نمره می‌گیری و هر ایراد را با راه‌حل و مثال قبل و بعد می‌بینی؛ بدون ثبت‌نام.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">۰۳</span>
+          <h3>اصلاح کن و دوباره بسنج</h3>
+          <p>با مثال‌های قبل و بعد رزومه را درست کن و دوباره بررسی‌اش کن تا نمره‌اش بالا برود.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Data source -->
+    <section class="source" id="source" aria-label="منبع داده‌ها">
+      <p class="section-eyebrow">منبع داده</p>
+      <h2>داده‌ها از <span class="accent-word">کجا</span> آمده؟</h2>
+      <p>همه قواعد بررسی از تحلیل <strong>۱۳۸٬۵۸۰ پیام</strong> گروه تلگرام Tech Immigrants آمده است (۲۰۲۰ تا ۲۰۲۶)، شامل <strong>۲۰٬۵۲۲ پیام</strong> در تاپیک رزومه و <strong>۹ موضوع</strong> اصلی. جایی که گروه اختلاف‌نظر داشته، هر دو طرف نشان داده می‌شود؛ جایی که داده کم بوده، صریح گفته می‌شود «داده‌ای نیست» و حدس زده نمی‌شود.</p>
+      <table class="data-table">
+        <caption>خلاصه داده‌ها</caption>
+        <tbody>
+          <tr><th scope="row">پیام‌های خوانده‌شده</th><td>۱۳۸٬۵۸۰</td></tr>
+          <tr><th scope="row">پیام تاپیک رزومه</th><td>۲۰٬۵۲۲</td></tr>
+          <tr><th scope="row">موضوع‌های اصلی</th><td>۹</td></tr>
+          <tr><th scope="row">بازه داده</th><td>۲۰۲۰ تا ۲۰۲۶</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://t.me/techimmigrants" target="_blank" rel="noopener">گروه Tech Immigrants در تلگرام</a></p>
+      <p><a href="stats.html">آمار کامل تحلیل گروه</a></p>
+    </section>
+
+    <!-- FAQ: only real answers -->
+    <section class="faq" id="faq" aria-label="سؤال‌های پرتکرار">
+      <p class="section-eyebrow">سؤال‌های پرتکرار</p>
+      <h2>سؤال‌های <span class="accent-word">پرتکرار</span></h2>
+      <details>
+        <summary>بررسی رزومه رایگان است؟</summary>
+        <p>بله. بررسی فوری کاملاً رایگان است و برای همیشه رایگان می‌ماند. هیچ‌وقت کسی به‌خاطر پول از بررسی محروم نمی‌شود.</p>
+      </details>
+      <details>
+        <summary>رزومه‌ام آپلود می‌شود؟</summary>
+        <p>نه، برای بررسی فوری. بررسی فوری داخل همین مرورگر انجام می‌شود و متن رزومه هیچ‌جا فرستاده نمی‌شود. فقط بررسی عمیق با هوش مصنوعی، وقتی خودت آن را بخواهی، متن را به سرور می‌فرستد.</p>
+      </details>
+      <details>
+        <summary>بررسی عمیق با هوش مصنوعی چیست؟</summary>
+        <p>یک بررسی دوم و عمیق‌تر است که با هوش مصنوعی انجام می‌شود. برای استفاده از آن باید وارد شوی؛ ورود رایگان است و بررسی عمیق سقف روزانه دارد. بررسی فوری بدون ورود هم همیشه در دسترس است.</p>
+      </details>
+      <details>
+        <summary>چرا باید وارد شوم؟</summary>
+        <p>ورود فقط برای این است که بدانیم چه کسی از بررسی عمیق استفاده می‌کند و سقف روزانه رعایت شود. ورود برای پول گرفتن نیست؛ هیچ اشتراک و پرداختی در کار نیست.</p>
+      </details>
+    </section>
+
+    <!-- Tell us: interviews and hires from this resume -->
+    <section class="tell-us" id="tellUs" aria-label="خبر مصاحبه یا استخدام">
+      <div class="tell-us-card">
+        <h2>مصاحبه گرفتی؟ <span class="accent-word">استخدام</span> شدی؟</h2>
+        <p>هر موقع با این رزومه مصاحبه گرفتی یا استخدام شدی، خوشحال می‌شیم بهمون خبر بدی.</p>
+        <div class="tell-us-actions">
+          <a class="btn btn-solid" href="mailto:mail@rezashakeri.com?subject=%D8%A8%D8%A7%20Rezomeh%20%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87%20%DA%AF%D8%B1%D9%81%D8%AA%D9%85">مصاحبه گرفتم</a>
+          <a class="btn btn-outline" href="mailto:mail@rezashakeri.com?subject=%D8%A8%D8%A7%20Rezomeh%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%B4%D8%AF%D9%85">استخدام شدم</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-final" aria-label="شروع بررسی">
+      <h2>رزومه‌ی <span class="accent-word-light">خوب</span> از همین‌جا شروع می‌شود</h2>
+      <p>رایگان است و همیشه رایگان می‌ماند؛ بررسی فوری بدون ثبت‌نام.</p>
+      <button id="ctaStartBottom" type="button" class="btn btn-solid btn-big">رزومه‌ام را بررسی کن</button>
+    </section>
+  </div>
+
+  <!-- ============ APP view ============ -->
+  <div id="view-app" hidden>
+    <!-- Chat -->
+    <section class="chat-card" aria-label="گفت‌وگو با Rezomeh">
+      <div class="chat-head">
+        <span class="chat-mark" aria-hidden="true">ر</span>
+        <strong lang="en" dir="ltr">Rezomeh</strong>
+        <span class="chat-sub">بررسی رزومه</span>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <div class="composer">
+        <label class="composer-label" for="resumeInput">متن رزومه یا سؤال</label>
+        <textarea id="resumeInput" rows="4" placeholder="متن رزومه‌ات را اینجا بچسبان… یا بعد از بررسی، سؤالت را بپرس"></textarea>
+        <div class="composer-row">
+          <button id="uploadBtn" type="button" class="btn btn-ghost">آپلود PDF / Word</button>
+          <input id="fileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+          <span id="fileName" class="file-name" role="status"></span>
+          <span id="charCount" class="char-count"></span>
+          <button id="sendBtn" type="button" class="btn btn-solid">بررسی کن</button>
+        </div>
+        <div class="composer-row">
+          <button id="aiReviewBtn" type="button" class="btn btn-ghost">بررسی عمیق با هوش مصنوعی</button>
+          <span class="ai-note">برای بررسی عمیق باید وارد شوی؛ رایگان است و سقف روزانه دارد.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- History: signed-in users only -->
+    <section id="history" class="history-card" hidden aria-label="سابقه‌ی بررسی‌ها">
+      <div class="history-head">
+        <h2>سابقه‌ی بررسی‌ها</h2>
+        <button id="historyRefreshBtn" type="button" class="btn btn-ghost btn-small">تازه‌کردن سابقه</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- Owner stats: private, shown only when the Worker says the signed-in user is the owner -->
+    <section id="ownerStats" class="history-card" hidden aria-label="آمار مدیر">
+      <h2>آمار مدیر</h2>
+      <div id="ownerStatsList" class="stats-list"></div>
+    </section>
+
+    <!-- Support: only after a review -->
+    <section id="support" class="support-card" hidden>      <h2>حمایت <span class="hl-inv">داوطلبانه</span></h2>
+      <p>بررسی رزومه اینجا <strong>همیشه رایگان</strong> است و هیچ‌وقت کسی به‌خاطر پول از آن محروم نمی‌شود. اگر با این بررسی رزومه‌ی خوبی ساختی و به دردت خورد، می‌توانی داوطلبانه حمایت کنی تا برای نفر بعدی هم رایگان بماند. هیچ اجباری نیست و هیچ‌چیز قفل نمی‌شود.</p>
+      <!-- TODO (Reza): لینک پرداخت را اینجا بگذار. فعلاً هیچ لینک واقعی نیست -->
+      <button id="supportBtn" type="button" class="btn btn-solid">حمایت می‌کنم</button>
+      <p class="support-note">لینک پرداخت هنوز تنظیم نشده است.</p>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>Rezomeh، رایگان؛ بررسی فوری بدون ثبت‌نام داخل همین مرورگر انجام می‌شود.</p>
+  </footer>
+</main>
+
+<!-- Telegram link dialog -->
+<dialog id="telegramDialog" class="auth-dialog" aria-labelledby="telegramTitle">
+  <h2 id="telegramTitle">اتصال تلگرام</h2>
+  <p class="auth-context">روی لینک زیر در تلگرام بزن تا حساب تلگرامت به همین حساب وصل شود؛ بعد از آن بررسی‌های وب و تلگرام در یک سابقه می‌آیند.</p>
+  <p id="telegramStatus" class="auth-status-line" role="status">در حال گرفتن لینک…</p>
+  <p id="telegramLinkWrap" hidden><a id="telegramLink" href="#" target="_blank" rel="noopener" dir="ltr"></a></p>
+  <p id="telegramError" class="auth-error" role="alert" hidden></p>
+  <div class="auth-actions">
+    <button id="telegramCopyBtn" type="button" class="btn btn-solid" hidden>کپی لینک</button>
+    <button id="telegramCloseBtn" type="button" class="btn btn-ghost">بستن</button>
+  </div>
+</dialog>
+
+<!-- Auth dialog -->
+<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+  <form id="authForm" method="dialog" novalidate>
+    <h2 id="authTitle">ورود / ثبت‌نام</h2>
+    <p id="authContext" class="auth-context">ورود فقط برای بررسی عمیق با هوش مصنوعی لازم است. بررسی فوری بدون ورود کار می‌کند.</p>
+    <button id="googleSignInBtn" type="button" class="btn btn-google"><span class="google-g" aria-hidden="true">G</span>ورود با گوگل</button>
+    <p class="auth-divider">یا با ایمیل ادامه بده</p>
+    <div class="auth-mode" role="group" aria-label="نوع ورود">
+      <button id="modeLogin" type="button" class="btn btn-ghost auth-mode-btn" aria-pressed="true">ورود</button>
+      <button id="modeRegister" type="button" class="btn btn-ghost auth-mode-btn" aria-pressed="false">ثبت‌نام</button>
+    </div>
+    <label class="auth-label" for="authEmail">ایمیل</label>
+    <input id="authEmail" type="email" class="auth-input" dir="ltr" autocomplete="email" required>
+    <label class="auth-label" for="authPassword">گذرواژه</label>
+    <input id="authPassword" type="password" class="auth-input" dir="ltr" autocomplete="current-password" minlength="8" required>
+    <p class="auth-hint">گذرواژه حداقل ۸ کاراکتر.</p>
+    <p id="authError" class="auth-error" role="alert" hidden></p>
+    <div class="auth-actions">
+      <button id="authSubmit" type="submit" class="btn btn-solid">وارد شو</button>
+      <button id="authClose" type="button" class="btn btn-ghost">بستن</button>
+    </div>
+    <p class="auth-note">ورود با گوگل یا ایمیل رایگان است. بررسی عمیق سقف روزانه دارد و هیچ اشتراک و پرداختی در کار نیست.</p>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="anon.js"></script>
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
