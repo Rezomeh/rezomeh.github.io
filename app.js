@@ -426,11 +426,19 @@
         }).join("")
       : '<p class="ok-line">بررسی عمیق مشکل مهمی پیدا نکرد.</p>';
 
+    /* fixes are before/after rewrite pairs ({before, after}) per the
+     * Worker contract (worker/src/index.js normalizes them to that
+     * shape); never render the raw object, it shows as [object Object]. */
     var fixes = review.fixes || [];
     var fixesHtml = fixes.length
-      ? "<h4>کارهایی که باید انجام بدهی</h4><ul class=\"strengths\">" + fixes.map(function (f) {
-          return "<li>" + esc(typeof f === "string" ? f : (f.title || f)) + "</li>";
-        }).join("") + "</ul>"
+      ? "<h4>کارهایی که باید انجام بدهی</h4>" + fixes.map(function (f) {
+          if (typeof f === "string") return '<div class="before-after"><div><span class="ba-label good">بعد</span><p>' + esc(f) + "</p></div></div>";
+          var before = f.before || f.title || "";
+          var after = f.after || f.text || f.fix || "";
+          if (before && after) return '<div class="before-after"><div><span class="ba-label bad">قبل</span><p>' + esc(before) + '</p></div><div><span class="ba-label good">بعد</span><p>' + esc(after) + "</p></div></div>";
+          var only = before || after;
+          return only ? '<div class="before-after"><div><span class="ba-label good">بعد</span><p>' + esc(only) + "</p></div></div>" : "";
+        }).join("")
       : "";
 
     return '<div class="review-card">' + scoreHtml + summaryHtml + strengthsHtml + issuesHtml + fixesHtml +
