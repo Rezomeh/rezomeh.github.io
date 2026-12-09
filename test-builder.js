@@ -174,6 +174,7 @@ check("paginate never loops forever on an over-tall block", builderSrc.includes(
 check("page note reports the page count", builderSrc.includes("صفحه‌ست — همون چیزی که می‌بینی"));
 check("no red guide line left anywhere", !css.includes("page-guide") && !builderSrc.includes("updatePageGuides") && !builderSrc.includes("page-guide"));
 check("holder stacks the page slots vertically", css.includes(".sheet-holder {") && css.includes("flex-direction: column") && css.includes("gap: 24px"));
+check("page slot releases the flex automatic minimum (min-height: 0)", /\.page-slot\s*\{[^}]*min-height:\s*0/.test(css));
 check("print starts each page after the first on a fresh sheet", css.includes(".page-slot + .page-slot") && css.includes("break-before: page"));
 check("print slots collapse to natural height", css.includes(".page-slot { display: block !important; height: auto !important; }"));
 check("all 8 form sections start collapsed (no open attribute)", (html.match(/<details class="bf-section/g) || []).length === 8 && !html.includes('<details class="bf-section" open') && !html.includes('tpl-only-classic" open') && !html.includes('tpl-only-modern" open'));

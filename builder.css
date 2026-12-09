@@ -51,8 +51,12 @@
 @media (max-width: 900px) { .builder-preview { position: static; } }
 .sheet-holder { position: relative; overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; flex-direction: column; gap: 24px; }
 /* One slot per page: the slot's height is the scaled page height (set
- * by JS), the page inside is centered and scaled in place. */
-.page-slot { display: flex; justify-content: center; }
+ * by JS), the page inside is centered and scaled in place. min-height: 0
+ * is REQUIRED: a flex item's automatic minimum is its content size, so
+ * without it the slot could never shrink below the 1056px page and the
+ * scaled pages sat ~658px apart with empty beige between them (seen on
+ * Reza's iPhone 2026-12-09). */
+.page-slot { display: flex; justify-content: center; min-height: 0; }
 .preview-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 12px auto 0; text-align: center; }
 .fit-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 8px auto 0; text-align: center; }
 /* (2026-12-09: the guide-line design was replaced by real separate
