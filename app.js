@@ -70,10 +70,90 @@
 
   function addTyping(text) {
     var row = el("div", "msg bot typing");
-    row.innerHTML = '<div class="avatar" aria-hidden="true">ر</div><div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="typing-text">' + esc(text || "در حال بررسی") + "</span></div>";
+    var avatar = el("div", "avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = "ر";
+    var bubble = el("div", "bubble");
+    for (var i = 0; i < 3; i++) bubble.appendChild(el("span", "dot"));
+    var label = el("span", "typing-text");
+    label.textContent = text || "در حال بررسی";
+    bubble.appendChild(label);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    row._bubble = bubble;
+    row._label = label;
     chatEl.appendChild(row);
     scrollChat();
     return row;
+  }
+
+  /* -------- Review/chat progress (Reza 2026-12-09) --------
+   * A review takes 30-180s, so a static "در حال بررسی" feels stuck.
+   * The bar is TIME-BASED (the server reports no real progress): it
+   * climbs toward 90% and waits there until the answer arrives, never
+   * a fake 100%. The stage text rotates and the elapsed seconds are
+   * real, so the user sees the wait is alive. One request at a time:
+   * aiRequestBusy blocks a second submit while a typing bubble lives. */
+  var aiRequestBusy = false;
+  var REVIEW_STAGES = [
+    { at: 0, text: "در حال ارسال رزومه…" },
+    { at: 8, text: "هوش مصنوعی دارد رزومه را می‌خواند…" },
+    { at: 20, text: "در حال بررسی نقاط قوت و ضعف…" },
+    { at: 35, text: "در حال نوشتن پیشنهادها و اصلاح‌ها…" },
+    { at: 55, text: "کمی دیگر صبر کن؛ بررسی در حال انجام است…" },
+    { at: 85, text: "بررسی کمی طولانی شد؛ هنوز وصل‌ام، صبر کن…" },
+    { at: 120, text: "هنوز در حال بررسی‌ام؛ اتصال را نگه دار…" }
+  ];
+  var CHAT_STAGES = [
+    { at: 0, text: "در حال فکر کردن…" },
+    { at: 8, text: "در حال نوشتن پاسخ…" },
+    { at: 20, text: "کمی دیگر صبر کن؛ پاسخ در راه است…" }
+  ];
+  function progressStageAt(stages, seconds) {
+    var stage = stages[0];
+    for (var i = 0; i < stages.length; i++) if (seconds >= stages[i].at) stage = stages[i];
+    return stage;
+  }
+  function progressPct(seconds) {
+    return Math.min(90, Math.round(90 * (1 - Math.exp(-seconds / 45))));
+  }
+  function startProgress(row, stages) {
+    var wrap = el("div", "typing-progress");
+    var track = el("div", "progress-track");
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", "در حال بررسی");
+    var fill = el("div", "progress-fill");
+    track.appendChild(fill);
+    var elapsedEl = el("div", "progress-elapsed");
+    wrap.appendChild(track);
+    wrap.appendChild(elapsedEl);
+    row._bubble.appendChild(wrap);
+    var prog = { stages: stages, started: Date.now(), tick: null, timer: null };
+    function tick() {
+      var s = Math.floor((Date.now() - prog.started) / 1000);
+      var stage = progressStageAt(stages, s);
+      if (row._label) row._label.textContent = stage.text;
+      var pct = progressPct(s);
+      fill.style.width = pct + "%";
+      track.setAttribute("aria-valuenow", String(pct));
+      elapsedEl.textContent = "گذشت: " + faNum(s) + " ثانیه";
+    }
+    prog.tick = tick;
+    tick();
+    prog.timer = setInterval(tick, 1000);
+    row._progress = prog;
+    return row;
+  }
+  function stopProgress(row) {
+    if (row && row._progress && row._progress.timer) {
+      clearInterval(row._progress.timer);
+      row._progress.timer = null;
+    }
+  }
+  function clearTyping(row) {
+    stopProgress(row);
+    aiRequestBusy = false;
+    if (row) row.remove();
   }
 
   function scrollChat() {
@@ -120,6 +200,7 @@
   /* ---------------- input handling ---------------- */
 
   function submitResume() {
+    if (aiRequestBusy) return;
     var text = inputEl.value.trim();
     if (pendingFile) {
       runReview(pendingFile.text, pendingFile.format, pendingFile.fileName);
@@ -434,13 +515,14 @@
       addBot("برای بررسی، اول متن کامل رزومه را بچسبان یا یک فایل PDF یا Word انتخاب کن (حداقل ۸۰ کاراکتر).");
       return;
     }
-    var typing = addTyping("در حال بررسی");
+    var typing = startProgress(addTyping("در حال بررسی"), REVIEW_STAGES);
+    aiRequestBusy = true;
     window.RESUMATO_AUTH.apiFetch("/api/review", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text })
     }).then(function (res) {
-      typing.remove();
+      clearTyping(typing);
       if (res.status === 200) {
         return res.json().then(function (body) {
           if (!body || !body.review) throw new Error("bad review payload");
@@ -476,7 +558,7 @@
         }
       });
     }).catch(function () {
-      typing.remove();
+      clearTyping(typing);
       addBot("به سرور بررسی وصل نشدم. اینترنت را چک کن و دوباره امتحان کن.");
     });
   }
@@ -516,13 +598,14 @@
     var digest = reviewDigest();
     if (digest) history.push({ role: "assistant", text: "نتیجه بررسی رزومه: " + digest });
     chatHistory.slice(-8).forEach(function (turn) { history.push(turn); });
-    var typing = addTyping("در حال فکر کردن");
+    var typing = startProgress(addTyping("در حال فکر کردن"), CHAT_STAGES);
+    aiRequestBusy = true;
     window.RESUMATO_AUTH.apiFetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ resume: lastResumeText, question: question, history: history })
     }).then(function (res) {
-      typing.remove();
+      clearTyping(typing);
       if (res.status === 200) {
         return res.json().then(function (body) {
           if (!body || typeof body.answer !== "string") throw new Error("bad chat payload");
@@ -548,7 +631,7 @@
         }
       });
     }).catch(function () {
-      typing.remove();
+      clearTyping(typing);
       addBot("به سرور چت وصل نشدم. اینترنت را چک کن و دوباره امتحان کن.");
     });
   }
