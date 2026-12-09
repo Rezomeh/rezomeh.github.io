@@ -49,9 +49,15 @@
 /* ---- preview ---- */
 .builder-preview { position: sticky; top: 16px; }
 @media (max-width: 900px) { .builder-preview { position: static; } }
-.sheet-holder { position: relative; overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; justify-content: center; }
+.sheet-holder { position: relative; overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; justify-content: center; align-items: flex-start; }
 .preview-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 12px auto 0; text-align: center; }
 .fit-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 8px auto 0; text-align: center; }
+/* align-items: flex-start (found 2026-12-09 on Reza's iPhone): the sheet
+ * is a flex item here, and the default stretch capped its height at the
+ * holder's content height, clamped by min-height to exactly one page —
+ * so page 2+ was clipped by the sheet's own overflow:hidden while the
+ * holder (sized to the full scrollHeight) sat empty below it. flex-start
+ * lets the sheet grow to its natural multi-page height. */
 /* Page-break guides: dashed line + page label at each PDF page break
  * (drawn by JS at page.h x scale intervals, plus the holder padding).
  * Preview-only; hidden in print. */

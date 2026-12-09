@@ -170,6 +170,7 @@ check("fitPreview sizes the holder to the natural content height", builderSrc.in
 check("fitPreview draws page-break guides at each page break", builderSrc.includes("page-guide") && builderSrc.includes("updatePageGuides"));
 check("page note reports the page count", builderSrc.includes("صفحه‌ست — همون چیزی که می‌بینی"));
 check("builder.css styles the page-break guides", css.includes(".page-guide") && css.includes("border-top: 2px dashed"));
+check("sheet holder does not stretch the sheet (align-items flex-start)", /\.sheet-holder\s*\{[^}]*align-items:\s*flex-start/.test(css));
 check("all 8 form sections start collapsed (no open attribute)", (html.match(/<details class="bf-section/g) || []).length === 8 && !html.includes('<details class="bf-section" open') && !html.includes('tpl-only-classic" open') && !html.includes('tpl-only-modern" open'));
 check("fit note element exists in the preview", html.includes('id="fitNote"'));
 check("preview note says preview is the same pages as the PDF", html.includes("دقیقاً همون صفحه‌هایی که توی PDF میاد"));
