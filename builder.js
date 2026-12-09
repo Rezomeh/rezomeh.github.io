@@ -400,49 +400,69 @@ function renderSheet() {
   fitPreview();
 }
 
-/* ---- preview + print: one page, preview == output ----
- * The sheet's layout box is exactly one page tall (fixed height in CSS).
- * If the content is taller, fitScale shrinks the whole sheet so it fits
- * that one page; the preview shows the same scaled page, so preview and
- * print are identical. fitScale is 1 when the content already fits. */
-function fitScaleFor(contentH, pageH) {
+/* ---- preview + print: natural pages, preview == output ----
+ * The sheet grows to its natural height (min-height = one page in CSS),
+ * so a long resume flows over two or more pages instead of being shrunk
+ * to 60% and cut off mid-sentence. The preview scales the sheet only to
+ * fit the column width — never to fit one page — and draws a dashed
+ * guide line at each page break, so the breaks the user sees are the
+ * breaks the PDF gets: the browser paginates the same sheet at the same
+ * page height in print (@page size A4/Letter, margin 0, no transform). */
+function pageCountFor(contentH, pageH) {
   if (!contentH || contentH <= 0 || !pageH || pageH <= 0) return 1;
-  return Math.min(1, pageH / contentH);
+  return Math.max(1, Math.ceil(contentH / pageH));
 }
 function pageSize() {
   return state.template === "classic"
     ? { w: 794, h: 1123 }
     : { w: 816, h: 1056 };
 }
+function faNum(n) {
+  return String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
 function fitPreview() {
   const holder = document.getElementById("sheetHolder");
   const sheet = document.getElementById("resumeSheet");
   if (!holder || !sheet) return;
   const page = pageSize();
-  // scrollHeight on the overflow:hidden sheet is the full content height.
-  const fitScale = fitScaleFor(sheet.scrollHeight, page.h);
-  // Column fit: the holder's content width (clientWidth minus its 12px
-  // side padding), so the scaled sheet never clips against the holder.
+  // Column fit only: the holder's content width (clientWidth minus its
+  // 12px side padding). The sheet keeps its natural height, so nothing
+  // is ever shrunk to fit one page or clipped.
   const target = Math.min((holder.clientWidth || 794) - 24, 794);
-  const columnScale = Math.min(1, target / (page.w * fitScale));
-  const total = fitScale * columnScale;
-  sheet.style.setProperty("--fit-scale", String(fitScale));
-  sheet.style.transform = "scale(" + total + ")";
+  const scale = Math.min(1, target / page.w);
+  sheet.style.transform = "scale(" + scale + ")";
   sheet.style.transformOrigin = "top center";
-  holder.style.height = page.h * total + "px";
-  updateFitNote(fitScale);
+  const contentH = sheet.scrollHeight;
+  holder.style.height = contentH * scale + "px";
+  updatePageGuides(holder, page, contentH, scale);
+  updateFitNote(contentH, page.h);
 }
-function updateFitNote(fitScale) {
+function updatePageGuides(holder, page, contentH, scale) {
+  if (!holder || !holder.querySelectorAll) return;
+  const old = holder.querySelectorAll(".page-guide");
+  for (const g of old) g.remove();
+  const pages = pageCountFor(contentH, page.h);
+  // Guides are holder children, so their top is in holder coordinates:
+  // the sheet's visual top sits one padding-top below the holder's top.
+  const padTop = (typeof getComputedStyle === "function")
+    ? (parseFloat(getComputedStyle(holder).paddingTop) || 0) : 24;
+  for (let n = 1; n < pages; n++) {
+    const g = document.createElement("div");
+    g.className = "page-guide";
+    g.style.top = padTop + page.h * scale * n + "px";
+    const label = document.createElement("span");
+    label.textContent = "صفحه " + faNum(n + 1);
+    g.appendChild(label);
+    holder.appendChild(g);
+  }
+}
+function updateFitNote(contentH, pageH) {
   const el = document.getElementById("fitNote");
   if (!el) return;
-  if (fitScale >= 0.999) {
-    el.textContent = "رزومه‌ت روی یک صفحه جا می‌شه.";
-    el.classList.remove("scaled");
-  } else {
-    const pct = Math.round(fitScale * 100);
-    el.textContent = "برای جا شدن توی یک صفحه، رزومه " + pct + "٪ کوچک شد — اگه می‌خوای بزرگ‌تر باشه، متن رو کوتاه‌تر کن.";
-    el.classList.add("scaled");
-  }
+  const pages = pageCountFor(contentH, pageH);
+  el.textContent = pages === 1
+    ? "رزومه‌ت یک صفحه‌ست — همون چیزی که می‌بینی، همون چیزیه که توی PDF میاد."
+    : "رزومه‌ت " + faNum(pages) + " صفحه‌ست — همون چیزی که می‌بینی، همون چیزیه که توی PDF میاد.";
 }
 function setTemplate(t) {
   state.template = t === "classic" ? "classic" : "modern";
@@ -561,5 +581,5 @@ else if (typeof document !== "undefined") document.addEventListener("DOMContentL
 
 /* Exported for the node harness (test-builder.js). */
 if (typeof module !== "undefined") {
-  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, fitScaleFor };
+  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, pageCountFor, faNum };
 }
