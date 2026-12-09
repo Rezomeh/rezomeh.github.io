@@ -159,6 +159,12 @@ check("builder.html loads the Vazirmatn font link like index.html", html.include
 check("builder.css gives the builder H1 the Anjoman display font", css.includes(".builder-intro h1") && css.includes("var(--font-display)"));
 check("builder.css has the grid blowout fix (min-width: 0 on layout children)", css.includes(".builder-layout > *") && css.includes("min-width: 0"));
 check("fitPreview targets the sheet holder content width", builderSrc.includes('getElementById("sheetHolder")') && builderSrc.includes("holder.clientWidth"));
+check("fitScaleFor math: tall content scales down, short content stays 1", B.fitScaleFor(2112, 1056) === 0.5 && B.fitScaleFor(800, 1056) === 1 && B.fitScaleFor(1056, 1056) === 1 && B.fitScaleFor(0, 1056) === 1);
+check("sheet has a fixed one-page height + overflow hidden in CSS", css.includes("height: 1123px") && css.includes("height: 1056px") && css.includes(".resume-sheet {") && css.includes("overflow: hidden"));
+check("print uses the --fit-scale var so output matches the preview", css.includes("var(--fit-scale"));
+check("all 8 form sections start collapsed (no open attribute)", (html.match(/<details class="bf-section/g) || []).length === 8 && !html.includes('<details class="bf-section" open') && !html.includes('tpl-only-classic" open') && !html.includes('tpl-only-modern" open'));
+check("fit note element exists in the preview", html.includes('id="fitNote"'));
+check("preview note says preview is the same single page as the PDF", html.includes("دقیقاً همون یک صفحه‌ای که توی PDF میاد"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

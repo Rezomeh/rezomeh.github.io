@@ -399,18 +399,50 @@ function renderSheet() {
   if (pageStyle) pageStyle.textContent = state.template === "classic" ? "@page { size: A4; margin: 0; }" : "@page { size: letter; margin: 0; }";
   fitPreview();
 }
+
+/* ---- preview + print: one page, preview == output ----
+ * The sheet's layout box is exactly one page tall (fixed height in CSS).
+ * If the content is taller, fitScale shrinks the whole sheet so it fits
+ * that one page; the preview shows the same scaled page, so preview and
+ * print are identical. fitScale is 1 when the content already fits. */
+function fitScaleFor(contentH, pageH) {
+  if (!contentH || contentH <= 0 || !pageH || pageH <= 0) return 1;
+  return Math.min(1, pageH / contentH);
+}
+function pageSize() {
+  return state.template === "classic"
+    ? { w: 794, h: 1123 }
+    : { w: 816, h: 1056 };
+}
 function fitPreview() {
   const holder = document.getElementById("sheetHolder");
   const sheet = document.getElementById("resumeSheet");
   if (!holder || !sheet) return;
-  // Target is the holder's content width (clientWidth minus its 12px
+  const page = pageSize();
+  // scrollHeight on the overflow:hidden sheet is the full content height.
+  const fitScale = fitScaleFor(sheet.scrollHeight, page.h);
+  // Column fit: the holder's content width (clientWidth minus its 12px
   // side padding), so the scaled sheet never clips against the holder.
   const target = Math.min((holder.clientWidth || 794) - 24, 794);
-  const base = state.template === "classic" ? 794 : 816;
-  const scale = Math.min(1, target / base);
-  sheet.style.transform = "scale(" + scale + ")";
+  const columnScale = Math.min(1, target / (page.w * fitScale));
+  const total = fitScale * columnScale;
+  sheet.style.setProperty("--fit-scale", String(fitScale));
+  sheet.style.transform = "scale(" + total + ")";
   sheet.style.transformOrigin = "top center";
-  holder.style.height = sheet.scrollHeight * scale + "px";
+  holder.style.height = page.h * total + "px";
+  updateFitNote(fitScale);
+}
+function updateFitNote(fitScale) {
+  const el = document.getElementById("fitNote");
+  if (!el) return;
+  if (fitScale >= 0.999) {
+    el.textContent = "رزومه‌ت روی یک صفحه جا می‌شه.";
+    el.classList.remove("scaled");
+  } else {
+    const pct = Math.round(fitScale * 100);
+    el.textContent = "برای جا شدن توی یک صفحه، رزومه " + pct + "٪ کوچک شد — اگه می‌خوای بزرگ‌تر باشه، متن رو کوتاه‌تر کن.";
+    el.classList.add("scaled");
+  }
 }
 function setTemplate(t) {
   state.template = t === "classic" ? "classic" : "modern";
@@ -529,5 +561,5 @@ else if (typeof document !== "undefined") document.addEventListener("DOMContentL
 
 /* Exported for the node harness (test-builder.js). */
 if (typeof module !== "undefined") {
-  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates };
+  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, fitScaleFor };
 }

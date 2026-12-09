@@ -50,7 +50,7 @@
 
   <div class="builder-layout">
     <section class="builder-form" aria-label="فرم رزومه">
-      <details class="bf-section" open>
+      <details class="bf-section">
         <summary>مشخصات</summary>
         <div class="bf-grid2">
           <label class="bf-field"><span>نام</span><input type="text" data-field="personal.name" dir="ltr" lang="en"></label>
@@ -67,42 +67,42 @@
         </div>
       </details>
 
-      <details class="bf-section" open>
+      <details class="bf-section">
         <summary>خلاصه</summary>
         <label class="bf-field"><span>خلاصه (۳ تا ۴ خط)</span><textarea data-field="summary" rows="4" dir="ltr" lang="en"></textarea></label>
       </details>
 
-      <details class="bf-section" open>
+      <details class="bf-section">
         <summary>مهارت‌ها</summary>
         <div data-repeater="skillGroups"></div>
         <button type="button" class="bf-add" data-add="skillGroups">+ دسته مهارت</button>
       </details>
 
-      <details class="bf-section tpl-only-classic" open>
+      <details class="bf-section tpl-only-classic">
         <summary>مهارت‌های مدیریتی <span class="bf-only">فقط قالب کلاسیک</span></summary>
         <div data-repeater="mgmtSkills"></div>
         <button type="button" class="bf-add" data-add="mgmtSkills">+ مهارت مدیریتی</button>
       </details>
 
-      <details class="bf-section" open>
+      <details class="bf-section">
         <summary>سابقه کاری</summary>
         <div data-repeater="jobs"></div>
         <button type="button" class="bf-add" data-add="jobs">+ شغل</button>
       </details>
 
-      <details class="bf-section tpl-only-modern" open>
+      <details class="bf-section tpl-only-modern">
         <summary>پروژه‌ها <span class="bf-only">فقط قالب مدرن</span></summary>
         <div data-repeater="projects"></div>
         <button type="button" class="bf-add" data-add="projects">+ پروژه</button>
       </details>
 
-      <details class="bf-section" open>
+      <details class="bf-section">
         <summary>تحصیلات</summary>
         <div data-repeater="education"></div>
         <button type="button" class="bf-add" data-add="education">+ تحصیلات</button>
       </details>
 
-      <details class="bf-section tpl-only-classic" open>
+      <details class="bf-section tpl-only-classic">
         <summary>توسعه حرفه‌ای <span class="bf-only">فقط قالب کلاسیک</span></summary>
         <div data-repeater="development"></div>
         <button type="button" class="bf-add" data-add="development">+ دوره / کارگاه</button>
@@ -113,7 +113,8 @@
       <div class="sheet-holder" id="sheetHolder">
         <div class="resume-sheet tpl-modern" id="resumeSheet" dir="ltr" lang="en"></div>
       </div>
-      <p class="preview-note">پیش‌نمایش زنده — برای خروجی PDF دکمه «چاپ / ذخیره PDF» رو بزن و توی پنجره چاپ، گزینه Save as PDF رو انتخاب کن.</p>
+      <p class="fit-note" id="fitNote" role="status"></p>
+      <p class="preview-note">پیش‌نمایش زنده — دقیقاً همون یک صفحه‌ای که توی PDF میاد. برای خروجی PDF دکمه «چاپ / ذخیره PDF» رو بزن و توی پنجره چاپ، گزینه Save as PDF رو انتخاب کن.</p>
     </section>
   </div>
 </main>
