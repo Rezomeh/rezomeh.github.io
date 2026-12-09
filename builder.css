@@ -49,20 +49,14 @@
 /* ---- preview ---- */
 .builder-preview { position: sticky; top: 16px; }
 @media (max-width: 900px) { .builder-preview { position: static; } }
-.sheet-holder { position: relative; overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; justify-content: center; align-items: flex-start; }
+.sheet-holder { position: relative; overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; flex-direction: column; gap: 24px; }
+/* One slot per page: the slot's height is the scaled page height (set
+ * by JS), the page inside is centered and scaled in place. */
+.page-slot { display: flex; justify-content: center; }
 .preview-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 12px auto 0; text-align: center; }
 .fit-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 8px auto 0; text-align: center; }
-/* align-items: flex-start (found 2026-12-09 on Reza's iPhone): the sheet
- * is a flex item here, and the default stretch capped its height at the
- * holder's content height, clamped by min-height to exactly one page —
- * so page 2+ was clipped by the sheet's own overflow:hidden while the
- * holder (sized to the full scrollHeight) sat empty below it. flex-start
- * lets the sheet grow to its natural multi-page height. */
-/* Page-break guides: dashed line + page label at each PDF page break
- * (drawn by JS at page.h x scale intervals, plus the holder padding).
- * Preview-only; hidden in print. */
-.page-guide { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--red); pointer-events: none; z-index: 2; }
-.page-guide span { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #fff; color: var(--red); font-size: 12px; font-weight: 700; padding: 2px 12px; border: 1px solid var(--red); border-radius: 999px; white-space: nowrap; }
+/* (2026-12-09: the guide-line design was replaced by real separate
+ * pages — see paginate() in builder.js. The red dashed line is gone.) */
 
 /* ---- resume sheet: shared ---- */
 .resume-sheet { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; text-align: left; box-shadow: 0 4px 24px rgba(0,0,0,.18); flex: 0 0 auto; overflow: hidden; }
@@ -75,9 +69,10 @@
 .resume-sheet p { margin: 4px 0 0; }
 
 /* ---- template 1: classic (Maghoul, A4) ----
- * min-height = one page; the sheet grows past it naturally, so a long
- * resume flows over several pages instead of being shrunk or clipped. */
-.tpl-classic { width: 794px; min-height: 1123px; padding: 56px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.45; }
+ * Fixed height = exactly one page. Each page div holds one page of
+ * content (paginate() in builder.js distributes the blocks), so nothing
+ * is ever shrunk or clipped. */
+.tpl-classic { width: 794px; height: 1123px; padding: 56px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.45; }
 .tpl-classic .r-name { color: #e67e22; font-weight: 700; font-size: 20pt; }
 .tpl-classic .r-title { color: #595959; font-weight: 700; font-size: 15pt; }
 .tpl-classic .r-loc { margin-top: 2px; }
@@ -87,8 +82,8 @@
 .tpl-classic .r-dates { white-space: nowrap; }
 
 /* ---- template 2: modern (Resume_1 sample, Letter) ----
- * min-height = one page; see the classic note above. */
-.tpl-modern { width: 816px; min-height: 1056px; padding: 60px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.5; }
+ * Fixed height = exactly one page; see the classic note above. */
+.tpl-modern { width: 816px; height: 1056px; padding: 60px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.5; }
 .tpl-modern .r-name { font-size: 28pt; font-weight: 700; margin: 0; line-height: 1.15; }
 .tpl-modern .r-title { color: #595959; font-weight: 700; font-size: 15pt; margin-top: 6px; }
 .tpl-modern .r-loc { margin-top: 8px; }
@@ -103,19 +98,21 @@
 .tpl-modern .r-skills li::before { content: "•"; position: absolute; inset-inline-start: 6px; }
 .tpl-modern .r-projdesc { margin-inline-start: 24px; font-weight: 400; }
 
-/* ---- print: only the sheet, exact page size ----
- * Everything except the sheet is removed from the layout (display: none,
- * not visibility: hidden — hidden elements still take up space and used
- * to print blank extra pages). The sheet prints at full size with no
- * transform, and the browser paginates it at the @page height — the same
- * breaks the preview guides show. */
+/* ---- print: only the pages, exact page size ----
+ * Everything except the page divs is removed from the layout
+ * (display: none, not visibility: hidden — hidden elements still take
+ * up space and used to print blank extra pages). Each page prints at
+ * full size with no transform, one per printed page — the same pages
+ * the preview shows. */
 @media print {
   body { background: #fff !important; margin: 0 !important; }
   .site-header, .builder-intro, .builder-toolbar, .builder-form,
-  .preview-note, .fit-note, .page-guide { display: none !important; }
+  .preview-note, .fit-note { display: none !important; }
   .builder-layout { display: block !important; }
   .builder-page { padding: 0 !important; margin: 0 !important; max-width: none !important; }
-  .sheet-holder { padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; }
+  .sheet-holder { display: block !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; }
+  .page-slot { display: block !important; height: auto !important; }
+  .page-slot + .page-slot { break-before: page; }
   .resume-sheet { transform: none !important; box-shadow: none !important; margin: 0 !important; }
   .resume-sheet .r-sec, .resume-sheet .r-jobhead { break-inside: avoid; }
 }

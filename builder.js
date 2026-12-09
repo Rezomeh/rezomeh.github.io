@@ -397,17 +397,19 @@ function renderSheet() {
   sheet.innerHTML = renderPreview(state);
   const pageStyle = document.getElementById("printPageSize");
   if (pageStyle) pageStyle.textContent = state.template === "classic" ? "@page { size: A4; margin: 0; }" : "@page { size: letter; margin: 0; }";
-  fitPreview();
+  paginate();
 }
 
-/* ---- preview + print: natural pages, preview == output ----
- * The sheet grows to its natural height (min-height = one page in CSS),
- * so a long resume flows over two or more pages instead of being shrunk
- * to 60% and cut off mid-sentence. The preview scales the sheet only to
- * fit the column width — never to fit one page — and draws a dashed
- * guide line at each page break, so the breaks the user sees are the
- * breaks the PDF gets: the browser paginates the same sheet at the same
- * page height in print (@page size A4/Letter, margin 0, no transform). */
+/* ---- preview + print: separate pages, preview == output ----
+ * The resume is paginated into real page divs (.resume-sheet, one per
+ * page, fixed height), each in a .page-slot wrapper, stacked in the
+ * holder. What the user sees is exactly what the PDF gets: the same
+ * page divs, at full size in print (no transform), one per printed page.
+ * Pagination runs on content/template change only — breaks depend on
+ * the sheet width (794/816px), never on the preview column width —
+ * while fitPreview() only re-scales on resize. Measurement uses
+ * getBoundingClientRect with transforms cleared, so it reads true
+ * layout positions (margins and collapsing included). */
 function pageCountFor(contentH, pageH) {
   if (!contentH || contentH <= 0 || !pageH || pageH <= 0) return 1;
   return Math.max(1, Math.ceil(contentH / pageH));
@@ -420,46 +422,102 @@ function pageSize() {
 function faNum(n) {
   return String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 }
+function newPage() {
+  const holder = document.getElementById("sheetHolder");
+  const slot = document.createElement("div");
+  slot.className = "page-slot";
+  const page = document.createElement("div");
+  page.className = "resume-sheet tpl-" + (state.template === "classic" ? "classic" : "modern");
+  page.setAttribute("dir", "ltr");
+  page.setAttribute("lang", "en");
+  slot.appendChild(page);
+  holder.appendChild(slot);
+  return page;
+}
+function overflows(pageEl, kid, pageH) {
+  return kid.getBoundingClientRect().bottom > pageEl.getBoundingClientRect().top + pageH + 0.5;
+}
+function isHeaderKid(el) {
+  return !!el && ((el.tagName === "H2" && el.classList.contains("r-sec")) ||
+    el.classList.contains("r-jobhead") || el.classList.contains("r-jobloc"));
+}
+function moveTrailingHeaders(fromPage, toPage) {
+  // A section heading / job header must not sit alone at a page bottom.
+  while (fromPage.children.length) {
+    const last = fromPage.children[fromPage.children.length - 1];
+    if (!isHeaderKid(last)) break;
+    toPage.insertBefore(last, toPage.children[0] || null);
+  }
+}
+function splitList(ul, curPage, pageH) {
+  // Move trailing <li>s of an overflowing <ul> to a continuation <ul> on
+  // a fresh page, until the original fits. Returns the page holding the
+  // continuation (which may itself still overflow -> caller loops).
+  const next = newPage();
+  const cont = ul.cloneNode(false);
+  next.appendChild(cont);
+  while (ul.children.length > 0 && overflows(curPage, ul, pageH)) {
+    cont.insertBefore(ul.children[ul.children.length - 1], cont.children[0] || null);
+  }
+  return { page: next, list: cont };
+}
+function paginate() {
+  const holder = document.getElementById("sheetHolder");
+  const sheet = document.getElementById("resumeSheet");
+  if (!holder || !sheet) return;
+  // Drop pages from the previous pagination; the sheet itself is page 1.
+  const oldSlots = holder.querySelectorAll(".page-slot");
+  for (const s of oldSlots) {
+    if (!s.contains(sheet)) s.remove();
+  }
+  sheet.style.transform = "";
+  const page = pageSize();
+  const kids = Array.from(sheet.children);
+  let cur = sheet;
+  for (let kid of kids) {
+    if (cur !== sheet) cur.appendChild(kid);
+    while (overflows(cur, kid, page.h)) {
+      // A block taller than a whole page can only be a <ul>: split it.
+      // Anything else that is alone on its page and still overflows is
+      // accepted (never loop forever creating pages).
+      if (cur.children.length === 1 && cur.children[0] === kid) break;
+      if (kid.tagName === "UL" && kid.children.length > 1) {
+        const r = splitList(kid, cur, page.h);
+        cur = r.page;
+        kid = r.list;
+      } else {
+        const next = newPage();
+        moveTrailingHeaders(cur, next);
+        next.appendChild(kid);
+        cur = next;
+      }
+    }
+  }
+  fitPreview();
+}
 function fitPreview() {
   const holder = document.getElementById("sheetHolder");
   const sheet = document.getElementById("resumeSheet");
   if (!holder || !sheet) return;
   const page = pageSize();
   // Column fit only: the holder's content width (clientWidth minus its
-  // 12px side padding). The sheet keeps its natural height, so nothing
-  // is ever shrunk to fit one page or clipped.
+  // 12px side padding). Each page is scaled in place inside its slot;
+  // the slot's height is the scaled page height, so the pages stack
+  // with a fixed gap and no empty space.
   const target = Math.min((holder.clientWidth || 794) - 24, 794);
   const scale = Math.min(1, target / page.w);
-  sheet.style.transform = "scale(" + scale + ")";
-  sheet.style.transformOrigin = "top center";
-  const contentH = sheet.scrollHeight;
-  holder.style.height = contentH * scale + "px";
-  updatePageGuides(holder, page, contentH, scale);
-  updateFitNote(contentH, page.h);
-}
-function updatePageGuides(holder, page, contentH, scale) {
-  if (!holder || !holder.querySelectorAll) return;
-  const old = holder.querySelectorAll(".page-guide");
-  for (const g of old) g.remove();
-  const pages = pageCountFor(contentH, page.h);
-  // Guides are holder children, so their top is in holder coordinates:
-  // the sheet's visual top sits one padding-top below the holder's top.
-  const padTop = (typeof getComputedStyle === "function")
-    ? (parseFloat(getComputedStyle(holder).paddingTop) || 0) : 24;
-  for (let n = 1; n < pages; n++) {
-    const g = document.createElement("div");
-    g.className = "page-guide";
-    g.style.top = padTop + page.h * scale * n + "px";
-    const label = document.createElement("span");
-    label.textContent = "صفحه " + faNum(n + 1);
-    g.appendChild(label);
-    holder.appendChild(g);
+  const pages = holder.querySelectorAll(".resume-sheet");
+  const slots = holder.querySelectorAll(".page-slot");
+  for (const p of pages) {
+    p.style.transform = "scale(" + scale + ")";
+    p.style.transformOrigin = "top center";
   }
+  for (const s of slots) s.style.height = page.h * scale + "px";
+  updateFitNote(pages.length);
 }
-function updateFitNote(contentH, pageH) {
+function updateFitNote(pages) {
   const el = document.getElementById("fitNote");
   if (!el) return;
-  const pages = pageCountFor(contentH, pageH);
   el.textContent = pages === 1
     ? "رزومه‌ت یک صفحه‌ست — همون چیزی که می‌بینی، همون چیزیه که توی PDF میاد."
     : "رزومه‌ت " + faNum(pages) + " صفحه‌ست — همون چیزی که می‌بینی، همون چیزیه که توی PDF میاد.";
@@ -581,5 +639,5 @@ else if (typeof document !== "undefined") document.addEventListener("DOMContentL
 
 /* Exported for the node harness (test-builder.js). */
 if (typeof module !== "undefined") {
-  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, pageCountFor, faNum };
+  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, pageCountFor, faNum, paginate, pageSize };
 }
