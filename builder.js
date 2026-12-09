@@ -400,16 +400,17 @@ function renderSheet() {
   fitPreview();
 }
 function fitPreview() {
-  const wrap = document.querySelector(".builder-preview");
+  const holder = document.getElementById("sheetHolder");
   const sheet = document.getElementById("resumeSheet");
-  if (!wrap || !sheet) return;
-  const target = Math.min(wrap.clientWidth || 794, 794);
+  if (!holder || !sheet) return;
+  // Target is the holder's content width (clientWidth minus its 12px
+  // side padding), so the scaled sheet never clips against the holder.
+  const target = Math.min((holder.clientWidth || 794) - 24, 794);
   const base = state.template === "classic" ? 794 : 816;
   const scale = Math.min(1, target / base);
   sheet.style.transform = "scale(" + scale + ")";
   sheet.style.transformOrigin = "top center";
-  const holder = document.getElementById("sheetHolder");
-  if (holder) holder.style.height = sheet.scrollHeight * scale + "px";
+  holder.style.height = sheet.scrollHeight * scale + "px";
 }
 function setTemplate(t) {
   state.template = t === "classic" ? "classic" : "modern";

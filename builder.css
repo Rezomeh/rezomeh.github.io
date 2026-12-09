@@ -7,7 +7,7 @@
 
 /* ---- builder page chrome ---- */
 .builder-page { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
-.builder-intro h1 { font-size: 34px; margin: 8px 0 6px; }
+.builder-intro h1 { font-family: var(--font-display); font-size: 34px; margin: 8px 0 6px; }
 .builder-intro p { color: var(--muted); max-width: 720px; line-height: 1.9; }
 
 .builder-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
@@ -20,6 +20,14 @@
 .builder-status { flex-basis: 100%; margin: 0; color: var(--green-mid); min-height: 1.4em; font-size: 14px; }
 
 .builder-layout { display: grid; grid-template-columns: minmax(340px, 460px) 1fr; gap: 28px; align-items: start; }
+/* Grid blowout fix (found 2026-12-09 on Reza's iPhone): the resume sheet
+ * is 794/816px wide, and its min-content travelled up through
+ * .builder-preview into the 1fr track, forcing the whole page ~856px wide;
+ * with body overflow-x: clip the excess was cut off instead of scrolling,
+ * so the form looked shifted and cut. min-width: 0 on the grid children
+ * lets the track shrink to the phone width; the sheet is only ever shrunk
+ * visually by the JS transform in fitPreview(). */
+.builder-layout > * { min-width: 0; }
 @media (max-width: 900px) { .builder-layout { grid-template-columns: 1fr; } }
 
 /* ---- form ---- */

@@ -155,6 +155,10 @@ check("builder.css has A4 classic + Letter modern sheet sizes", css.includes("79
 check("builder.css has orange classic headings", css.includes("#e67e22"));
 check("builder.css has print rules hiding everything but the sheet", css.includes("@media print") && css.includes("visibility: hidden") && css.includes(".resume-sheet, .resume-sheet *"));
 check("builder.css has the modern caps rule style", css.includes("text-transform: uppercase") && css.includes("border-bottom: 1px solid"));
+check("builder.html loads the Vazirmatn font link like index.html", html.includes("fonts.googleapis.com/css2?family=Vazirmatn"));
+check("builder.css gives the builder H1 the Anjoman display font", css.includes(".builder-intro h1") && css.includes("var(--font-display)"));
+check("builder.css has the grid blowout fix (min-width: 0 on layout children)", css.includes(".builder-layout > *") && css.includes("min-width: 0"));
+check("fitPreview targets the sheet holder content width", builderSrc.includes('getElementById("sheetHolder")') && builderSrc.includes("holder.clientWidth"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
