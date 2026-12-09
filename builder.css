@@ -1,0 +1,90 @@
+/* Rezomeh resume builder — chrome (site style) + resume templates + print.
+ * The resume sheet itself is LTR English and deliberately does NOT use
+ * the site fonts: the two templates copy Google Docs resumes (Arial).
+ * Print: only the sheet prints, at exact A4 (classic) / Letter (modern);
+ * the @page size is swapped by builder.js in #printPageSize.
+ */
+
+/* ---- builder page chrome ---- */
+.builder-page { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+.builder-intro h1 { font-size: 34px; margin: 8px 0 6px; }
+.builder-intro p { color: var(--muted); max-width: 720px; line-height: 1.9; }
+
+.builder-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
+.tpl-picker { display: flex; gap: 8px; }
+.tpl-btn { border: 1px solid var(--hatch-widget-border, #d8d2c4); background: #fff; color: var(--ink); border-radius: 10px; padding: 10px 16px; cursor: pointer; font: inherit; font-weight: 700; }
+.tpl-btn .tpl-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.tpl-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.tpl-btn.active .tpl-sub { color: #cfe6dc; }
+.builder-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
+.builder-status { flex-basis: 100%; margin: 0; color: var(--green-mid); min-height: 1.4em; font-size: 14px; }
+
+.builder-layout { display: grid; grid-template-columns: minmax(340px, 460px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .builder-layout { grid-template-columns: 1fr; } }
+
+/* ---- form ---- */
+.builder-form { display: flex; flex-direction: column; gap: 12px; }
+.bf-section { border: 1px solid var(--hatch-widget-border, #d8d2c4); border-radius: 12px; background: #fff; padding: 6px 14px 14px; }
+.bf-section summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 10px 0; }
+.bf-only { font-size: 12px; font-weight: 400; color: var(--muted); }
+.bf-field { display: block; margin-top: 10px; }
+.bf-field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.bf-field input, .bf-field textarea { width: 100%; box-sizing: border-box; border: 1px solid #cfc8b8; border-radius: 8px; padding: 9px 10px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+.bf-field textarea { resize: vertical; line-height: 1.7; }
+.bf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bf-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .bf-grid2, .bf-grid3 { grid-template-columns: 1fr; } }
+.bf-item { border: 1px dashed #cfc8b8; border-radius: 10px; padding: 4px 12px 12px; margin-top: 10px; }
+.bf-add { margin-top: 12px; border: 1px dashed var(--green-mid); background: var(--green-soft); color: var(--green); border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.bf-remove { margin-top: 10px; border: 0; background: none; color: var(--red); cursor: pointer; font: inherit; font-size: 13px; padding: 4px 0; }
+
+/* ---- preview ---- */
+.builder-preview { position: sticky; top: 16px; }
+@media (max-width: 900px) { .builder-preview { position: static; } }
+.sheet-holder { overflow: hidden; background: #e9e4d8; border-radius: 12px; padding: 24px 12px; display: flex; justify-content: center; }
+.preview-note { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 640px; margin: 12px auto 0; text-align: center; }
+
+/* ---- resume sheet: shared ---- */
+.resume-sheet { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; text-align: left; box-shadow: 0 4px 24px rgba(0,0,0,.18); flex: 0 0 auto; }
+.resume-sheet a { color: #1155cc; }
+.resume-sheet .r-gray { color: #595959; }
+.resume-sheet .r-p { margin: 4px 0 0; }
+.resume-sheet .r-ul { margin: 4px 0 0; padding-inline-start: 22px; }
+.resume-sheet .r-ul li { margin: 2px 0; }
+.resume-sheet .r-intro { margin: 4px 0 4px 24px; }
+.resume-sheet p { margin: 4px 0 0; }
+
+/* ---- template 1: classic (Maghoul, A4) ---- */
+.tpl-classic { width: 794px; min-height: 1123px; padding: 56px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.45; }
+.tpl-classic .r-name { color: #e67e22; font-weight: 700; font-size: 20pt; }
+.tpl-classic .r-title { color: #595959; font-weight: 700; font-size: 15pt; }
+.tpl-classic .r-loc { margin-top: 2px; }
+.tpl-classic .r-contact { margin-top: 8px; }
+.tpl-classic .r-sec { color: #e67e22; font-size: 13pt; font-weight: 700; margin: 16px 0 2px; }
+.tpl-classic .r-jobhead { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.tpl-classic .r-dates { white-space: nowrap; }
+
+/* ---- template 2: modern (Resume_1 sample, Letter) ---- */
+.tpl-modern { width: 816px; min-height: 1056px; padding: 60px 72px; box-sizing: border-box; font-size: 11pt; line-height: 1.5; }
+.tpl-modern .r-name { font-size: 28pt; font-weight: 700; margin: 0; line-height: 1.15; }
+.tpl-modern .r-title { color: #595959; font-weight: 700; font-size: 15pt; margin-top: 6px; }
+.tpl-modern .r-loc { margin-top: 8px; }
+.tpl-modern .r-contact { color: #595959; margin-top: 10px; }
+.tpl-modern .r-sec { font-size: 13.5pt; font-weight: 700; text-transform: uppercase; margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #808080; }
+.tpl-modern .r-jobhead { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; }
+.tpl-modern .r-company { text-decoration: underline; }
+.tpl-modern .r-dates { white-space: nowrap; }
+.tpl-modern .r-jobloc { color: #595959; }
+.tpl-modern .r-skills { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.tpl-modern .r-skills li { padding-inline-start: 22px; position: relative; margin: 3px 0; }
+.tpl-modern .r-skills li::before { content: "•"; position: absolute; inset-inline-start: 6px; }
+.tpl-modern .r-projdesc { margin-inline-start: 24px; font-weight: 400; }
+
+/* ---- print: only the sheet, exact page size ---- */
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .resume-sheet, .resume-sheet * { visibility: visible; }
+  .resume-sheet { position: absolute; top: 0; left: 0; transform: none !important; box-shadow: none; margin: 0; }
+  .sheet-holder { padding: 0; background: none; overflow: visible; }
+}

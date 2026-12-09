@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezomeh | رزومه‌ساز</title>
+  <meta name="description" content="رزومه‌ساز Rezomeh: دو قالب آماده، همه‌چیز روی مرورگر خودت، بدون ارسال اطلاعات به سرور.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="builder.css">
+  <style id="printPageSize">@page { size: letter; margin: 0; }</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-brand" href="index.html">
+    <span class="site-brand-text" lang="en">Rezomeh</span>
+  </a>
+  <nav class="site-nav" id="siteNav" aria-label="بخش‌های سایت">
+    <a href="index.html#sampleGauge">نمونه بررسی</a>
+    <a href="index.html#how">سه مرحله</a>
+    <a href="index.html#source">منبع داده</a>
+    <a href="analysis.html">تحلیل گروه</a>
+    <a href="builder.html" aria-current="page">رزومه‌ساز</a>
+    <a href="index.html#faq">سؤال‌ها</a>
+  </nav>
+  <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="باز کردن منو"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+</header>
+
+<main class="builder-page" id="mainContent">
+  <div class="builder-intro">
+    <h1>رزومه‌ساز</h1>
+    <p>دو قالب آماده، دقیقاً مثل رزومه‌هایی که خودت فرستادی. اطلاعات رو بنویس، پیش‌نمایش زنده ببین، بعد با دکمه چاپ PDF بگیر. همه‌چیز روی مرورگر خودت انجام می‌شه — چیزی به سرور فرستاده نمی‌شه و پیش‌نویست فقط توی همین مرورگر ذخیره می‌شه.</p>
+  </div>
+
+  <div class="builder-toolbar">
+    <div class="tpl-picker" role="group" aria-label="انتخاب قالب">
+      <button type="button" class="tpl-btn" data-template="modern">قالب مدرن <span class="tpl-sub">نمونه Front End</span></button>
+      <button type="button" class="tpl-btn" data-template="classic">قالب کلاسیک <span class="tpl-sub">سبک Maghoul</span></button>
+    </div>
+    <div class="builder-actions">
+      <button type="button" class="btn btn-primary" id="printBtn">چاپ / ذخیره PDF</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">بازنشانی به نمونه</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">پاک کردن همه</button>
+    </div>
+    <p class="builder-status" id="builderStatus" role="status"></p>
+  </div>
+
+  <div class="builder-layout">
+    <section class="builder-form" aria-label="فرم رزومه">
+      <details class="bf-section" open>
+        <summary>مشخصات</summary>
+        <div class="bf-grid2">
+          <label class="bf-field"><span>نام</span><input type="text" data-field="personal.name" dir="ltr" lang="en"></label>
+          <label class="bf-field"><span>عنوان شغلی</span><input type="text" data-field="personal.title" dir="ltr" lang="en"></label>
+        </div>
+        <label class="bf-field"><span>شهر / کشور</span><input type="text" data-field="personal.location" dir="ltr" lang="en"></label>
+        <div class="bf-grid2">
+          <label class="bf-field"><span>موبایل</span><input type="text" data-field="personal.phone" dir="ltr" lang="en"></label>
+          <label class="bf-field"><span>ایمیل</span><input type="text" data-field="personal.email" dir="ltr" lang="en"></label>
+        </div>
+        <div class="bf-grid2">
+          <label class="bf-field"><span>گیت‌هاب</span><input type="text" data-field="personal.github" dir="ltr" lang="en"></label>
+          <label class="bf-field"><span>لینکدین</span><input type="text" data-field="personal.linkedin" dir="ltr" lang="en"></label>
+        </div>
+      </details>
+
+      <details class="bf-section" open>
+        <summary>خلاصه</summary>
+        <label class="bf-field"><span>خلاصه (۳ تا ۴ خط)</span><textarea data-field="summary" rows="4" dir="ltr" lang="en"></textarea></label>
+      </details>
+
+      <details class="bf-section" open>
+        <summary>مهارت‌ها</summary>
+        <div data-repeater="skillGroups"></div>
+        <button type="button" class="bf-add" data-add="skillGroups">+ دسته مهارت</button>
+      </details>
+
+      <details class="bf-section tpl-only-classic" open>
+        <summary>مهارت‌های مدیریتی <span class="bf-only">فقط قالب کلاسیک</span></summary>
+        <div data-repeater="mgmtSkills"></div>
+        <button type="button" class="bf-add" data-add="mgmtSkills">+ مهارت مدیریتی</button>
+      </details>
+
+      <details class="bf-section" open>
+        <summary>سابقه کاری</summary>
+        <div data-repeater="jobs"></div>
+        <button type="button" class="bf-add" data-add="jobs">+ شغل</button>
+      </details>
+
+      <details class="bf-section tpl-only-modern" open>
+        <summary>پروژه‌ها <span class="bf-only">فقط قالب مدرن</span></summary>
+        <div data-repeater="projects"></div>
+        <button type="button" class="bf-add" data-add="projects">+ پروژه</button>
+      </details>
+
+      <details class="bf-section" open>
+        <summary>تحصیلات</summary>
+        <div data-repeater="education"></div>
+        <button type="button" class="bf-add" data-add="education">+ تحصیلات</button>
+      </details>
+
+      <details class="bf-section tpl-only-classic" open>
+        <summary>توسعه حرفه‌ای <span class="bf-only">فقط قالب کلاسیک</span></summary>
+        <div data-repeater="development"></div>
+        <button type="button" class="bf-add" data-add="development">+ دوره / کارگاه</button>
+      </details>
+    </section>
+
+    <section class="builder-preview" aria-label="پیش‌نمایش رزومه">
+      <div class="sheet-holder" id="sheetHolder">
+        <div class="resume-sheet tpl-modern" id="resumeSheet" dir="ltr" lang="en"></div>
+      </div>
+      <p class="preview-note">پیش‌نمایش زنده — برای خروجی PDF دکمه «چاپ / ذخیره PDF» رو بزن و توی پنجره چاپ، گزینه Save as PDF رو انتخاب کن.</p>
+    </section>
+  </div>
+</main>
+
+<script src="builder.js"></script>
+</body>
+</html>
