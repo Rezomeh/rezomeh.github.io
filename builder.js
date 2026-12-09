@@ -397,6 +397,11 @@ function renderSheet() {
   sheet.innerHTML = renderPreview(state);
   const pageStyle = document.getElementById("printPageSize");
   if (pageStyle) pageStyle.textContent = state.template === "classic" ? "@page { size: A4; margin: 0; }" : "@page { size: letter; margin: 0; }";
+  const holder = document.getElementById("sheetHolder");
+  if (holder && holder.style && holder.style.setProperty) {
+    holder.style.setProperty("--print-scale", String(PRINT_SCALE));
+    holder.style.setProperty("--print-slot-h", printSlotHeight(pageSize().h) + "px");
+  }
   paginate();
 }
 
@@ -413,6 +418,26 @@ function renderSheet() {
 function pageCountFor(contentH, pageH) {
   if (!contentH || contentH <= 0 || !pageH || pageH <= 0) return 1;
   return Math.max(1, Math.ceil(contentH / pageH));
+}
+/* ---- print scale: why the PDF was 4 pages for a 2-page resume ----
+ * iOS Safari ignores `@page { margin: 0 }` (the size IS honoured —
+ * the print dialog shows US Letter — but the margins are not) and
+ * enforces its own print margins, ~0.5in (~52px) on each side. So the
+ * printable area is only ~952px tall on Letter, and each 1056px page
+ * slot spilled ~104px onto a second printed page; with break-before
+ * on the second slot the 2 content pages became 4 printed pages
+ * (each spill was a mostly-blank page with a few lines at the top —
+ * seen on Reza's iPhone 2026-12-09 19:47). The right edge was clipped
+ * too (printable width ~712px < 816px). The fix: in print only, scale
+ * each sheet to 0.86 so it fits the printable area on both axes
+ * (Letter 702x908 vs ~712x952 printable; A4 683x966 vs ~690x1019),
+ * and size the slot to the scaled height so each slot is exactly one
+ * printed page. Preview and pagination are untouched (full-size
+ * 1056/1123px pages, same content, same page count) — only the
+ * printed size shrinks ~14%, which reads as normal print margins. */
+const PRINT_SCALE = 0.86;
+function printSlotHeight(pageH) {
+  return Math.round(pageH * PRINT_SCALE);
 }
 function pageSize() {
   return state.template === "classic"
@@ -639,5 +664,5 @@ else if (typeof document !== "undefined") document.addEventListener("DOMContentL
 
 /* Exported for the node harness (test-builder.js). */
 if (typeof module !== "undefined") {
-  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, pageCountFor, faNum, paginate, pageSize };
+  module.exports = { sampleData, emptyData, renderClassic, renderModern, renderPreview, esc, boldInline, lines, dates, pageCountFor, faNum, paginate, pageSize, PRINT_SCALE, printSlotHeight };
 }
